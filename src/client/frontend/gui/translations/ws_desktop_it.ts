@@ -13,7 +13,7 @@
     </message>
     <message>
         <source>Clear</source>
-        <translation>Chiaro</translation>
+        <translation>Elimina</translation>
     </message>
     <message>
         <source>Ok</source>
@@ -47,7 +47,7 @@
     </message>
     <message>
         <source> transferred</source>
-        <translation> Trasferito</translation>
+        <translation> trasferiti</translation>
     </message>
     <message>
         <source>Firewall</source>
@@ -78,7 +78,7 @@
     <name>ConnectWindow::LocationsButton</name>
     <message>
         <source>Locations</source>
-        <translation>Luoghi</translation>
+        <translation>Località</translation>
     </message>
 </context>
 <context>
@@ -108,27 +108,27 @@
     <name>CustomMenuWidget</name>
     <message>
         <source>Undo</source>
-        <translation>Disfare</translation>
+        <translation>Annulla</translation>
     </message>
     <message>
         <source>Redo</source>
-        <translation>Rifare</translation>
+        <translation>Ripeti</translation>
     </message>
     <message>
         <source>Cut</source>
-        <translation>Tagliare</translation>
+        <translation>Taglia</translation>
     </message>
     <message>
         <source>Copy</source>
-        <translation>Copiare</translation>
+        <translation>Copia</translation>
     </message>
     <message>
         <source>Paste</source>
-        <translation>Incollare</translation>
+        <translation>Incolla</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation>Cancellare</translation>
+        <translation>Elimina</translation>
     </message>
     <message>
         <source>Select All</source>
@@ -151,19 +151,19 @@
     </message>
     <message>
         <source>Connecting...</source>
-        <translation>Connettivo...</translation>
+        <translation>Connettendo...</translation>
     </message>
     <message>
         <source>Disconnecting...</source>
-        <translation>Scollegare...</translation>
+        <translation>Disconnettendo...</translation>
     </message>
     <message>
         <source>Connect</source>
-        <translation>Connettersi</translation>
+        <translation>Connetti</translation>
     </message>
     <message>
         <source>Disconnect</source>
-        <translation>Disconnettere</translation>
+        <translation>Disconnetti</translation>
     </message>
 </context>
 <context>
@@ -230,11 +230,11 @@
     </message>
     <message>
         <source>Password</source>
-        <translation>Parola d’ordine</translation>
+        <translation>Password</translation>
     </message>
     <message>
         <source>Remember</source>
-        <translation>Ricordare</translation>
+        <translation>Ricorda</translation>
     </message>
 </context>
 <context>
@@ -245,7 +245,7 @@
     </message>
     <message>
         <source>Choose</source>
-        <translation>Scegliere</translation>
+        <translation>Scegli</translation>
     </message>
     <message>
         <source>The selected directory contains no custom configs</source>
@@ -253,7 +253,7 @@
     </message>
     <message>
         <source>No locations found</source>
-        <translation>Nessuna posizione trovata</translation>
+        <translation>Nessuna località trovata</translation>
     </message>
     <message>
         <source>Nothing to see here...</source>
@@ -265,7 +265,7 @@
     </message>
     <message>
         <source>No locations</source>
-        <translation>Nessuna posizione</translation>
+        <translation>Nessuna località</translation>
     </message>
     <message>
         <source>ALL LOCATIONS</source>
@@ -273,7 +273,7 @@
     </message>
     <message>
         <source>FAVOURITES</source>
-        <translation>FAVORITI</translation>
+        <translation>PREFERITI</translation>
     </message>
     <message>
         <source>STATIC IPs</source>
@@ -289,21 +289,60 @@
     </message>
     <message>
         <source>Add</source>
-        <translation>Aggiungere</translation>
+        <translation>Aggiungi</translation>
     </message>
 </context>
 <context>
     <name>GuiLocations::StaticIPDeviceInfo</name>
     <message>
         <source>Add</source>
-        <translation>Aggiungere</translation>
+        <translation>Aggiungi</translation>
+    </message>
+</context>
+<context>
+    <name>LocalIPCServer</name>
+    <message>
+        <source>Malformed hydra profile command.</source>
+        <translation>Comando del profilo hydra non valido.</translation>
+    </message>
+    <message>
+        <source>Could not remove the hydra profile.</source>
+        <translation>Impossibile rimuovere il profilo hydra.</translation>
+    </message>
+    <message>
+        <source>Hydra profile removed.</source>
+        <translation>Profilo hydra rimosso.</translation>
+    </message>
+    <message>
+        <source>No hydra profile imported.</source>
+        <translation>Nessun profilo hydra importato.</translation>
+    </message>
+    <message>
+        <source>The imported hydra profile is not in use. %1</source>
+        <translation>Il profilo hydra importato non è in uso. %1</translation>
+    </message>
+    <message>
+        <source>Hydra profile %1:</source>
+        <translation>Profilo hydra %1:</translation>
+    </message>
+    <message>
+        <source>(unnamed)</source>
+        <translation>(senza nome)</translation>
+    </message>
+    <message>
+        <source>It maps every location: all of them connect through your hydra server.</source>
+        <translation>Copre tutte le località: tutte si connettono tramite il tuo server hydra.</translation>
+    </message>
+    <message>
+        <source>Connect to one of these locations to go through your hydra server; the others connect directly.</source>
+        <translation>Connettiti a una di queste località per passare dal tuo server hydra; le altre si connettono direttamente.</translation>
     </message>
 </context>
 <context>
     <name>LogViewer::LogViewerWindow</name>
     <message>
         <source>Word Wrap</source>
-        <translation>Contorna a capo automatico</translation>
+        <translation>A capo automatico</translation>
     </message>
     <message>
         <source>Colour highlighting</source>
@@ -400,7 +439,7 @@
     </message>
     <message>
         <source>Account Hash or upload file</source>
-        <translation>Hash dell&apos;account o file di caricamento</translation>
+        <translation>Hash dell&apos;account o caricamento file</translation>
     </message>
     <message>
         <source>Select file for hash</source>
@@ -444,7 +483,7 @@
     </message>
     <message>
         <source>Rate limited. Please wait before trying to login again.</source>
-        <translation>Tariffa limitata. Attendi prima di provare di nuovo ad accedere.</translation>
+        <translation>Limite temporaneo. Attendi prima di provare di nuovo ad accedere.</translation>
     </message>
     <message>
         <source>Session is expired. Please login again</source>
@@ -453,6 +492,22 @@
     <message>
         <source>Your username should not be an email address. Please try again.</source>
         <translation>Il tuo nome utente non dovrebbe essere un indirizzo email. Per favore, riprova.</translation>
+    </message>
+    <message>
+        <source>Username must be 3 to 255 characters</source>
+        <translation>Il nome utente deve avere da 3 a 255 caratteri</translation>
+    </message>
+    <message>
+        <source>Use only A–Z, a–z, 0–9, _ and -</source>
+        <translation>Solo A–Z, a–z, 0–9, _ e -</translation>
+    </message>
+    <message>
+        <source>Password must be 8 to 255 characters</source>
+        <translation>La password deve avere da 8 a 255 caratteri</translation>
+    </message>
+    <message>
+        <source>An unknown error occurred.</source>
+        <translation>Si è verificato un errore sconosciuto.</translation>
     </message>
 </context>
 <context>
@@ -484,10 +539,6 @@
     <message>
         <source>Enter password</source>
         <translation>Inserisci la password</translation>
-    </message>
-    <message>
-        <source>8 or more characters with at least one uppercase and lowercase(ie. &quot;Hello1234&quot;, &quot;Solyanka&quot;).</source>
-        <translation>8 o più caratteri con almeno una maiuscola e una minuscola (cioè &quot;Hello1234&quot;, &quot;Solyanka&quot;).</translation>
     </message>
     <message>
         <source>Email (Optional)</source>
@@ -540,10 +591,6 @@ Se perdi l&apos;hash dell&apos;account, è sparito per sempre e il supporto non 
         <translation>Tutti i file (*.*)</translation>
     </message>
     <message>
-        <source>Username must be at least 3 characters</source>
-        <translation>Il nome utente deve avere almeno 3 caratteri</translation>
-    </message>
-    <message>
         <source>Your username should not be an email address.</source>
         <translation>Il tuo nome utente non dovrebbe essere un indirizzo email.</translation>
     </message>
@@ -554,6 +601,18 @@ Se perdi l&apos;hash dell&apos;account, è sparito per sempre e il supporto non 
     <message>
         <source>Invalid hash</source>
         <translation>Hash non valido</translation>
+    </message>
+    <message>
+        <source>Username must be 3 to 255 characters</source>
+        <translation>Il nome utente deve avere da 3 a 255 caratteri</translation>
+    </message>
+    <message>
+        <source>Use only A–Z, a–z, 0–9, _ and -</source>
+        <translation>Solo A–Z, a–z, 0–9, _ e -</translation>
+    </message>
+    <message>
+        <source>Password must be 8 to 255 characters</source>
+        <translation>La password deve avere da 8 a 255 caratteri</translation>
     </message>
 </context>
 <context>
@@ -599,23 +658,19 @@ Se perdi l&apos;hash dell&apos;account, è sparito per sempre e il supporto non 
     </message>
     <message>
         <source>Logging you in...</source>
-        <translation>Accedendo all&apos;accesso...</translation>
+        <translation>Accesso in corso...</translation>
     </message>
     <message>
         <source>VPN is active</source>
         <translation>La VPN è attiva</translation>
     </message>
     <message>
-        <source>Rotating your MAC address will result in a disconnect event from the current network. Are you sure?</source>
-        <translation>La rotazione dell&apos;indirizzo MAC comporterà un evento di disconnessione dalla rete corrente. Sei sicuro?</translation>
-    </message>
-    <message>
         <source>Cannot detect appropriate packet size while connected. Please disconnect first.</source>
-        <translation>Impossibile rilevare la dimensione del pacchetto appropriata durante la connessione. Si prega di disconnettere prima.</translation>
+        <translation>Impossibile rilevare la dimensione del pacchetto appropriata durante la connessione. Si prega di disconnettersi prima.</translation>
     </message>
     <message>
         <source>No Internet</source>
-        <translation>No Internet</translation>
+        <translation>Internet assente</translation>
     </message>
     <message>
         <source>Cannot detect appropriate packet size without internet. Check your connection.</source>
@@ -655,11 +710,51 @@ Se perdi l&apos;hash dell&apos;account, è sparito per sempre e il supporto non 
     </message>
     <message>
         <source>Disconnected</source>
-        <translation>Sconnesso</translation>
+        <translation>Disconnesso</translation>
+    </message>
+    <message>
+        <source>Import Hydra Profile</source>
+        <translation>Importa profilo Hydra</translation>
+    </message>
+    <message>
+        <source>Unable to import hydra profile</source>
+        <translation>Impossibile importare il profilo hydra</translation>
+    </message>
+    <message>
+        <source>The imported hydra profile is not in use. %1</source>
+        <translation>Il profilo hydra importato non è in uso. %1</translation>
     </message>
     <message>
         <source>The selected directory is writeable for other users. Custom configs in this directory may pose a potential security risk.</source>
         <translation>La directory selezionata è scrivibile per altri utenti. Le configurazioni personalizzate in questa directory possono rappresentare un potenziale rischio per la sicurezza.</translation>
+    </message>
+    <message>
+        <source>MAC Spoofing Removed</source>
+        <translation>Spoofing MAC rimosso</translation>
+    </message>
+    <message>
+        <source>MAC spoofing has been removed. Your spoofed MAC address stays active until you restart your computer or network adapter. To use a random address on Wi-Fi, turn on Random hardware addresses.</source>
+        <translation>Lo spoofing MAC è stato rimosso. L&apos;indirizzo MAC falsificato resta attivo finché non riavvii il computer o la scheda di rete. Per usare un indirizzo casuale sulla rete Wi-Fi, attiva &quot;Indirizzi hardware casuali&quot;.</translation>
+    </message>
+    <message>
+        <source>Open Wi-Fi Settings</source>
+        <translation>Apri impostazioni Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
+        <source>MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, set Private Wi-Fi address to Rotating in System Settings &gt; Wi-Fi &gt; Details.</source>
+        <translation>Lo spoofing MAC non è più disponibile in Windscribe. Per usare un indirizzo MAC casuale sulla rete Wi-Fi, imposta &quot;Indirizzo Wi-Fi privato&quot; su &quot;A rotazione&quot; in Impostazioni di Sistema &gt; Wi-Fi &gt; Dettagli.</translation>
+    </message>
+    <message>
+        <source>MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, update to macOS 15 or later, then set Private Wi-Fi address to Rotating in System Settings &gt; Wi-Fi &gt; Details.</source>
+        <translation>Lo spoofing MAC non è più disponibile in Windscribe. Per usare un indirizzo MAC casuale sulla rete Wi-Fi, aggiorna a macOS 15 o versioni successive, quindi imposta &quot;Indirizzo Wi-Fi privato&quot; su &quot;A rotazione&quot; in Impostazioni di Sistema &gt; Wi-Fi &gt; Dettagli.</translation>
+    </message>
+    <message>
+        <source>MAC spoofing has been removed. Your network connection may still use the spoofed MAC address. To change it, set its cloned MAC address to Random, or clear it, in your network settings.</source>
+        <translation>Lo spoofing MAC è stato rimosso. La connessione di rete potrebbe ancora usare l&apos;indirizzo MAC falsificato. Per cambiarlo, imposta l&apos;indirizzo MAC clonato della connessione su &quot;Casuale&quot; oppure cancellalo nelle impostazioni di rete.</translation>
     </message>
     <message>
         <source>Installation Incomplete</source>
@@ -675,7 +770,7 @@ Se perdi l&apos;hash dell&apos;account, è sparito per sempre e il supporto non 
     </message>
     <message>
         <source>Your Proxy Gateway is enabled without authentication. Anyone on your local network, including untrusted networks like coffee-shop Wi-Fi, can route their traffic through your VPN. We strongly recommend setting credentials.</source>
-        <translation>Il tuo Proxy Gateway è abilitato senza autenticazione. Chiunque sia sulla tua rete locale, incluse reti non affidabili come il Wi-Fi di un bar, può instradare il proprio traffico attraverso la tua VPN. Raccomandiamo vivamente di stabilire le credenziali.</translation>
+        <translation>Il tuo Proxy Gateway è abilitato senza autenticazione. Chiunque sia sulla tua rete locale, incluse reti non affidabili come il Wi-Fi di un bar, può instradare il proprio traffico attraverso la tua VPN. Raccomandiamo vivamente di impostare le credenziali.</translation>
     </message>
     <message>
         <source>Go to Preferences</source>
@@ -695,7 +790,7 @@ Se perdi l&apos;hash dell&apos;account, è sparito per sempre e il supporto non 
     </message>
     <message>
         <source>Connected to </source>
-        <translation>Collegato a </translation>
+        <translation>Connesso a </translation>
     </message>
     <message>
         <source>You are now connected to Windscribe (%1).</source>
@@ -709,11 +804,11 @@ Se perdi l&apos;hash dell&apos;account, è sparito per sempre e il supporto non 
     </message>
     <message>
         <source>Could not start Proxy Gateway</source>
-        <translation>Non sono riuscito ad avviare il Proxy Gateway</translation>
+        <translation>Impossibile avviare il Proxy Gateway</translation>
     </message>
     <message>
         <source>The configured port is in use. Please try a different port.</source>
-        <translation>La porta configurata è in uso. Per favore, prova un porteggio diverso.</translation>
+        <translation>La porta configurata è in uso. Per favore, prova una porta diversa.</translation>
     </message>
     <message>
         <source>An unknown error occurred.</source>
@@ -746,26 +841,6 @@ Se perdi l&apos;hash dell&apos;account, è sparito per sempre e il supporto non 
     <message>
         <source>Service Error</source>
         <translation>Errore del servizio</translation>
-    </message>
-    <message>
-        <source>Windscribe has detected that %1 is using a high amount of CPU due to a potential conflict with the VPN connection. Do you want to disable the Windscribe TCP socket termination feature that may be causing this issue?</source>
-        <translation>Windscribe ha rilevato che %1 utilizza una quantità elevata di CPU a causa di un potenziale conflitto con la connessione VPN. Si desidera disattivare la funzionalità di terminazione socket TCP di Windscribe che potrebbe causare questo problema?</translation>
-    </message>
-    <message>
-        <source>High CPU Usage</source>
-        <translation>Elevato utilizzo della CPU</translation>
-    </message>
-    <message>
-        <source>MAC Spoofing Failed</source>
-        <translation>Spoofing MAC non riuscito</translation>
-    </message>
-    <message>
-        <source>Your network adapter does not support MAC spoofing. Try a different adapter.</source>
-        <translation>La scheda di rete non supporta lo spoofing MAC. Prova un adattatore diverso.</translation>
-    </message>
-    <message>
-        <source>Could not spoof MAC address.  Please try a different network interface or contact support.</source>
-        <translation>Impossibile falsificare l&apos;indirizzo MAC.  Prova un&apos;interfaccia di rete diversa o contatta il supporto tecnico.</translation>
     </message>
     <message>
         <source>Detection Error</source>
@@ -831,7 +906,23 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Windscribe could not generate the connection configuration. If this error persists, please send a debug log and open a support ticket.</source>
-        <translation>Windscribe non riusciva a generare la configurazione della connessione. Se questo errore persiste, invia un registro di debug e apri un ticket di supporto.</translation>
+        <translation>Windscribe non è riuscito a generare la configurazione della connessione. Se questo errore persiste, invia un registro di debug e apri un ticket di supporto.</translation>
+    </message>
+    <message>
+        <source>Can&apos;t reach your hydra server</source>
+        <translation>Impossibile raggiungere il tuo server hydra</translation>
+    </message>
+    <message>
+        <source>Windscribe couldn&apos;t connect through the hydra server at %1. Check that it&apos;s running (hydra doctor), or remove the hydra profile in Preferences &gt; Connection to connect without it.</source>
+        <translation>Windscribe non è riuscito a connettersi tramite il server hydra all&apos;indirizzo %1. Verifica che sia in esecuzione (hydra doctor) oppure rimuovi il profilo hydra in Preferenze &gt; Connessione per connetterti senza.</translation>
+    </message>
+    <message>
+        <source>Hydra needs WireGuard</source>
+        <translation>Hydra richiede WireGuard</translation>
+    </message>
+    <message>
+        <source>This location is set to connect through your hydra server, which works with WireGuard only. Choose WireGuard or Auto, or remove the hydra profile in Preferences &gt; Connection.</source>
+        <translation>Questa località è impostata per connettersi tramite il tuo server hydra, che funziona solo con WireGuard. Scegli WireGuard o Auto, oppure rimuovi il profilo hydra in Preferenze &gt; Connessione.</translation>
     </message>
     <message>
         <source>The Remote Access Connection Manager (RasMan) service is not running and could not be started. This prevents IKEv2 from being used on this PC. Please try another connection mode or investigate why this core Windows service is unable to start.</source>
@@ -855,7 +946,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>The split tunneling feature could not be started, and has been disabled in Preferences.</source>
-        <translation>Impossibile avviare la funzione di split tunneling ed è stata disabilitata in Preferenze.</translation>
+        <translation>La funzione di split tunneling non è riuscita ad avviarsi, ed è stata disabilitata in Preferenze.</translation>
     </message>
     <message>
         <source>Unable to start custom DNS service.  Please ensure you don&apos;t have any other local DNS services running, or contact support.</source>
@@ -907,15 +998,11 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Windscribe could not retrieve server configuration. Please try another protocol.</source>
-        <translation>Windscribe non è stato in grado di recuperare la configurazione del server. Prova un altro protocollo.</translation>
+        <translation>Windscribe non è riuscito a recuperare la configurazione del server. Prova un altro protocollo.</translation>
     </message>
     <message>
         <source>IKEv2 connectivity is not available in MacOS Lockdown Mode. Please disable Lockdown Mode in System Settings or change your connection settings.</source>
-        <translation>La connettività IKEv2 non è disponibile in modalità di blocco di MacOS. Disabilita la modalità di blocco in Impostazioni di sistema o modifica le impostazioni di connessione.</translation>
-    </message>
-    <message>
-        <source>Rotating MAC Address</source>
-        <translation>Rotazione dell&apos;indirizzo MAC</translation>
+        <translation>La connettività IKEv2 non è disponibile in modalità di isolamento di MacOS. Disabilita la modalità di isolamento in Impostazioni di sistema o modifica le impostazioni di connessione.</translation>
     </message>
     <message>
         <source>Wi-Fi is off</source>
@@ -923,11 +1010,11 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Could not start Secure Hotspot</source>
-        <translation>Impossibile avviare Secure Hotspot</translation>
+        <translation>Impossibile avviare Hotspot sicuro</translation>
     </message>
     <message>
         <source>Your network adapter may not support this feature. It has been disabled in preferences.</source>
-        <translation>La scheda di rete potrebbe non supportare questa funzione. È stato disabilitato nelle preferenze.</translation>
+        <translation>La scheda di rete potrebbe non supportare questa funzione. È stata disabilitata nelle preferenze.</translation>
     </message>
     <message>
         <source>...hmm are you sure this is correct?</source>
@@ -935,7 +1022,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Windscribe has detected that Wi-Fi is currently turned off. To use Secure Hotspot, Wi-Fi must be turned on.</source>
-        <translation>Windscribe ha rilevato che il Wi-Fi è attualmente disattivato. Per utilizzare Secure Hotspot, il Wi-Fi deve essere attivato.</translation>
+        <translation>Windscribe ha rilevato che il Wi-Fi è attualmente disattivato. Per utilizzare Hotspot sicuro, il Wi-Fi deve essere attivato.</translation>
     </message>
     <message>
         <source>Location Services is disabled</source>
@@ -943,11 +1030,11 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Windscribe requires Location Services to determine your Wi-Fi SSID. If it is not enabled, per-network settings will apply to all Wi-Fi networks. Please enable Location Services and grant the permission to Windscribe in your System Settings.</source>
-        <translation>Windscribe richiede i servizi di localizzazione per determinare l&apos;SSID Wi-Fi. Se non è abilitato, le impostazioni per rete verranno applicate a tutte le reti Wi-Fi. Abilita i servizi di localizzazione e concedi l&apos;autorizzazione a Windscribe nelle Impostazioni di sistema.</translation>
+        <translation>Windscribe richiede i servizi di localizzazione per determinare l&apos;SSID Wi-Fi. Se non è abilitato, le impostazioni per singola rete verranno applicate a tutte le reti Wi-Fi. Abilita i servizi di localizzazione e concedi l&apos;autorizzazione a Windscribe nelle Impostazioni di sistema.</translation>
     </message>
     <message>
         <source>Windscribe requires Location Services to determine your Wi-Fi SSID. If it is not enabled, per-network settings will apply to all Wi-Fi networks. Please enable Location Services in your System Settings.</source>
-        <translation>Windscribe richiede i servizi di localizzazione per determinare l&apos;SSID Wi-Fi. Se non è abilitato, le impostazioni per rete verranno applicate a tutte le reti Wi-Fi. Abilita i servizi di localizzazione nelle Impostazioni di sistema.</translation>
+        <translation>Windscribe richiede i servizi di localizzazione per determinare l&apos;SSID Wi-Fi. Se non è abilitato, le impostazioni per singola rete verranno applicate a tutte le reti Wi-Fi. Abilita i servizi di localizzazione nelle Impostazioni di sistema.</translation>
     </message>
     <message>
         <source>  If you are on a restrictive network, please connect the VPN before trying the download again.</source>
@@ -955,7 +1042,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Your &quot;Connected DNS&quot; server is set to an OS default DNS server, which would result in a DNS leak.  It has been changed to Auto.</source>
-        <translation>Il server &quot;DNS connesso&quot; è impostato su un server DNS predefinito del sistema operativo, il che comporterebbe una perdita DNS.  È stato cambiato in Auto.</translation>
+        <translation>Il server &quot;DNS connesso&quot; è impostato su un server DNS predefinito del sistema operativo, il che comporterebbe una fuga DNS.  È stato cambiato in Auto.</translation>
     </message>
     <message>
         <source>Invalid DNS Settings</source>
@@ -975,19 +1062,19 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Export Location Names To</source>
-        <translation>Esporta i nomi delle posizioni in</translation>
+        <translation>Esporta i nomi delle località in</translation>
     </message>
     <message>
         <source>Unable to export location names</source>
-        <translation>Impossibile esportare i nomi delle posizioni</translation>
+        <translation>Impossibile esportare i nomi delle località</translation>
     </message>
     <message>
         <source>Import Location Names From</source>
-        <translation>Importa i nomi delle posizioni da</translation>
+        <translation>Importa i nomi delle località da</translation>
     </message>
     <message>
         <source>Unable to import location names</source>
-        <translation>Impossibile importare i nomi delle posizioni</translation>
+        <translation>Impossibile importare i nomi delle località</translation>
     </message>
     <message>
         <source>The split tunneling feature has been disabled because the Windscribe split tunnel extension is not enabled in System Settings.  To use this feature, please enable the extension in System Settings, and turn on the feature again.</source>
@@ -1023,11 +1110,11 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Could not pin IP</source>
-        <translation>Impossibile bloccare l&apos;IP</translation>
+        <translation>Impossibile fissare l&apos;IP</translation>
     </message>
     <message>
         <source>We could not set your favourite IP for this location.  Try again later.</source>
-        <translation>Non siamo riusciti a impostare il tuo IP preferito per questa posizione.  Riprova più tardi.</translation>
+        <translation>Non siamo riusciti a impostare il tuo IP preferito per questa località.  Riprova più tardi.</translation>
     </message>
     <message>
         <source>Could not rotate IP</source>
@@ -1039,7 +1126,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Check Location Status</source>
-        <translation>Controlla lo stato della posizione</translation>
+        <translation>Controlla lo stato della località</translation>
     </message>
     <message>
         <source>Back</source>
@@ -1059,26 +1146,22 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Creating your account...</source>
-        <translation>Creare il tuo account...</translation>
-    </message>
-    <message>
-        <source>Cannot rotate MAC address while connected to VPN. Please disconnect first.</source>
-        <translation>Non è possibile ruotare l&apos;indirizzo MAC mentre è connesso alla VPN. Per favore, disconnettiti prima.</translation>
+        <translation>Creando il tuo account...</translation>
     </message>
 </context>
 <context>
     <name>MainWindowController</name>
     <message>
         <source>Quit Windscribe?</source>
-        <translation>Uscire da Windscribe?</translation>
+        <translation>Chiudere Windscribe?</translation>
     </message>
     <message>
         <source>Log Out of Windscribe?</source>
-        <translation>Esci da Windscribe?</translation>
+        <translation>Uscire dall&apos;account Windscribe?</translation>
     </message>
     <message>
         <source>Quit</source>
-        <translation>Esci</translation>
+        <translation>Chiudi</translation>
     </message>
     <message>
         <source>Log Out</source>
@@ -1119,14 +1202,14 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>&apos;Connected DNS&apos; was not configured with a valid Upstream 2 (IP/DNS-over-HTTPS/TLS). DNS was reverted to ROBERT (default).</source>
-        <translation>&apos;Connected DNS&apos; non è stato configurato con un Upstream 2 valido (IP/DNS-over-HTTPS/TLS). DNS è stato ripristinato a ROBERT (impostazione predefinita).</translation>
+        <translation>&apos;DNS connesso&apos; non è stato configurato con un Upstream 2 valido (IP/DNS-over-HTTPS/TLS). DNS è stato ripristinato a ROBERT (impostazione predefinita).</translation>
     </message>
 </context>
 <context>
     <name>PreferencesWindow::AboutWindowItem</name>
     <message>
         <source>About</source>
-        <translation>Circa</translation>
+        <translation>Informazioni</translation>
     </message>
     <message>
         <source>Status</source>
@@ -1173,7 +1256,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Account</source>
-        <translation>Conto</translation>
+        <translation>Account</translation>
     </message>
     <message>
         <source>Username</source>
@@ -1236,7 +1319,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Warning: Using &quot;OS Default&quot; may sometimes cause DNS leaks during reconnects.</source>
-        <translation>Attenzione: l&apos;utilizzo di &quot;OS Default&quot; può talvolta causare perdite DNS durante le riconnessioni.</translation>
+        <translation>Attenzione: l&apos;utilizzo di &quot;Predefinito del sistema operativo&quot; può talvolta causare fughe DNS durante le riconnessioni.</translation>
     </message>
     <message>
         <source>App Internal DNS</source>
@@ -1244,7 +1327,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Select the DNS system service Windscribe enforces. Experienced users only.</source>
-        <translation>Seleziona il servizio di sistema DNS applicato da Windscribe. Solo utenti esperti.</translation>
+        <translation>Seleziona il servizio di sistema DNS applicato da Windscribe. Solo per utenti esperti.</translation>
     </message>
     <message>
         <source>DNS Manager</source>
@@ -1267,11 +1350,11 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     <name>PreferencesWindow::AntiCensorshipWindowItem</name>
     <message>
         <source>Anti-Censorship</source>
-        <translation>Anticensura</translation>
+        <translation>Anti-censura</translation>
     </message>
     <message>
         <source>These degrade performance, enable only if Windscribe doesn&apos;t connect normally.</source>
-        <translation>Questi degradano le prestazioni, si attivano solo se Windscribe non si connette normalmente.</translation>
+        <translation>Queste impostazioni degradano le prestazioni, attivale solo se Windscribe non si connette normalmente.</translation>
     </message>
     <message>
         <source>Protocol-level changes made to WireGuard, OpenVPN, and Stealth protocols.</source>
@@ -1279,7 +1362,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Increases latency, but improves chances of being able to connect.</source>
-        <translation>Aumenta la latenza, ma aumenta le possibilità di connettersi.</translation>
+        <translation>Aumenta la latenza, ma aumenta le possibilità di riuscire a connettersi.</translation>
     </message>
     <message>
         <source>Server Routing</source>
@@ -1291,7 +1374,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Artificially enlarge TLS packets, helps to circumvent censorship in some cases. Adds extra TLS padding to all API requests.</source>
-        <translation>Ingrandire artificialmente i pacchetti TLS aiuta a aggirare la censura in alcuni casi. Aggiunge ulteriore TLS padding a tutte le richieste API.</translation>
+        <translation>Ingrandire artificialmente i pacchetti TLS aiuta a aggirare la censura in alcuni casi. Aggiunge ulteriore padding TLS a tutte le richieste API.</translation>
     </message>
     <message>
         <source>Custom SNI Domain</source>
@@ -1310,7 +1393,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Aspect Ratio Mode</source>
-        <translation>Modalità rapporto d&apos;aspetto</translation>
+        <translation>Modalità riempimento</translation>
     </message>
     <message>
         <source>When Disconnected</source>
@@ -1322,7 +1405,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Bundled</source>
-        <translation>Affastellato</translation>
+        <translation>Predefiniti</translation>
     </message>
     <message>
         <source>None</source>
@@ -1330,7 +1413,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Custom</source>
-        <translation>Costume</translation>
+        <translation>Personalizzato</translation>
     </message>
     <message>
         <source>When Connected</source>
@@ -1350,7 +1433,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Drip</source>
-        <translation>Gocciolare</translation>
+        <translation>Pioggia</translation>
     </message>
     <message>
         <source>Snow</source>
@@ -1369,7 +1452,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Upstream 1</source>
-        <translation>A monte 1</translation>
+        <translation>Upstream 1</translation>
     </message>
     <message>
         <source>IP/DNS-over-HTTPS/TLS</source>
@@ -1377,7 +1460,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Upstream 2</source>
-        <translation>A monte 2</translation>
+        <translation>Upstream 2</translation>
     </message>
     <message>
         <source>Split DNS</source>
@@ -1389,11 +1472,11 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>DNS leak detected</source>
-        <translation>Rilevata perdita DNS</translation>
+        <translation>Rilevata fuga DNS</translation>
     </message>
     <message>
         <source>Using a LAN or local IP address for connected DNS will result in a DNS leak.  We strongly recommend using ROBERT or a public DNS server.</source>
-        <translation>L&apos;utilizzo di una LAN o di un indirizzo IP locale per il DNS connesso comporterà una perdita DNS.  Si consiglia vivamente di utilizzare ROBERT o un server DNS pubblico.</translation>
+        <translation>L&apos;utilizzo di una LAN o di un indirizzo IP locale per il DNS connesso comporterà una fuga DNS.  Si consiglia vivamente di utilizzare ROBERT o un server DNS pubblico.</translation>
     </message>
     <message>
         <source>API Key</source>
@@ -1401,7 +1484,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Failed to reach Control D API.</source>
-        <translation>Impossibile raggiungere l&apos;API di controllo D.</translation>
+        <translation>Impossibile raggiungere l&apos;API di Control D.</translation>
     </message>
     <message>
         <source>Please provide a valid Control D API Key.</source>
@@ -1440,7 +1523,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Split Tunneling</source>
-        <translation>Tunneling diviso</translation>
+        <translation>Split Tunneling</translation>
     </message>
     <message>
         <source>Proxy Settings</source>
@@ -1448,7 +1531,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Connects to last used location when the app launches or joins a network.</source>
-        <translation>Si connette all&apos;ultima posizione utilizzata quando l&apos;app viene avviata o si unisce a una rete.</translation>
+        <translation>Si connette all&apos;ultima località utilizzata quando l&apos;app viene avviata o si unisce a una rete.</translation>
     </message>
     <message>
         <source>Auto-Connect</source>
@@ -1464,23 +1547,51 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>IP Stack</source>
-        <translation>Pila IP</translation>
+        <translation>Stack IP</translation>
     </message>
     <message>
         <source>Select the DNS server while connected to Windscribe.</source>
-        <translation>Selezionare il server DNS mentre si è connessi a Windscribe.</translation>
+        <translation>Selezionare il server DNS da usare mentre si è connessi a Windscribe.</translation>
     </message>
     <message>
         <source>Allow access to local services and printers while connected to Windscribe.</source>
-        <translation>Consenti l&apos;accesso ai servizi e alle stampanti locali mentre sei connesso a Windscribe.</translation>
+        <translation>Consenti l&apos;accesso ai servizi locali e alle stampanti mentre sei connesso a Windscribe.</translation>
     </message>
     <message>
-        <source>Spoof your device&apos;s physical address (MAC address).</source>
-        <translation>Falsificare l&apos;indirizzo fisico del dispositivo (indirizzo MAC).</translation>
+        <source>Hydra Profile</source>
+        <translation>Profilo Hydra</translation>
     </message>
     <message>
-        <source>MAC spoofing requires NetworkManager to be installed and running.</source>
-        <translation>Lo spoofing MAC richiede che NetworkManager sia installato ed eseguito.</translation>
+        <source>Import Profile</source>
+        <translation>Importa profilo</translation>
+    </message>
+    <message>
+        <source>Remove Profile</source>
+        <translation>Rimuovi profilo</translation>
+    </message>
+    <message>
+        <source>All locations</source>
+        <translation>Tutte le località</translation>
+    </message>
+    <message>
+        <source>Connect to Windscribe through a private hydra server you run. Applies to WireGuard.</source>
+        <translation>Connettiti a Windscribe tramite un server hydra privato che gestisci tu. Si applica a WireGuard.</translation>
+    </message>
+    <message>
+        <source>+1 more location</source>
+        <translation>+1 altra località</translation>
+    </message>
+    <message>
+        <source>+%1 more locations</source>
+        <translation>+%1 altre località</translation>
+    </message>
+    <message>
+        <source>Select this location to connect through your hydra server.</source>
+        <translation>Seleziona questa località per connetterti tramite il tuo server hydra.</translation>
+    </message>
+    <message>
+        <source>Select one of these locations to connect through your hydra server.</source>
+        <translation>Seleziona una di queste località per connetterti tramite il tuo server hydra.</translation>
     </message>
     <message>
         <source>Close all active TCP sockets when the VPN tunnel is established.</source>
@@ -1492,7 +1603,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>The firewall is in an Always On mode. Allowing LAN traffic can leak your DNS and other traffic to your local network while you are disconnected. Are you sure you want to enable it?</source>
-        <translation>Il firewall è in modalità Always On. Consentire il traffico LAN può far fuoriuscire il tuo DNS e altro traffico alla rete locale mentre sei disconnesso. Sei sicuro di volerlo attivare?</translation>
+        <translation>Il firewall è in modalità Always On. Consentire il traffico LAN può far trapelare il tuo DNS e altro traffico alla rete locale mentre sei disconnesso. Sei sicuro di volerlo attivare?</translation>
     </message>
     <message>
         <source>Settings Conflict</source>
@@ -1516,15 +1627,15 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Caution</source>
-        <translation>Cautela</translation>
+        <translation>Attenzione</translation>
     </message>
     <message>
         <source>In this firewall mode, the Windscribe API will not be available while disconnected, this could have unintended consequences. Use at own risk.</source>
-        <translation>In questa modalità firewall, l&apos;API Windscribe non sarà disponibile mentre è disconnessa, ciò potrebbe avere conseguenze indesiderate. Utilizzare a proprio rischio.</translation>
+        <translation>In questa modalità firewall, l&apos;API Windscribe non sarà disponibile mentre si è disconnessi, ciò potrebbe avere conseguenze indesiderate. Utilizzare a proprio rischio.</translation>
     </message>
     <message>
         <source>Control the mode of behaviour of the Windscribe firewall. Always On modes disable Allow LAN Traffic to prevent DNS leaks.</source>
-        <translation>Controlla il modo di comportamento del firewall Windscribe. Le modalità Always On disabilitano Consentire traffico LAN per prevenire perdite DNS.</translation>
+        <translation>Controlla il modo di comportamento del firewall Windscribe. Le modalità Always On disabilitano Consenti traffico LAN per prevenire fughe DNS.</translation>
     </message>
     <message>
         <source>Configure egress IP stack for VPN connections (WireGuard only).</source>
@@ -1532,7 +1643,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Clear Wi-Fi History</source>
-        <translation>Storia Wi-Fi Clear</translation>
+        <translation>Cancella cronologia Wi-Fi</translation>
     </message>
     <message>
         <source>Are you sure?</source>
@@ -1612,7 +1723,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Enter the IP and/or wildcards you wish to use for DNS split feature.</source>
-        <translation>Immettere l&apos;IP e/o i caratteri jolly che si desidera utilizzare per la funzione di divisione DNS.</translation>
+        <translation>Immettere l&apos;IP e/o le wildcard che si desidera utilizzare per la funzione di divisione DNS.</translation>
     </message>
     <message>
         <source>Please log in to modify domains.</source>
@@ -1627,11 +1738,11 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Resend</source>
-        <translation>Inviare</translation>
+        <translation>Inviare di nuovo</translation>
     </message>
     <message>
         <source>Sending</source>
-        <translation>Invio</translation>
+        <translation>Invio in corso</translation>
     </message>
     <message>
         <source>Failed</source>
@@ -1677,7 +1788,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Launch on Startup</source>
-        <translation>Avvio all&apos;avvio</translation>
+        <translation>Esegui all&apos;avvio</translation>
     </message>
     <message>
         <source>Launch Windscribe in a minimized state.</source>
@@ -1685,19 +1796,19 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Start Minimized</source>
-        <translation>Avvio ridotto a icona</translation>
+        <translation>Avvia ridotto a icona</translation>
     </message>
     <message>
         <source>Windscribe minimizes to system tray and no longer appears in the task bar.</source>
-        <translation>Windscribe riduce a icona la barra delle applicazioni e non viene più visualizzato nella barra delle applicazioni.</translation>
+        <translation>Windscribe si riduce nel vassoio di sistema e non viene più visualizzato nella barra delle applicazioni.</translation>
     </message>
     <message>
         <source>Windscribe minimizes to menubar and no longer appears in the dock.</source>
-        <translation>Windscribe si riduce a icona la barra dei menu e non viene più visualizzato nel dock.</translation>
+        <translation>Windscribe si riduce nella barra dei menu e non viene più visualizzato nel dock.</translation>
     </message>
     <message>
         <source>Close to Tray</source>
-        <translation>Vicino al vassoio</translation>
+        <translation>Minimizza nel vassoio</translation>
     </message>
     <message>
         <source>Don&apos;t show the Windscribe icon in dock.</source>
@@ -1725,23 +1836,23 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Display a location&apos;s load. Shorter bars mean lesser load (usage).</source>
-        <translation>Visualizzare il carico di una posizione. Barre più corte significano meno carico (utilizzo).</translation>
+        <translation>Visualizzare il carico di una località. Barre più corte significano meno carico (utilizzo).</translation>
     </message>
     <message>
         <source>Show Location Load</source>
-        <translation>Mostra posizione Carico</translation>
+        <translation>Mostra carico località</translation>
     </message>
     <message>
         <source>Arrange locations alphabetically, geographically, or by latency.</source>
-        <translation>Disporre le posizioni in ordine alfabetico, geografico o in base alla latenza.</translation>
+        <translation>Disporre le località in ordine alfabetico, geografico o in base alla latenza.</translation>
     </message>
     <message>
         <source>Location Order</source>
-        <translation>Ordine di posizione</translation>
+        <translation>Ordine località</translation>
     </message>
     <message>
         <source>Localize Windscribe to supported languages.</source>
-        <translation>Localizzare Windscribe nelle lingue supportate.</translation>
+        <translation>Tradurre Windscribe nelle lingue supportate.</translation>
     </message>
     <message>
         <source>Language</source>
@@ -1827,11 +1938,11 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Choose between the classic GUI or the &quot;earless&quot; alternative GUI.</source>
-        <translation>Scegli tra la GUI classica o la GUI alternativa &quot;earless&quot;.</translation>
+        <translation>Scegli tra l&apos;interfaccia grafica classica o quella alternativa &quot;senza orecchie&quot;.</translation>
     </message>
     <message>
         <source>App Skin</source>
-        <translation>Skin dell&apos;app</translation>
+        <translation>Tema dell&apos;app</translation>
     </message>
     <message>
         <source>Customize the background of the main app screen.</source>
@@ -1847,7 +1958,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Rename Locations</source>
-        <translation>Rinomina le posizioni</translation>
+        <translation>Rinomina le località</translation>
     </message>
     <message>
         <source>Export</source>
@@ -1863,50 +1974,11 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Choose between white and black tray icon.</source>
-        <translation>Scegli tra l&apos;icona bianca e nera nella barra delle applicazioni.</translation>
+        <translation>Scegli tra l&apos;icona bianca e nera nel vassoio di sistema.</translation>
     </message>
     <message>
         <source>Tray Icon Colour</source>
-        <translation>Colore dell&apos;icona del vassoio</translation>
-    </message>
-</context>
-<context>
-    <name>PreferencesWindow::MacSpoofingGroup</name>
-    <message>
-        <source>Cannot spoof on &apos;No Interface&apos;</source>
-        <translation>Impossibile falsificare su &quot;Nessuna interfaccia&quot;</translation>
-    </message>
-    <message>
-        <source>You can only spoof an existing adapter.</source>
-        <translation>È possibile effettuare lo spoofing solo di un adattatore esistente.</translation>
-    </message>
-    <message>
-        <source>Cannot spoof the current interface</source>
-        <translation>Impossibile effettuare lo spoofing dell&apos;interfaccia corrente</translation>
-    </message>
-    <message>
-        <source>The current primary interface must match the selected interface to spoof.</source>
-        <translation>L&apos;interfaccia principale corrente deve corrispondere all&apos;interfaccia selezionata per lo spoofing.</translation>
-    </message>
-    <message>
-        <source>No Interface</source>
-        <translation>Nessuna interfaccia</translation>
-    </message>
-    <message>
-        <source>MAC Spoofing</source>
-        <translation>MAC Spoofing</translation>
-    </message>
-    <message>
-        <source>MAC Address</source>
-        <translation>Indirizzo MAC</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>Interfaccia</translation>
-    </message>
-    <message>
-        <source>Auto-Rotate MAC</source>
-        <translation>Rotazione automatica MAC</translation>
+        <translation>Colore icona del vassoio</translation>
     </message>
 </context>
 <context>
@@ -1944,7 +2016,7 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Auto-Secure Networks</source>
-        <translation>Reti auto-sicure</translation>
+        <translation>Protezione automatica reti</translation>
     </message>
     <message>
         <source>No Network Detected</source>
@@ -1960,11 +2032,11 @@ Se il problema persiste dopo un riavvio, inviare un registro di debug e aprire u
     </message>
     <message>
         <source>Secured</source>
-        <translation>Protetto</translation>
+        <translation>Protetta</translation>
     </message>
     <message>
         <source>Unsecured</source>
-        <translation>Non protetto</translation>
+        <translation>Non protetta</translation>
     </message>
     <message>
         <source>No Networks Detected.
@@ -1974,7 +2046,7 @@ Connettersi prima a una rete</translation>
     </message>
     <message>
         <source>New networks are automatically &quot;Secured&quot;. If you tag a network as &quot;Unsecured&quot;, Windscribe will disconnect when the device joins it. Setting a network as &quot;Unsecured&quot; is NOT recommended.</source>
-        <translation>Le nuove reti sono automaticamente &quot;Sicure&quot;. Se taggi una rete come &quot;Non sicura&quot;, Windscribe si disconnetterà quando il dispositivo si unisce. Impostare una rete come &quot;Non sicura&quot; NON è consigliato.</translation>
+        <translation>Le nuove reti sono automaticamente &quot;Protette&quot;. Se marchi una rete come &quot;Non protetta&quot;, Windscribe si disconnetterà quando il dispositivo vi si unisce. Impostare una rete come &quot;Non protetta&quot; NON è consigliato.</translation>
     </message>
 </context>
 <context>
@@ -2023,7 +2095,7 @@ Connettersi prima a una rete</translation>
     </message>
     <message>
         <source>Custom</source>
-        <translation>Costume</translation>
+        <translation>Personalizzato</translation>
     </message>
 </context>
 <context>
@@ -2034,7 +2106,7 @@ Connettersi prima a una rete</translation>
     </message>
     <message>
         <source>Account</source>
-        <translation>Conto</translation>
+        <translation>Account</translation>
     </message>
     <message>
         <source>Connection</source>
@@ -2054,7 +2126,7 @@ Connettersi prima a una rete</translation>
     </message>
     <message>
         <source>About</source>
-        <translation>Circa</translation>
+        <translation>Informazioni</translation>
     </message>
     <message>
         <source>Login</source>
@@ -2066,7 +2138,7 @@ Connettersi prima a una rete</translation>
     </message>
     <message>
         <source>Quit</source>
-        <translation>Esci</translation>
+        <translation>Chiudi</translation>
     </message>
     <message>
         <source>Look &amp; Feel</source>
@@ -2081,11 +2153,11 @@ Connettersi prima a una rete</translation>
     </message>
     <message>
         <source>Discard</source>
-        <translation>Scartamento</translation>
+        <translation>Scarta</translation>
     </message>
     <message>
         <source>You have unsaved changes in edit fields. Do you want to save them?</source>
-        <translation>Hai le modifiche non salvate nei campi di modifica. Vuoi salvarli?</translation>
+        <translation>Hai delle modifiche non salvate nei campi di modifica. Vuoi salvarle?</translation>
     </message>
     <message>
         <source>Save</source>
@@ -2108,7 +2180,7 @@ Connettersi prima a una rete</translation>
     </message>
     <message>
         <source>Port</source>
-        <translation>Porto</translation>
+        <translation>Porta</translation>
     </message>
 </context>
 <context>
@@ -2119,7 +2191,7 @@ Connettersi prima a una rete</translation>
     </message>
     <message>
         <source>Amnezia Config</source>
-        <translation>Amnezia Config</translation>
+        <translation>Configurazione Amnezia</translation>
     </message>
 </context>
 <context>
@@ -2134,7 +2206,7 @@ Connettersi prima a una rete</translation>
     </message>
     <message>
         <source>Port</source>
-        <translation>Porto</translation>
+        <translation>Porta</translation>
     </message>
     <message>
         <source>Require Authentication</source>
@@ -2142,7 +2214,7 @@ Connettersi prima a una rete</translation>
     </message>
     <message>
         <source>Without authentication, anyone on your network (e.g. coffee shop Wi-Fi) can use this proxy. Leave this on unless you know what you&apos;re doing.</source>
-        <translation>Senza autenticazione, chiunque sia sulla tua rete (ad esempio Wi-Fi di un bar) può usare questo proxy. Lascialo acceso a meno che tu non sappia cosa stai facendo.</translation>
+        <translation>Senza autenticazione, chiunque sia sulla tua rete (ad esempio Wi-Fi di un bar) può usare questo proxy. Lasciala attivata a meno che tu sappia cosa stai facendo.</translation>
     </message>
     <message>
         <source>IP</source>
@@ -2173,7 +2245,7 @@ Connettersi prima a una rete</translation>
     <name>PreferencesWindow::ProxySettingsGroup</name>
     <message>
         <source>Proxy</source>
-        <translation>Procura</translation>
+        <translation>Proxy</translation>
     </message>
     <message>
         <source>Address</source>
@@ -2181,7 +2253,7 @@ Connettersi prima a una rete</translation>
     </message>
     <message>
         <source>Port</source>
-        <translation>Porto</translation>
+        <translation>Porta</translation>
     </message>
     <message>
         <source>Username</source>
@@ -2189,7 +2261,7 @@ Connettersi prima a una rete</translation>
     </message>
     <message>
         <source>Password</source>
-        <translation>Parola d’ordine</translation>
+        <translation>Password</translation>
     </message>
     <message>
         <source>Invalid proxy address</source>
@@ -2223,11 +2295,11 @@ Connettersi prima a una rete</translation>
     <name>PreferencesWindow::RobertItem</name>
     <message>
         <source>Blocking</source>
-        <translation>Inceppamento</translation>
+        <translation>Bloccati</translation>
     </message>
     <message>
         <source>Allowing</source>
-        <translation>Permettendo</translation>
+        <translation>Permessi</translation>
     </message>
 </context>
 <context>
@@ -2238,7 +2310,7 @@ Connettersi prima a una rete</translation>
     </message>
     <message>
         <source>R.O.B.E.R.T. is a customizable server-side domain and IP blocking tool. Select the block lists you wish to apply on all your devices by toggling the switch.</source>
-        <translation>R.O.B.E.R.T. è uno strumento personalizzabile di dominio lato server e blocco IP. Seleziona gli elenchi di elementi bloccati che desideri applicare su tutti i tuoi dispositivi attivando l&apos;interruttore.</translation>
+        <translation>R.O.B.E.R.T. è uno strumento lato server personalizzabile per bloccare domini e IP. Seleziona gli elenchi di elementi bloccati che desideri applicare su tutti i tuoi dispositivi attivando l&apos;interruttore.</translation>
     </message>
     <message>
         <source>Could not retrieve R.O.B.E.R.T. preferences from server. Try again later.</source>
@@ -2272,7 +2344,7 @@ Connettersi prima a una rete</translation>
     </message>
     <message>
         <source>Secure hotspot is not supported by your network adapter.</source>
-        <translation>L&apos;hotspot protetto non è supportato dalla scheda di rete.</translation>
+        <translation>L&apos;hotspot sicuro non è supportato dalla scheda di rete.</translation>
     </message>
     <message>
         <source>Secure hotspot is not supported for IKEv2 protocol.</source>
@@ -2288,7 +2360,7 @@ Connettersi prima a una rete</translation>
     </message>
     <message>
         <source>Password</source>
-        <translation>Parola d’ordine</translation>
+        <translation>Password</translation>
     </message>
     <message>
         <source>At least 8 characters</source>
@@ -2296,7 +2368,7 @@ Connettersi prima a una rete</translation>
     </message>
     <message>
         <source>To turn on Secure Hotspot, please turn off split tunneling or use exclusive mode.</source>
-        <translation>Per attivare Secure Hotspot, disattiva lo split tunneling o utilizza la modalità esclusiva.</translation>
+        <translation>Per attivare Hotspot sicuro, disattiva lo split tunneling o utilizza la modalità esclusiva.</translation>
     </message>
 </context>
 <context>
@@ -2322,11 +2394,11 @@ Connettersi prima a una rete</translation>
     </message>
     <message>
         <source>Bundled</source>
-        <translation>Affastellato</translation>
+        <translation>Predefiniti</translation>
     </message>
     <message>
         <source>Custom</source>
-        <translation>Costume</translation>
+        <translation>Personalizzato</translation>
     </message>
     <message>
         <source>Select a sound</source>
@@ -2341,7 +2413,7 @@ Connettersi prima a una rete</translation>
     <name>PreferencesWindow::SplitTunnelingAddressesGroup</name>
     <message>
         <source>There are too many IPs/CIDR ranges in the list. Please remove some before adding more.</source>
-        <translation>Ci sono troppi intervalli di IP/CIDR nella lista. Per favore, rimuovi alcune cose prima di aggiungerne altre.</translation>
+        <translation>Ci sono troppi intervalli di IP/CIDR nella lista. Per favore, rimuovine alcuni prima di aggiungerne altri.</translation>
     </message>
     <message>
         <source>IP or hostname already exists. Please enter a new IP or hostname.</source>
@@ -2383,7 +2455,7 @@ Connettersi prima a una rete</translation>
     </message>
     <message>
         <source>There are too many apps in the list. Please remove some before adding more.</source>
-        <translation>Ci sono troppe app nell&apos;elenco. Si prega di rimuoverne alcuni prima di aggiungerne altri.</translation>
+        <translation>Ci sono troppe app nell&apos;elenco. Si prega di rimuoverne alcune prima di aggiungerne altre.</translation>
     </message>
 </context>
 <context>
@@ -2424,7 +2496,7 @@ Se la reinstallazione non risolve il problema, contattare il supporto Windscribe
     </message>
     <message>
         <source>Split Tunneling</source>
-        <translation>Tunneling diviso</translation>
+        <translation>Split Tunneling</translation>
     </message>
     <message>
         <source>Mode</source>
@@ -2452,14 +2524,14 @@ Se la reinstallazione non risolve il problema, contattare il supporto Windscribe
     </message>
     <message>
         <source>When enabled, only selected apps, IPs, and hostnames will go through Windscribe when connected.</source>
-        <translation>Se abilitato, solo le app, gli IP e i nomi host selezionati passeranno attraverso Windscribe quando sono connessi.</translation>
+        <translation>Se abilitato, solo le app, gli IP e i nomi host selezionati passeranno attraverso Windscribe una volta connessi.</translation>
     </message>
 </context>
 <context>
     <name>PreferencesWindow::SplitTunnelingWindowItem</name>
     <message>
         <source>Split Tunneling</source>
-        <translation>Tunneling diviso</translation>
+        <translation>Split Tunneling</translation>
     </message>
     <message>
         <source>Include or exclude apps and hostnames from the VPN tunnel.</source>
@@ -2467,14 +2539,14 @@ Se la reinstallazione non risolve il problema, contattare il supporto Windscribe
     </message>
     <message>
         <source>The Windscribe split tunneling system extension must be enabled for this feature to function. Please enable it in System Settings.</source>
-        <translation>L&apos;estensione del sistema di tunneling diviso Windscribe deve essere abilitata affinché questa funzione funzioni. Per favore, attivalo nelle Impostazioni di sistema.</translation>
+        <translation>L&apos;estensione di sistema dello split tunneling Windscribe deve essere abilitata affinché questo funzioni. Per favore, attivala nelle Impostazioni di sistema.</translation>
     </message>
 </context>
 <context>
     <name>ProtocolWindow::ProtocolLineItem</name>
     <message>
         <source>NEXT UP IN %1s</source>
-        <translation>AVANTI IN %1s</translation>
+        <translation>PROSSIMO IN %1s</translation>
     </message>
     <message>
         <source>Connected to</source>
@@ -2536,7 +2608,7 @@ Se la reinstallazione non risolve il problema, contattare il supporto Windscribe
     <name>QObject</name>
     <message>
         <source>Custom</source>
-        <translation>Costume</translation>
+        <translation>Personalizzato</translation>
     </message>
     <message>
         <source>OS Default</source>
@@ -2628,7 +2700,7 @@ Se la reinstallazione non risolve il problema, contattare il supporto Windscribe
     </message>
     <message>
         <source>Disabled</source>
-        <translation>Disabili</translation>
+        <translation>Disabilitato</translation>
     </message>
     <message>
         <source>Config file too large</source>
@@ -2672,7 +2744,7 @@ Se la reinstallazione non risolve il problema, contattare il supporto Windscribe
     </message>
     <message>
         <source>Invalid &quot;PrivateKey&quot; format</source>
-        <translation>Formato &quot;PrivateKey&quot; invalido</translation>
+        <translation>Formato &quot;PrivateKey&quot; non valido</translation>
     </message>
     <message>
         <source>Invalid &quot;PublicKey&quot; format</source>
@@ -2684,11 +2756,11 @@ Se la reinstallazione non risolve il problema, contattare il supporto Windscribe
     </message>
     <message>
         <source>Invalid &quot;Address&quot; value: %1</source>
-        <translation>Valore &quot;Address&quot; invalido: %1</translation>
+        <translation>Valore &quot;Address&quot; non valido: %1</translation>
     </message>
     <message>
         <source>Invalid &quot;AllowedIPs&quot; value: %1</source>
-        <translation>Valore &quot;AllowedIPs&quot; invalido: %1</translation>
+        <translation>Valore &quot;AllowedIPs&quot; non valido: %1</translation>
     </message>
     <message>
         <source>Invalid &quot;DNS&quot; value: %1</source>
@@ -2700,7 +2772,7 @@ Se la reinstallazione non risolve il problema, contattare il supporto Windscribe
     </message>
     <message>
         <source>Invalid AmneziaWG header parameter</source>
-        <translation>Parametro di testata AmneziaWG invalido</translation>
+        <translation>Parametro header AmneziaWG non valido</translation>
     </message>
     <message>
         <source>AmneziaWG init parameter too large</source>
@@ -2712,11 +2784,11 @@ Se la reinstallazione non risolve il problema, contattare il supporto Windscribe
     </message>
     <message>
         <source>Invalid AmneziaWG parameter: %1</source>
-        <translation>Parametro AmneziaWG invalido: %1</translation>
+        <translation>Parametro AmneziaWG non valido: %1</translation>
     </message>
     <message>
         <source>Invalid &quot;PersistentKeepalive&quot; value</source>
-        <translation>Valore &quot;PersistentKeepalive&quot; invalido</translation>
+        <translation>Valore &quot;PersistentKeepalive&quot; non valido</translation>
     </message>
     <message>
         <source>Static IPs</source>
@@ -2780,15 +2852,15 @@ Se la reinstallazione non risolve il problema, contattare il supporto Windscribe
     </message>
     <message>
         <source>Stretch</source>
-        <translation>Stendere</translation>
+        <translation>Allarga</translation>
     </message>
     <message>
         <source>Fill</source>
-        <translation>Riempire</translation>
+        <translation>Riempi</translation>
     </message>
     <message>
         <source>Tile</source>
-        <translation>Tegola</translation>
+        <translation>Ripeti</translation>
     </message>
     <message>
         <source>Always On+</source>
@@ -2822,6 +2894,126 @@ Se la reinstallazione non risolve il problema, contattare il supporto Windscribe
         <source>Windscribe is already running in another user session on this computer. Quit Windscribe in that session, then try again.</source>
         <translation>Windscribe è già in esecuzione nella sessione di un altro utente su questo computer. Esci da Windscribe in quella sessione, quindi riprova.</translation>
     </message>
+    <message>
+        <source>%1 is required</source>
+        <translation>%1 è obbligatorio</translation>
+    </message>
+    <message>
+        <source>%1 must be a string</source>
+        <translation>%1 deve essere una stringa</translation>
+    </message>
+    <message>
+        <source>%1 must be 1-65535</source>
+        <translation>%1 deve essere compreso tra 1-65535</translation>
+    </message>
+    <message>
+        <source>%1 must be a positive whole number</source>
+        <translation>%1 deve essere un numero intero positivo</translation>
+    </message>
+    <message>
+        <source>%1 must be a hostname</source>
+        <translation>%1 deve essere un nome host</translation>
+    </message>
+    <message>
+        <source>%1 must be an IPv4 address</source>
+        <translation>%1 deve essere un indirizzo IPv4</translation>
+    </message>
+    <message>
+        <source>must be an object</source>
+        <translation>deve essere un oggetto</translation>
+    </message>
+    <message>
+        <source>unknown field %1</source>
+        <translation>campo sconosciuto %1</translation>
+    </message>
+    <message>
+        <source>unsupported protocol %1</source>
+        <translation>protocollo non supportato %1</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a hydra profile.</source>
+        <translation>Il file è troppo grande per essere un profilo hydra.</translation>
+    </message>
+    <message>
+        <source>Not a hydra profile: the file is not a JSON object.</source>
+        <translation>Non è un profilo hydra: il file non è un oggetto JSON.</translation>
+    </message>
+    <message>
+        <source>Not a hydra profile: kind must be %1.</source>
+        <translation>Non è un profilo hydra: kind deve essere %1.</translation>
+    </message>
+    <message>
+        <source>This hydra profile is from an older hydra and names one server; ask for a new one.</source>
+        <translation>Questo profilo hydra proviene da una versione precedente di hydra e indica un solo server; richiedine uno nuovo.</translation>
+    </message>
+    <message>
+        <source>Unsupported hydra profile version; this app reads versions 2 and 3.</source>
+        <translation>Versione del profilo hydra non supportata; questa app legge le versioni 2 e 3.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: unknown field %1.</source>
+        <translation>Profilo hydra non valido: campo sconosciuto %1.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: %1.</source>
+        <translation>Profilo hydra non valido: %1.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: all must be true or false.</source>
+        <translation>Profilo hydra non valido: all deve essere true o false.</translation>
+    </message>
+    <message>
+        <source>%1 must be an array</source>
+        <translation>%1 deve essere un array</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: it has no fronts or static IPs.</source>
+        <translation>Profilo hydra non valido: non contiene alcun front né IP statici.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: it has no fronts.</source>
+        <translation>Profilo hydra non valido: non contiene alcun front.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: front %1: %2.</source>
+        <translation>Profilo hydra non valido: front %1: %2.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: front %1: entry %2 is listed twice.</source>
+        <translation>Profilo hydra non valido: front %1: la voce %2 è presente due volte.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: static IP %1: %2.</source>
+        <translation>Profilo hydra non valido: IP statico %1: %2.</translation>
+    </message>
+    <message>
+        <source>%1 is listed twice</source>
+        <translation>%1 è presente due volte</translation>
+    </message>
+    <message>
+        <source>%1 via %2</source>
+        <translation>%1 tramite %2</translation>
+    </message>
+    <message>
+        <source>%1 via %2 (not in the server list)</source>
+        <translation>%1 tramite %2 (non presente nell&apos;elenco dei server)</translation>
+    </message>
+    <message>
+        <source>%1 (not in your static IPs)</source>
+        <translation>%1 (non presente tra i tuoi IP statici)</translation>
+    </message>
+    <message>
+        <source>Could not read the hydra profile: %1</source>
+        <translation>Impossibile leggere il profilo hydra: %1</translation>
+    </message>
+    <message>
+        <source>Could not save the hydra profile: %1</source>
+        <translation>Impossibile salvare il profilo hydra: %1</translation>
+    </message>
+    <message>
+        <source>%1 (not in the server list)</source>
+        <translation>%1 (non presente nell&apos;elenco dei server)</translation>
+    </message>
 </context>
 <context>
     <name>QWidget</name>
@@ -2849,15 +3041,15 @@ Se la reinstallazione non risolve il problema, contattare il supporto Windscribe
     <name>TrayIcon</name>
     <message>
         <source>Connect</source>
-        <translation>Connettersi</translation>
+        <translation>Connetti</translation>
     </message>
     <message>
         <source>Disconnect</source>
-        <translation>Disconnettere</translation>
+        <translation>Disconnetti</translation>
     </message>
     <message>
         <source>Locations</source>
-        <translation>Luoghi</translation>
+        <translation>Località</translation>
     </message>
     <message>
         <source>Static IPs</source>
@@ -2877,7 +3069,7 @@ Se la reinstallazione non risolve il problema, contattare il supporto Windscribe
     </message>
     <message>
         <source>Quit Windscribe</source>
-        <translation>Lascia Windscribe</translation>
+        <translation>Chiudi Windscribe</translation>
     </message>
     <message>
         <source>Favourites</source>
@@ -2885,7 +3077,7 @@ Se la reinstallazione non risolve il problema, contattare il supporto Windscribe
     </message>
     <message>
         <source>Show app</source>
-        <translation>App Show</translation>
+        <translation>Mostra app</translation>
     </message>
 </context>
 <context>
@@ -2907,7 +3099,7 @@ Se la reinstallazione non risolve il problema, contattare il supporto Windscribe
     </message>
     <message>
         <source>Use your app to get an authentication code, and enter it below</source>
-        <translation>Usa la tua app per ottenere un codice di autenticazione e immettilo di seguito</translation>
+        <translation>Usa la tua app per ottenere un codice di autenticazione e immettilo qui</translation>
     </message>
     <message>
         <source>Please provide a 2FA code</source>
@@ -2968,7 +3160,7 @@ Se la reinstallazione non risolve il problema, contattare il supporto Windscribe
     </message>
     <message>
         <source>Go Pro for unlimited everything</source>
-        <translation>Passa a Pro per tutto illimitato</translation>
+        <translation>Passa a Pro per avere tutto illimitato</translation>
     </message>
 </context>
 <context>
@@ -3007,7 +3199,7 @@ Se la reinstallazione non risolve il problema, contattare il supporto Windscribe
     </message>
     <message>
         <source>%1 days left</source>
-        <translation>%1 giorni rimanenti</translation>
+        <translation>%1 giorni rimasti</translation>
     </message>
     <message>
         <source>Login</source>

@@ -1,3 +1,102 @@
+2.26.9 (22/12/2026)
+Linux:
+   * Fixed PC may freeze when Wi-Fi returns while connected with OpenVPN TCP (DCO). #2142
+   * Fixed uninstalling while connected leaves the firewall on. #2145
+
+
+2.26.8 (14/12/2026)
+All:
+   * Improved app security by removing weak key exchange protocols (256-bit ECC, ffdhe2048 and ffdhe3072). #2140
+macOS:
+   * Improved IKEv2 PRF to use SHA384. #2137
+   * Fixed Windscribe IKEv2 VPN configuration is removed from System Settings → VPN when the OS restarts. #2138
+Linux:
+   * Improved app security to use ML-DSA app signing. #2141
+
+
+2.26.7 (07/12/2026)
+Windows:
+   * Fixed OpenVPN connections sometimes failing right after connecting, because the app checked the OpenVPN management connection before Windows listed it as established. #2134
+macOS:
+   * Fixed the Dock icon losing its connected checkmark after reopening the app from the menu bar with Close to Tray on. #2135
+
+
+2.26.6 (01/12/2026)
+All:
+   * Improved French translations from GitHub user `samohtoiab`. #2131
+   * Improved Italian translations from GitHub user `4c30`. #2131
+   * Improved Japanese translations from GitHub user `Lark8037`. #2131
+   * Improved Turkish translations from GitHub user `Aiakos232`. #2131
+   * Updated Qt to 6.12.1. #2105
+Windows:
+   * Improved Secure Hotspot feature to warn the user if their Wi-Fi driver does not support the feature. #2129
+
+
+2.26.5 (26/11/2026)
+All:
+   * Improved Hydra feature to support connecting to static IPs through a hydra profile. #2128
+Windows:
+   * Improved factory reset feature in the installer. #2126
+
+
+2.26.4 (24/11/2026)
+All:
+   * Fixed the Allow LAN Traffic setting, and other non-default settings, being silently turned off after upgrading to 2.26.3, while the app still showed them as on. #2122
+   * Fixed windscribe-cli connecting on the default port (443) when given a port the protocol doesn't offer. It now shows an error and exits instead. #2116
+   * Fixed windscribe-cli waiting silently with no time limit when the app showed a CAPTCHA at login or the WireGuard key limit prompt. windscribe-cli now says which prompt is waiting in the app and stops waiting after 2 minutes. #2115
+Windows:
+   * Added an option to the uninstaller to also delete your settings and data, for when you don't plan to reinstall Windscribe. The checkbox is off by default. You can also turn it on with the /DELETEALLDATA command-line flag. Upgrades never delete settings. #2117
+   * Fixed IPv6 staying blocked after the app crashed while connected, even with the firewall off. #2112
+Linux:
+   * Fixed WireGuard failing to connect after a disconnect, or after switching protocols while connected, when Inclusive split tunneling was on and the firewall stayed on. #2123
+
+
+2.26.3 (20/11/2026)
+All:
+   * Improved login and signup to check the username and password before sending them, and to show what is wrong next to the field. #2103
+   * Fixed a username with a disallowed character, for example a trailing "!", showing "Invalid API response, check your network" at login instead of a credentials error. windscribe-cli now shows the same messages. #2103
+   * Fixed a stray help link icon showing in Preferences for settings that have no description. #2072
+   * Removed the MAC Spoofing feature. MAC address randomization is now built into Windows, macOS and Linux. If you had MAC Spoofing turned on, the app shows a one-time alert that explains how to use your system's MAC randomization instead. #2104
+Windows:
+   * Improved connection and disconnection speed by making firewall updates faster. #2094
+   * Fixed app update moving the existing Windscribe desktop shortcut to a new position. #2095
+   * Fixed a possible app crash in the RAS API during connection initiation with IKEv2. #2109
+macOS:
+   * Added optional detailed app and helper debug tracing to help pinpoint connection delays. #2106
+   * Improved connection and disconnection speed for WireGuard and OpenVPN, including faster firewall updates. #2106
+   * Fixed the firewall state table filling up when there are a very large number of open connections. #2102
+Linux:
+   * Added optional detailed app and helper debug tracing to help pinpoint connection delays. #2106
+   * Improved connection and disconnection speed for WireGuard, AmneziaWG and OpenVPN, including faster firewall updates. #2106
+   * Fixed Inclusive split tunneling with WireGuard sending all traffic through the VPN when the system already has its own routing policy rules. #2096
+   * Fixed connection delays on systems with native IPv6, caused by NetworkManager stalling while it checked the new VPN interface. #2110
+
+
+2.26.2 (13/11/2026)
+All:
+   * Fixed the app treating a failed hydra connection as a manual connection and showing the manual connection prompt. #2072
+   * Fixed the hydra profile settings in Preferences > Connection missing the link to the feature page. #2072
+   * Fixed windscribe-cli reporting "Not logged in" and not connecting when it starts the app, even though the app is logged in. #2090
+   * Fixed the "Set as preferred protocol" prompt appearing in the app for connections started from windscribe-cli. #2088
+Windows:
+   * Improved OpenVPN connection establishment speed. #2086
+   * Improved connection speed by removing the check for apps using a lot of CPU, which ran while connecting when Terminate Sockets was on. #2089
+macOS:
+   * Fixed CIDR ranges in Split Tunneling > IPs & Hostnames never matching any traffic. #2085
+   * Fixed apps that are not in the Inclusive split tunneling list going through the VPN when another app opens many UDP connections at once, for example a torrent client. #2087
+
+
+2.26.1 (10/11/2026)
+All:
+   * Added support for hydra profiles. Import a hydra profile in Preferences > Connection > Hydra Profile, or with windscribe-cli hydra, to connect to the profile's locations through your own self-hosted hydra WireGuard server. #2072
+Windows:
+   * Improved app launch time by no longer executing taskkill.exe in the helper to stop OpenVPN. #2079
+   * Improved security by moving IKEv2 IPsec parameter setup, which runs as the signed-in user, out of the helper and into the app. #2076
+   * Fixed the helper crashing on startup when third-party software installs a WinSock Layered Service Provider (LSP). #2084
+macOS:
+   * Fixed the app window opening behind full-screen apps when clicking the menu bar icon on macOS 27. #2080
+
+
 2.25.8 (05/11/2026)
 All:
    * Improved windscribe-cli error messages for connection and update failures, so they describe the actual problem instead of showing a numeric error code. #2047

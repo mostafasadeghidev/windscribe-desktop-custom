@@ -23,13 +23,6 @@ jobs:
           docker system prune --all --force --volumes || true
           df -h /
 
-      - name: Restore Linux native library cache
-        uses: actions/cache@v4
-        id: linux-libs
-        with:
-          path: build-libs
-          key: linux-build-libs-${{ hashFiles('tools/deps/**', 'tools/vars/**') }}
-
       - name: Build builder image
         run: docker build -t ws-builder .
 
@@ -39,14 +32,6 @@ jobs:
           mkdir -p "$RUNNER_TEMP/wsvcpkg"
           docker run --rm -v "$GITHUB_WORKSPACE:/w" -v "$RUNNER_TEMP/wsvcpkg:/vcpkg-cache" ws-builder /bin/bash -lc \
             'git clone https://github.com/Windscribe/ws-vcpkg-registry.git /tmp/ws-vcpkg-registry && /tmp/ws-vcpkg-registry/install-vcpkg/vcpkg_install.sh /vcpkg-cache/root'
-
-      - name: Build Linux native libraries
-        if: steps.linux-libs.outputs.cache-hit != 'true'
-        shell: bash
-        run: |
-          for lib in wstunnel; do
-            docker run --rm -v "$GITHUB_WORKSPACE:/w" -v "$RUNNER_TEMP/wsvcpkg:/vcpkg-cache" ws-builder /bin/bash -lc "git config --global --add safe.directory /w && cd /w/tools/deps && ./install_$lib"
-          done
 
       - name: Build app and Debian package
         shell: bash

@@ -13,6 +13,55 @@ if(IS_BUILD_TESTS)
     set_target_properties(locationsmodel.test PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
     ws_add_test(locationsmodel)
 
+    add_executable(hydraprofile.test
+        hydraprofile.test.cpp
+        hydraprofile.test.h
+    )
+    target_link_libraries(hydraprofile.test PRIVATE
+        Qt6::Test Qt6::Network engine client-common spdlog::spdlog ${OS_SPECIFIC_LIBRARIES})
+    target_include_directories(hydraprofile.test PRIVATE
+        ${PROJECT_DIRECTORY}/client-common
+    )
+    set_target_properties(hydraprofile.test PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
+    ws_add_test(hydraprofile)
+
+    # The IPC commands between windscribe-cli and the app: what crosses, and what an unreadable body reads as.
+    add_executable(clicommands.test
+        clicommands.test.cpp
+        clicommands.test.h
+    )
+    target_link_libraries(clicommands.test PRIVATE
+        Qt6::Test Qt6::Network engine client-common wsnet::wsnet spdlog::spdlog ${OS_SPECIFIC_LIBRARIES})
+    target_include_directories(clicommands.test PRIVATE
+        ${PROJECT_DIRECTORY}/client-common
+    )
+    set_target_properties(clicommands.test PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
+    ws_add_test(clicommands)
+
+    add_executable(authtoken.test
+        authtoken.test.cpp
+        authtoken.test.h
+    )
+    target_link_libraries(authtoken.test PRIVATE
+        Qt6::Test engine client-common spdlog::spdlog ${OS_SPECIFIC_LIBRARIES})
+    target_include_directories(authtoken.test PRIVATE
+        ${PROJECT_DIRECTORY}/client-common
+    )
+    set_target_properties(authtoken.test PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
+    ws_add_test(authtoken)
+
+    add_executable(credentialsvalidation.test
+        credentialsvalidation.test.cpp
+        credentialsvalidation.test.h
+    )
+    target_link_libraries(credentialsvalidation.test PRIVATE
+        Qt6::Test engine client-common spdlog::spdlog ${OS_SPECIFIC_LIBRARIES})
+    target_include_directories(credentialsvalidation.test PRIVATE
+        ${PROJECT_DIRECTORY}/client-common
+    )
+    set_target_properties(credentialsvalidation.test PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
+    ws_add_test(credentialsvalidation)
+
     add_executable(networkingvalidation.test
         networkingvalidation.test.cpp
         networkingvalidation.test.h
@@ -97,6 +146,21 @@ if(IS_BUILD_TESTS)
         )
         set_target_properties(dnsleakparse.test PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
         ws_add_test(dnsleakparse)
+    endif()
+
+    # Windows-only: WinUtils reads the Windows TCP table for the OpenVPN management peer check.
+    if(WIN32)
+        add_executable(winutils.test
+            winutils.test.cpp
+            winutils.test.h
+        )
+        target_link_libraries(winutils.test PRIVATE
+            Qt6::Test Qt6::Network engine client-common spdlog::spdlog ws2_32.lib ${OS_SPECIFIC_LIBRARIES})
+        target_include_directories(winutils.test PRIVATE
+            ${PROJECT_DIRECTORY}/client-common
+        )
+        set_target_properties(winutils.test PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
+        ws_add_test(winutils)
     endif()
 
     add_executable(settingsvalidation.test

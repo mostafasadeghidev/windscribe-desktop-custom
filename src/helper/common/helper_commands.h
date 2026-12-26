@@ -54,19 +54,16 @@ enum class HelperCommand {
     addHosts,
     removeHosts,
     closeAllTcpConnections,
-    getProcessesList,
+    getProcessesList,  // deprecated: unused since the CPU usage measurement was removed
     whitelistPorts,
     deleteWhitelistPorts,
     enableDnsLeaksProtection,
     disableDnsLeaksProtection,
     reinstallWanIkev2,
     enableWanIkev2,
-    setMacAddressRegistryValueSz,
-    removeMacAddressRegistryProperty,
-    resetNetworkAdapter,
     addIKEv2DefaultRoute,
     removeAppNetworkProfiles,
-    setIKEv2IPSecParameters,
+    disableIKEv2MODP2048Support,
     createOpenVpnAdapter,
     removeOpenVpnAdapter,
     disableDohSettings,
@@ -101,11 +98,12 @@ enum class HelperCommand {
     // Linux
     setDnsLeakProtectEnabled,
     setGaiIpv4PriorityEnabled,
-    setMacAddress,
-    resetMacAddresses,
     setOpenVpnDcoMode,
     installerStageAndVerify,
-    installerCleanupStaged
+    installerCleanupStaged,
+
+    // Common
+    setDebugTrace
 };
 
 

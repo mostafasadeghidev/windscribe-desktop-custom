@@ -72,6 +72,8 @@ enum class ConnectError {
     kLocalDnsServerNotAvailable = 17,
     kAdapterNotInstalled = 18,          // required VPN adapter/driver is not installed; terminal
     kOSServiceUnavailable = 19,         //
+    kHydraUnreachable = 20,             // a hydra front never connected; its location isn't tried without it
+    kHydraNeedsWireGuard = 21,          // a hydra-fronted location with a protocol other than WireGuard chosen
 };
 
 enum PROXY_SHARING_TYPE {
@@ -144,12 +146,6 @@ enum DNS_MANAGER_TYPE {
     DNS_MANAGER_RESOLV_CONF = 1,
     DNS_MANAGER_SYSTEMD_RESOLVED = 2,
     DNS_MANAGER_NETWORK_MANAGER = 3
-};
-
-enum USER_WARNING_TYPE {
-    USER_WARNING_MAC_SPOOFING_FAILURE_HARD = 0,
-    USER_WARNING_MAC_SPOOFING_FAILURE_SOFT = 1,
-    USER_WARNING_CHECK_UPDATE_INVALID_PLATFORM = 4
 };
 
 enum SPLIT_TUNNEL_START_FAIL_REASON {

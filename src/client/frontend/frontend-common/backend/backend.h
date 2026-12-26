@@ -1,5 +1,7 @@
 #pragma once
 
+#include <optional>
+
 #include <QObject>
 #include <functional>
 #include <QTimer>
@@ -12,6 +14,7 @@
 #include "preferences/preferences.h"
 #include "preferences/preferenceshelper.h"
 #include "types/locationid.h"
+#include "utils/hydraprofile.h"
 #include "types/protocolstatus.h"
 #include "types/proxysharinginfo.h"
 #include "types/shareproxygateway.h"
@@ -50,6 +53,9 @@ public:
     void clearLoginCredentials();
     void setEmployeeAccessAllowed(bool allowed);
     void sendConnect(const LocationID &lid, const types::ConnectionSettings &connectionSettings = types::ConnectionSettings(types::Protocol(), 0, true));
+    // After a hydra profile import or Remove: reconnects when the change moved the connected location onto
+    // a front, off one, or to another entry, so the live tunnel follows now rather than at the next connect.
+    void reconnectIfHydraFrontChanged(const std::optional<HydraProfile> &before, const std::optional<HydraProfile> &after);
     // The app retrying a connection it was already making, which a command waiting on that connection follows rather than
     // reporting as replaced by another command.
     void sendAutomaticConnect(const LocationID &lid);
@@ -112,7 +118,6 @@ public:
     void handleNetworkChange(types::NetworkInterface networkInterface, bool manual=false);
     types::NetworkInterface getCurrentNetworkInterface();
 
-    virtual void cycleMacAddress();
     void sendDetectPacketSize();
     void sendSplitTunneling(const types::SplitTunneling &st);
 
@@ -186,7 +191,6 @@ private slots:
 
     void onEngineNetworkChanged(types::NetworkInterface networkInterface);
 
-    void onEngineDetectionCpuUsageAfterConnected(QStringList list);
 
     void onEngineRequestUsernameAndPassword(const QString &username);
     void onEngineRequestPrivKeyPassword();
@@ -202,8 +206,6 @@ private slots:
     void onEngineLocationsModelCustomConfigItemsUpdated(QSharedPointer<types::Location> item);
     void onEngineLocationsModelPingChangedChanged(const LocationID &id, PingTime timeMs);
 
-    void onEngineMacAddrSpoofingChanged(const types::EngineSettings &engineSettings);
-    void onEngineSendUserWarning(USER_WARNING_TYPE userWarningType);
     void onEnginePacketSizeChanged(const types::EngineSettings &engineSettings);
     void onEnginePacketSizeDetectionStateChanged(bool on, bool isError);
     void onEngineConnectingHostnameChanged(const QString &hostname);
@@ -259,8 +261,6 @@ signals:
     void sessionDeleted();
     void testTunnelResult(bool success);
     void lostConnectionToHelper();
-    void highCpuUsage(const QStringList &processesList);
-    void userWarning(USER_WARNING_TYPE userWarningType);
     void internetConnectivityChanged(bool connectivity);
     void protocolPortChanged(const types::Protocol &protocol, const uint port);
     void packetSizeDetectionStateChanged(bool on, bool isError);

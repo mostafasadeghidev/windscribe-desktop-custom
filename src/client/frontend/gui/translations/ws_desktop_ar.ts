@@ -300,6 +300,45 @@
     </message>
 </context>
 <context>
+    <name>LocalIPCServer</name>
+    <message>
+        <source>Malformed hydra profile command.</source>
+        <translation>أمر ملف تعريف hydra غير صالح.</translation>
+    </message>
+    <message>
+        <source>Could not remove the hydra profile.</source>
+        <translation>تعذّرت إزالة ملف تعريف hydra.</translation>
+    </message>
+    <message>
+        <source>Hydra profile removed.</source>
+        <translation>تمت إزالة ملف تعريف Hydra.</translation>
+    </message>
+    <message>
+        <source>No hydra profile imported.</source>
+        <translation>لم يتم استيراد أي ملف تعريف hydra.</translation>
+    </message>
+    <message>
+        <source>The imported hydra profile is not in use. %1</source>
+        <translation>ملف تعريف hydra المستورد غير مستخدم. %1</translation>
+    </message>
+    <message>
+        <source>Hydra profile %1:</source>
+        <translation>ملف تعريف Hydra %1:</translation>
+    </message>
+    <message>
+        <source>(unnamed)</source>
+        <translation>(بدون اسم)</translation>
+    </message>
+    <message>
+        <source>It maps every location: all of them connect through your hydra server.</source>
+        <translation>يشمل جميع المواقع: كلها تتصل عبر خادم hydra الخاص بك.</translation>
+    </message>
+    <message>
+        <source>Connect to one of these locations to go through your hydra server; the others connect directly.</source>
+        <translation>اتصل بأحد هذه المواقع للمرور عبر خادم hydra الخاص بك؛ أما المواقع الأخرى فتتصل مباشرةً.</translation>
+    </message>
+</context>
+<context>
     <name>LogViewer::LogViewerWindow</name>
     <message>
         <source>Word Wrap</source>
@@ -454,6 +493,22 @@
         <source>Your username should not be an email address. Please try again.</source>
         <translation>يجب ألا يكون اسم المستخدم الخاص بك عنوان بريد إلكتروني. يرجى المحاولة مرة أخرى.</translation>
     </message>
+    <message>
+        <source>Username must be 3 to 255 characters</source>
+        <translation>يجب أن يتراوح اسم المستخدم بين 3 و255 حرفًا</translation>
+    </message>
+    <message>
+        <source>Use only A–Z, a–z, 0–9, _ and -</source>
+        <translation>استخدم A–Z, a–z, 0–9, _ و- فقط</translation>
+    </message>
+    <message>
+        <source>Password must be 8 to 255 characters</source>
+        <translation>يجب أن تتراوح كلمة المرور بين 8 و255 حرفًا</translation>
+    </message>
+    <message>
+        <source>An unknown error occurred.</source>
+        <translation>حدث خطأ مجهول.</translation>
+    </message>
 </context>
 <context>
     <name>LoginWindow::SignupWindowItem</name>
@@ -484,10 +539,6 @@
     <message>
         <source>Enter password</source>
         <translation>أدخل كلمة المرور</translation>
-    </message>
-    <message>
-        <source>8 or more characters with at least one uppercase and lowercase(ie. &quot;Hello1234&quot;, &quot;Solyanka&quot;).</source>
-        <translation>8 أو أكثر من الحروف التي تحتوي على الأقل بحرف كبير وصغير (أي. &quot;مرحبا1234&quot;، &quot;سوليانكا&quot;).</translation>
     </message>
     <message>
         <source>Email (Optional)</source>
@@ -540,10 +591,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>جميع الملفات (*.*)</translation>
     </message>
     <message>
-        <source>Username must be at least 3 characters</source>
-        <translation>يجب أن يكون اسم المستخدم على الأقل 3 أحرف</translation>
-    </message>
-    <message>
         <source>Your username should not be an email address.</source>
         <translation>يجب ألا يكون اسم المستخدم الخاص بك عنوان بريد إلكتروني.</translation>
     </message>
@@ -554,6 +601,18 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
     <message>
         <source>Invalid hash</source>
         <translation>التجزئة غير الصالحة</translation>
+    </message>
+    <message>
+        <source>Username must be 3 to 255 characters</source>
+        <translation>يجب أن يتراوح اسم المستخدم بين 3 و255 حرفًا</translation>
+    </message>
+    <message>
+        <source>Use only A–Z, a–z, 0–9, _ and -</source>
+        <translation>استخدم A–Z, a–z, 0–9, _ و- فقط</translation>
+    </message>
+    <message>
+        <source>Password must be 8 to 255 characters</source>
+        <translation>يجب أن تتراوح كلمة المرور بين 8 و255 حرفًا</translation>
     </message>
 </context>
 <context>
@@ -606,10 +665,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>VPN نشط</translation>
     </message>
     <message>
-        <source>Rotating your MAC address will result in a disconnect event from the current network. Are you sure?</source>
-        <translation>سيؤدي تدوير عنوان MAC الخاص بك إلى حدث قطع الاتصال بالشبكة الحالية. هل أنت متأكد؟</translation>
-    </message>
-    <message>
         <source>Cannot detect appropriate packet size while connected. Please disconnect first.</source>
         <translation>لا يمكن اكتشاف حجم الحزمة المناسب أثناء الاتصال. يرجى قطع الاتصال أولا.</translation>
     </message>
@@ -634,10 +689,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>لقد اكتشفنا أن إعدادات الشبكة الخاصة بك قد تتداخل مع Windscribe.  يرجى إرسال سجل تصحيح الأخطاء إلينا لاستكشاف الأخطاء وإصلاحها.</translation>
     </message>
     <message>
-        <source>Could not spoof MAC address.  Please try a different network interface or contact support.</source>
-        <translation>تعذر محاكاة عنوان MAC.  يرجى تجربة واجهة شبكة مختلفة أو الاتصال بالدعم.</translation>
-    </message>
-    <message>
         <source>Could not download update.  Please try again or use a different network.</source>
         <translation>تعذر تنزيل التحديث.  يرجى المحاولة مرة أخرى أو استخدام شبكة مختلفة.</translation>
     </message>
@@ -656,6 +707,22 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
     <message>
         <source>Windscribe could not generate the connection configuration. If this error persists, please send a debug log and open a support ticket.</source>
         <translation>لم يتمكن Windscribe من توليد تكوين الاتصال. إذا استمر هذا الخطأ، يرجى إرسال سجل تصحيح وفتح تذكرة دعم.</translation>
+    </message>
+    <message>
+        <source>Can&apos;t reach your hydra server</source>
+        <translation>تعذّر الوصول إلى خادم hydra الخاص بك</translation>
+    </message>
+    <message>
+        <source>Windscribe couldn&apos;t connect through the hydra server at %1. Check that it&apos;s running (hydra doctor), or remove the hydra profile in Preferences &gt; Connection to connect without it.</source>
+        <translation>تعذّر على Windscribe الاتصال عبر خادم hydra على %1. تحقق من أنه يعمل (hydra doctor)، أو أزل ملف تعريف hydra من التفضيلات &gt; الاتصال للاتصال بدونه.</translation>
+    </message>
+    <message>
+        <source>Hydra needs WireGuard</source>
+        <translation>يتطلب Hydra بروتوكول WireGuard</translation>
+    </message>
+    <message>
+        <source>This location is set to connect through your hydra server, which works with WireGuard only. Choose WireGuard or Auto, or remove the hydra profile in Preferences &gt; Connection.</source>
+        <translation>هذا الموقع مضبوط للاتصال عبر خادم hydra الخاص بك، الذي يعمل مع WireGuard فقط. اختر WireGuard أو Auto، أو أزل ملف تعريف hydra من التفضيلات &gt; الاتصال.</translation>
     </message>
     <message>
         <source>The Remote Access Connection Manager (RasMan) service is not running and could not be started. This prevents IKEv2 from being used on this PC. Please try another connection mode or investigate why this core Windows service is unable to start.</source>
@@ -694,8 +761,48 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>قطع اتصال</translation>
     </message>
     <message>
+        <source>Import Hydra Profile</source>
+        <translation>استيراد ملف تعريف Hydra</translation>
+    </message>
+    <message>
+        <source>Unable to import hydra profile</source>
+        <translation>تعذّر استيراد ملف تعريف hydra</translation>
+    </message>
+    <message>
+        <source>The imported hydra profile is not in use. %1</source>
+        <translation>ملف تعريف hydra المستورد غير مستخدم. %1</translation>
+    </message>
+    <message>
         <source>The selected directory is writeable for other users. Custom configs in this directory may pose a potential security risk.</source>
         <translation>الدليل المختار قابل للكتابة للمستخدمين الآخرين. قد تشكل التكوينات المخصصة في هذا الدليل خطرا أمنيا محتملا.</translation>
+    </message>
+    <message>
+        <source>MAC Spoofing Removed</source>
+        <translation>تمت إزالة انتحال MAC</translation>
+    </message>
+    <message>
+        <source>MAC spoofing has been removed. Your spoofed MAC address stays active until you restart your computer or network adapter. To use a random address on Wi-Fi, turn on Random hardware addresses.</source>
+        <translation>تمت إزالة انتحال MAC. يظل عنوان MAC المنتحل نشطًا حتى تعيد تشغيل الكمبيوتر أو محول الشبكة. لاستخدام عنوان عشوائي على شبكة Wi-Fi، يُرجى تشغيل &quot;عناوين الأجهزة العشوائية&quot;.</translation>
+    </message>
+    <message>
+        <source>Open Wi-Fi Settings</source>
+        <translation>فتح إعدادات Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>إغلاق</translation>
+    </message>
+    <message>
+        <source>MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, set Private Wi-Fi address to Rotating in System Settings &gt; Wi-Fi &gt; Details.</source>
+        <translation>لم يعد انتحال MAC متاحًا في Windscribe. لاستخدام عنوان MAC عشوائي على شبكة Wi-Fi، يُرجى تعيين &quot;عنوان Wi-Fi خاص&quot; إلى &quot;متغير&quot; في إعدادات النظام &gt; Wi-Fi &gt; التفاصيل.</translation>
+    </message>
+    <message>
+        <source>MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, update to macOS 15 or later, then set Private Wi-Fi address to Rotating in System Settings &gt; Wi-Fi &gt; Details.</source>
+        <translation>لم يعد انتحال MAC متاحًا في Windscribe. لاستخدام عنوان MAC عشوائي على شبكة Wi-Fi، يُرجى التحديث إلى macOS 15 أو إصدار أحدث، ثم تعيين &quot;عنوان Wi-Fi خاص&quot; إلى &quot;متغير&quot; في إعدادات النظام &gt; Wi-Fi &gt; التفاصيل.</translation>
+    </message>
+    <message>
+        <source>MAC spoofing has been removed. Your network connection may still use the spoofed MAC address. To change it, set its cloned MAC address to Random, or clear it, in your network settings.</source>
+        <translation>تمت إزالة انتحال MAC. قد يظل اتصال الشبكة يستخدم عنوان MAC المنتحل. لتغيير ذلك، يُرجى تعيين عنوان MAC المستنسخ للاتصال إلى &quot;عشوائي&quot; أو مسحه في إعدادات الشبكة.</translation>
     </message>
     <message>
         <source>Installation Incomplete</source>
@@ -774,22 +881,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
     <message>
         <source>Service Error</source>
         <translation>خطأ في الخدمة</translation>
-    </message>
-    <message>
-        <source>Windscribe has detected that %1 is using a high amount of CPU due to a potential conflict with the VPN connection. Do you want to disable the Windscribe TCP socket termination feature that may be causing this issue?</source>
-        <translation>اكتشف Windscribe أن %1 يستخدم كمية كبيرة من وحدة المعالجة المركزية بسبب تعارض محتمل مع اتصال VPN. هل تريد تعطيل ميزة إنهاء مأخذ التوصيل TCP Windscribe التي قد تسبب هذه المشكلة؟</translation>
-    </message>
-    <message>
-        <source>High CPU Usage</source>
-        <translation>ارتفاع استخدام وحدة المعالجة المركزية</translation>
-    </message>
-    <message>
-        <source>MAC Spoofing Failed</source>
-        <translation>فشل انتحال MAC</translation>
-    </message>
-    <message>
-        <source>Your network adapter does not support MAC spoofing. Try a different adapter.</source>
-        <translation>لا يدعم محول الشبكة انتحال MAC. جرب محولا مختلفا.</translation>
     </message>
     <message>
         <source>Detection Error</source>
@@ -912,10 +1003,6 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>IKEv2 connectivity is not available in MacOS Lockdown Mode. Please disable Lockdown Mode in System Settings or change your connection settings.</source>
         <translation>لا يتوفر اتصال IKEv2 في وضع تأمين MacOS. يرجى تعطيل وضع القفل في إعدادات النظام أو تغيير إعدادات الاتصال الخاصة بك.</translation>
-    </message>
-    <message>
-        <source>Rotating MAC Address</source>
-        <translation>تدوير عنوان MAC</translation>
     </message>
     <message>
         <source>Wi-Fi is off</source>
@@ -1060,10 +1147,6 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>Creating your account...</source>
         <translation>إنشاء حسابك...</translation>
-    </message>
-    <message>
-        <source>Cannot rotate MAC address while connected to VPN. Please disconnect first.</source>
-        <translation>لا يمكن تدوير عنوان MAC أثناء الاتصال ب VPN. يرجى قطع الاتصال أولا.</translation>
     </message>
 </context>
 <context>
@@ -1471,12 +1554,40 @@ If the problem persists after a restart, please send a debug log and open a supp
         <translation>السماح بالوصول إلى الخدمات المحلية والطابعات أثناء الاتصال ب Windscribe.</translation>
     </message>
     <message>
-        <source>Spoof your device&apos;s physical address (MAC address).</source>
-        <translation>انتحال العنوان الفعلي لجهازك (عنوان MAC).</translation>
+        <source>Hydra Profile</source>
+        <translation>ملف تعريف Hydra</translation>
     </message>
     <message>
-        <source>MAC spoofing requires NetworkManager to be installed and running.</source>
-        <translation>يتطلب انتحال MAC تثبيت NetworkManager وتشغيله.</translation>
+        <source>Import Profile</source>
+        <translation>استيراد ملف التعريف</translation>
+    </message>
+    <message>
+        <source>Remove Profile</source>
+        <translation>إزالة ملف التعريف</translation>
+    </message>
+    <message>
+        <source>All locations</source>
+        <translation>جميع المواقع</translation>
+    </message>
+    <message>
+        <source>Connect to Windscribe through a private hydra server you run. Applies to WireGuard.</source>
+        <translation>اتصل بـ Windscribe عبر خادم hydra خاص تديره بنفسك. ينطبق على WireGuard.</translation>
+    </message>
+    <message>
+        <source>+1 more location</source>
+        <translation>+موقع واحد آخر</translation>
+    </message>
+    <message>
+        <source>+%1 more locations</source>
+        <translation>+%1 مواقع أخرى</translation>
+    </message>
+    <message>
+        <source>Select this location to connect through your hydra server.</source>
+        <translation>اختر هذا الموقع للاتصال عبر خادم hydra الخاص بك.</translation>
+    </message>
+    <message>
+        <source>Select one of these locations to connect through your hydra server.</source>
+        <translation>اختر أحد هذه المواقع للاتصال عبر خادم hydra الخاص بك.</translation>
     </message>
     <message>
         <source>Close all active TCP sockets when the VPN tunnel is established.</source>
@@ -1868,45 +1979,6 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>Tray Icon Colour</source>
         <translation>لون أيقونة الدرج</translation>
-    </message>
-</context>
-<context>
-    <name>PreferencesWindow::MacSpoofingGroup</name>
-    <message>
-        <source>You can only spoof an existing adapter.</source>
-        <translation>يمكنك فقط انتحال محول موجود.</translation>
-    </message>
-    <message>
-        <source>Cannot spoof on &apos;No Interface&apos;</source>
-        <translation>لا يمكن محاكاة ساخرة على &quot;لا واجهة&quot;</translation>
-    </message>
-    <message>
-        <source>Cannot spoof the current interface</source>
-        <translation>لا يمكن انتحال الواجهة الحالية</translation>
-    </message>
-    <message>
-        <source>The current primary interface must match the selected interface to spoof.</source>
-        <translation>يجب أن تتطابق الواجهة الأساسية الحالية مع الواجهة المحددة للانتحال.</translation>
-    </message>
-    <message>
-        <source>No Interface</source>
-        <translation>لا توجد واجهة</translation>
-    </message>
-    <message>
-        <source>MAC Spoofing</source>
-        <translation>انتحال ماك</translation>
-    </message>
-    <message>
-        <source>MAC Address</source>
-        <translation>عنوان MAC</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>واجهه</translation>
-    </message>
-    <message>
-        <source>Auto-Rotate MAC</source>
-        <translation>التدوير التلقائي لنظام MAC</translation>
     </message>
 </context>
 <context>
@@ -2821,6 +2893,126 @@ If the reinstall does not help, please contact Windscribe support for assistance
     <message>
         <source>Windscribe is already running in another user session on this computer. Quit Windscribe in that session, then try again.</source>
         <translation>يعمل Windscribe بالفعل في جلسة مستخدم آخر على هذا الكمبيوتر. يرجى إنهاء Windscribe في تلك الجلسة، ثم المحاولة مرة أخرى.</translation>
+    </message>
+    <message>
+        <source>%1 is required</source>
+        <translation>%1 مطلوب</translation>
+    </message>
+    <message>
+        <source>%1 must be a string</source>
+        <translation>يجب أن يكون %1 نصًا</translation>
+    </message>
+    <message>
+        <source>%1 must be 1-65535</source>
+        <translation>يجب أن يكون %1 بين 1-65535</translation>
+    </message>
+    <message>
+        <source>%1 must be a positive whole number</source>
+        <translation>يجب أن يكون %1 عددًا صحيحًا موجبًا</translation>
+    </message>
+    <message>
+        <source>%1 must be a hostname</source>
+        <translation>يجب أن يكون %1 اسم مضيف</translation>
+    </message>
+    <message>
+        <source>%1 must be an IPv4 address</source>
+        <translation>يجب أن يكون %1 عنوان IPv4</translation>
+    </message>
+    <message>
+        <source>must be an object</source>
+        <translation>يجب أن يكون كائنًا</translation>
+    </message>
+    <message>
+        <source>unknown field %1</source>
+        <translation>حقل غير معروف %1</translation>
+    </message>
+    <message>
+        <source>unsupported protocol %1</source>
+        <translation>بروتوكول غير مدعوم %1</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a hydra profile.</source>
+        <translation>الملف كبير جدًا ليكون ملف تعريف hydra.</translation>
+    </message>
+    <message>
+        <source>Not a hydra profile: the file is not a JSON object.</source>
+        <translation>ليس ملف تعريف hydra: الملف ليس كائن JSON.</translation>
+    </message>
+    <message>
+        <source>Not a hydra profile: kind must be %1.</source>
+        <translation>ليس ملف تعريف hydra: يجب أن تكون قيمة kind هي %1.</translation>
+    </message>
+    <message>
+        <source>This hydra profile is from an older hydra and names one server; ask for a new one.</source>
+        <translation>ملف تعريف hydra هذا من إصدار أقدم من hydra ويحدد خادمًا واحدًا؛ اطلب ملفًا جديدًا.</translation>
+    </message>
+    <message>
+        <source>Unsupported hydra profile version; this app reads versions 2 and 3.</source>
+        <translation>إصدار ملف تعريف hydra غير مدعوم؛ يقرأ هذا التطبيق الإصدارين 2 و3.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: unknown field %1.</source>
+        <translation>ملف تعريف hydra غير صالح: حقل غير معروف %1.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: %1.</source>
+        <translation>ملف تعريف hydra غير صالح: %1.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: all must be true or false.</source>
+        <translation>ملف تعريف hydra غير صالح: يجب أن تكون قيمة all هي true أو false.</translation>
+    </message>
+    <message>
+        <source>%1 must be an array</source>
+        <translation>يجب أن يكون %1 صفيفًا</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: it has no fronts or static IPs.</source>
+        <translation>ملف تعريف hydra غير صالح: لا يحتوي على أي fronts أو عناوين IP ثابتة.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: it has no fronts.</source>
+        <translation>ملف تعريف hydra غير صالح: لا يحتوي على أي fronts.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: front %1: %2.</source>
+        <translation>ملف تعريف hydra غير صالح: front %1: %2.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: front %1: entry %2 is listed twice.</source>
+        <translation>ملف تعريف hydra غير صالح: front %1: الإدخال %2 مدرج مرتين.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: static IP %1: %2.</source>
+        <translation>ملف تعريف hydra غير صالح: عنوان IP الثابت %1: %2.</translation>
+    </message>
+    <message>
+        <source>%1 is listed twice</source>
+        <translation>%1 مدرج مرتين</translation>
+    </message>
+    <message>
+        <source>%1 via %2</source>
+        <translation>%1 عبر %2</translation>
+    </message>
+    <message>
+        <source>%1 via %2 (not in the server list)</source>
+        <translation>%1 عبر %2 (غير موجود في قائمة الخوادم)</translation>
+    </message>
+    <message>
+        <source>%1 (not in your static IPs)</source>
+        <translation>%1 (ليس ضمن عناوين IP الثابتة الخاصة بك)</translation>
+    </message>
+    <message>
+        <source>Could not read the hydra profile: %1</source>
+        <translation>تعذّرت قراءة ملف تعريف hydra: %1</translation>
+    </message>
+    <message>
+        <source>Could not save the hydra profile: %1</source>
+        <translation>تعذّر حفظ ملف تعريف hydra: %1</translation>
+    </message>
+    <message>
+        <source>%1 (not in the server list)</source>
+        <translation>%1 (غير موجود في قائمة الخوادم)</translation>
     </message>
 </context>
 <context>

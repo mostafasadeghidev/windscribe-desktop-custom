@@ -300,6 +300,45 @@
     </message>
 </context>
 <context>
+    <name>LocalIPCServer</name>
+    <message>
+        <source>Malformed hydra profile command.</source>
+        <translation>Μη έγκυρη εντολή προφίλ hydra.</translation>
+    </message>
+    <message>
+        <source>Could not remove the hydra profile.</source>
+        <translation>Δεν ήταν δυνατή η κατάργηση του προφίλ hydra.</translation>
+    </message>
+    <message>
+        <source>Hydra profile removed.</source>
+        <translation>Το προφίλ Hydra καταργήθηκε.</translation>
+    </message>
+    <message>
+        <source>No hydra profile imported.</source>
+        <translation>Δεν έχει εισαχθεί προφίλ hydra.</translation>
+    </message>
+    <message>
+        <source>The imported hydra profile is not in use. %1</source>
+        <translation>Το εισηγμένο προφίλ hydra δεν χρησιμοποιείται. %1</translation>
+    </message>
+    <message>
+        <source>Hydra profile %1:</source>
+        <translation>Προφίλ Hydra %1:</translation>
+    </message>
+    <message>
+        <source>(unnamed)</source>
+        <translation>(χωρίς όνομα)</translation>
+    </message>
+    <message>
+        <source>It maps every location: all of them connect through your hydra server.</source>
+        <translation>Καλύπτει όλες τις τοποθεσίες: όλες συνδέονται μέσω του διακομιστή hydra σας.</translation>
+    </message>
+    <message>
+        <source>Connect to one of these locations to go through your hydra server; the others connect directly.</source>
+        <translation>Συνδεθείτε σε μία από αυτές τις τοποθεσίες για να περάσετε μέσω του διακομιστή hydra σας· οι υπόλοιπες συνδέονται απευθείας.</translation>
+    </message>
+</context>
+<context>
     <name>LogViewer::LogViewerWindow</name>
     <message>
         <source>Word Wrap</source>
@@ -454,6 +493,22 @@
         <source>Your username should not be an email address. Please try again.</source>
         <translation>Το όνομα χρήστη σας δεν πρέπει να είναι διεύθυνση email. Παρακαλώ προσπαθήστε ξανά.</translation>
     </message>
+    <message>
+        <source>Username must be 3 to 255 characters</source>
+        <translation>Το όνομα χρήστη πρέπει να αποτελείται από 3 έως 255 χαρακτήρες</translation>
+    </message>
+    <message>
+        <source>Use only A–Z, a–z, 0–9, _ and -</source>
+        <translation>Μόνο A–Z, a–z, 0–9, _ και -</translation>
+    </message>
+    <message>
+        <source>Password must be 8 to 255 characters</source>
+        <translation>Ο κωδικός πρόσβασης πρέπει να αποτελείται από 8 έως 255 χαρακτήρες</translation>
+    </message>
+    <message>
+        <source>An unknown error occurred.</source>
+        <translation>Παρουσιάστηκε άγνωστο σφάλμα.</translation>
+    </message>
 </context>
 <context>
     <name>LoginWindow::SignupWindowItem</name>
@@ -484,10 +539,6 @@
     <message>
         <source>Enter password</source>
         <translation>Εισάγετε τον κωδικό πρόσβασης</translation>
-    </message>
-    <message>
-        <source>8 or more characters with at least one uppercase and lowercase(ie. &quot;Hello1234&quot;, &quot;Solyanka&quot;).</source>
-        <translation>8 ή περισσότεροι χαρακτήρες με τουλάχιστον ένα κεφαλαίο και πεζό (δηλ. &quot;Hello1234&quot;, &quot;Solyanka&quot;).</translation>
     </message>
     <message>
         <source>Email (Optional)</source>
@@ -540,10 +591,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>Όλα τα αρχεία (*.*)</translation>
     </message>
     <message>
-        <source>Username must be at least 3 characters</source>
-        <translation>Το όνομα χρήστη πρέπει να αποτελείται από τουλάχιστον 3 χαρακτήρες</translation>
-    </message>
-    <message>
         <source>Your username should not be an email address.</source>
         <translation>Το όνομα χρήστη σας δεν πρέπει να είναι διεύθυνση email.</translation>
     </message>
@@ -554,6 +601,18 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
     <message>
         <source>Invalid hash</source>
         <translation>Μη έγκυρος κατακερματισμός</translation>
+    </message>
+    <message>
+        <source>Username must be 3 to 255 characters</source>
+        <translation>Το όνομα χρήστη πρέπει να αποτελείται από 3 έως 255 χαρακτήρες</translation>
+    </message>
+    <message>
+        <source>Use only A–Z, a–z, 0–9, _ and -</source>
+        <translation>Μόνο A–Z, a–z, 0–9, _ και -</translation>
+    </message>
+    <message>
+        <source>Password must be 8 to 255 characters</source>
+        <translation>Ο κωδικός πρόσβασης πρέπει να αποτελείται από 8 έως 255 χαρακτήρες</translation>
     </message>
 </context>
 <context>
@@ -638,14 +697,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>Η μορφή του επιλεγμένου αρχείου είναι λανθασμένη.</translation>
     </message>
     <message>
-        <source>Rotating MAC Address</source>
-        <translation>Περιστρεφόμενη διεύθυνση MAC</translation>
-    </message>
-    <message>
-        <source>Rotating your MAC address will result in a disconnect event from the current network. Are you sure?</source>
-        <translation>Η περιστροφή της διεύθυνσης MAC θα έχει ως αποτέλεσμα ένα συμβάν αποσύνδεσης από το τρέχον δίκτυο. Είσαι σίγουρος?</translation>
-    </message>
-    <message>
         <source>VPN is active</source>
         <translation>Το VPN είναι ενεργό</translation>
     </message>
@@ -710,8 +761,48 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>Αποσυνδεθεί</translation>
     </message>
     <message>
+        <source>Import Hydra Profile</source>
+        <translation>Εισαγωγή προφίλ Hydra</translation>
+    </message>
+    <message>
+        <source>Unable to import hydra profile</source>
+        <translation>Δεν είναι δυνατή η εισαγωγή του προφίλ hydra</translation>
+    </message>
+    <message>
+        <source>The imported hydra profile is not in use. %1</source>
+        <translation>Το εισηγμένο προφίλ hydra δεν χρησιμοποιείται. %1</translation>
+    </message>
+    <message>
         <source>The selected directory is writeable for other users. Custom configs in this directory may pose a potential security risk.</source>
         <translation>Ο επιλεγμένος κατάλογος είναι εγγράψιμος για άλλους χρήστες. Οι προσαρμοσμένες ρυθμίσεις παραμέτρων σε αυτόν τον κατάλογο ενδέχεται να αποτελούν πιθανό κίνδυνο για την ασφάλεια.</translation>
+    </message>
+    <message>
+        <source>MAC Spoofing Removed</source>
+        <translation>Η πλαστογράφηση MAC καταργήθηκε</translation>
+    </message>
+    <message>
+        <source>MAC spoofing has been removed. Your spoofed MAC address stays active until you restart your computer or network adapter. To use a random address on Wi-Fi, turn on Random hardware addresses.</source>
+        <translation>Η πλαστογράφηση MAC καταργήθηκε. Η πλαστογραφημένη διεύθυνση MAC παραμένει ενεργή έως ότου επανεκκινήσετε τον υπολογιστή ή τον προσαρμογέα δικτύου σας. Για να χρησιμοποιήσετε τυχαία διεύθυνση σε Wi-Fi, ενεργοποιήστε την επιλογή «Τυχαίες διευθύνσεις υλικού».</translation>
+    </message>
+    <message>
+        <source>Open Wi-Fi Settings</source>
+        <translation>Άνοιγμα ρυθμίσεων Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Κλείσιμο</translation>
+    </message>
+    <message>
+        <source>MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, set Private Wi-Fi address to Rotating in System Settings &gt; Wi-Fi &gt; Details.</source>
+        <translation>Η πλαστογράφηση MAC δεν είναι πλέον διαθέσιμη στο Windscribe. Για να χρησιμοποιήσετε τυχαία διεύθυνση MAC σε Wi-Fi, ορίστε την επιλογή «Ιδιωτική διεύθυνση Wi-Fi» σε «Εναλλασσόμενη» στη διαδρομή Ρυθμίσεις συστήματος &gt; Wi-Fi &gt; Λεπτομέρειες.</translation>
+    </message>
+    <message>
+        <source>MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, update to macOS 15 or later, then set Private Wi-Fi address to Rotating in System Settings &gt; Wi-Fi &gt; Details.</source>
+        <translation>Η πλαστογράφηση MAC δεν είναι πλέον διαθέσιμη στο Windscribe. Για να χρησιμοποιήσετε τυχαία διεύθυνση MAC σε Wi-Fi, ενημερώστε σε macOS 15 ή νεότερη έκδοση και, στη συνέχεια, ορίστε την επιλογή «Ιδιωτική διεύθυνση Wi-Fi» σε «Εναλλασσόμενη» στη διαδρομή Ρυθμίσεις συστήματος &gt; Wi-Fi &gt; Λεπτομέρειες.</translation>
+    </message>
+    <message>
+        <source>MAC spoofing has been removed. Your network connection may still use the spoofed MAC address. To change it, set its cloned MAC address to Random, or clear it, in your network settings.</source>
+        <translation>Η πλαστογράφηση MAC καταργήθηκε. Η σύνδεση δικτύου σας ενδέχεται να εξακολουθεί να χρησιμοποιεί την πλαστογραφημένη διεύθυνση MAC. Για να την αλλάξετε, ορίστε την κλωνοποιημένη διεύθυνση MAC της σύνδεσης σε «Τυχαία» ή διαγράψτε την στις ρυθμίσεις δικτύου.</translation>
     </message>
     <message>
         <source>Installation Incomplete</source>
@@ -852,26 +943,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>Επικοινωνήστε με την Υποστήριξη</translation>
     </message>
     <message>
-        <source>Windscribe has detected that %1 is using a high amount of CPU due to a potential conflict with the VPN connection. Do you want to disable the Windscribe TCP socket termination feature that may be causing this issue?</source>
-        <translation>Το Windscribe εντόπισε ότι το %1 χρησιμοποιεί μεγάλη ποσότητα CPU λόγω πιθανής διένεξης με τη σύνδεση VPN. Θέλετε να απενεργοποιήσετε τη δυνατότητα τερματισμού υποδοχής TCP Windscrib που μπορεί να προκαλεί αυτό το πρόβλημα;</translation>
-    </message>
-    <message>
-        <source>High CPU Usage</source>
-        <translation>Υψηλή χρήση CPU</translation>
-    </message>
-    <message>
-        <source>MAC Spoofing Failed</source>
-        <translation>Η πλαστογράφηση MAC απέτυχε</translation>
-    </message>
-    <message>
-        <source>Your network adapter does not support MAC spoofing. Try a different adapter.</source>
-        <translation>Ο προσαρμογέας δικτύου σας δεν υποστηρίζει πλαστογράφηση MAC. Δοκιμάστε έναν διαφορετικό προσαρμογέα.</translation>
-    </message>
-    <message>
-        <source>Could not spoof MAC address.  Please try a different network interface or contact support.</source>
-        <translation>Δεν ήταν δυνατή η πλαστογράφηση της διεύθυνσης MAC.  Δοκιμάστε μια διαφορετική διεπαφή δικτύου ή επικοινωνήστε με την υποστήριξη.</translation>
-    </message>
-    <message>
         <source>Detection Error</source>
         <translation>Σφάλμα ανίχνευσης</translation>
     </message>
@@ -970,6 +1041,22 @@ If the problem persists after a restart, please send a debug log and open a supp
         <translation>Το Windscrib δεν μπόρεσε να δημιουργήσει τη διαμόρφωση σύνδεσης. Εάν αυτό το σφάλμα παραμένει, στείλτε ένα αρχείο καταγραφής εντοπισμού σφαλμάτων και ανοίξτε ένα δελτίο υποστήριξης.</translation>
     </message>
     <message>
+        <source>Can&apos;t reach your hydra server</source>
+        <translation>Ο διακομιστής hydra σας δεν είναι προσβάσιμος</translation>
+    </message>
+    <message>
+        <source>Windscribe couldn&apos;t connect through the hydra server at %1. Check that it&apos;s running (hydra doctor), or remove the hydra profile in Preferences &gt; Connection to connect without it.</source>
+        <translation>Το Windscribe δεν μπόρεσε να συνδεθεί μέσω του διακομιστή hydra στο %1. Ελέγξτε ότι εκτελείται (hydra doctor) ή καταργήστε το προφίλ hydra στις Προτιμήσεις &gt; Σύνδεση για να συνδεθείτε χωρίς αυτό.</translation>
+    </message>
+    <message>
+        <source>Hydra needs WireGuard</source>
+        <translation>Το Hydra απαιτεί WireGuard</translation>
+    </message>
+    <message>
+        <source>This location is set to connect through your hydra server, which works with WireGuard only. Choose WireGuard or Auto, or remove the hydra profile in Preferences &gt; Connection.</source>
+        <translation>Αυτή η τοποθεσία έχει ρυθμιστεί να συνδέεται μέσω του διακομιστή hydra σας, ο οποίος λειτουργεί μόνο με WireGuard. Επιλέξτε WireGuard ή Auto, ή καταργήστε το προφίλ hydra στις Προτιμήσεις &gt; Σύνδεση.</translation>
+    </message>
+    <message>
         <source>The Remote Access Connection Manager (RasMan) service is not running and could not be started. This prevents IKEv2 from being used on this PC. Please try another connection mode or investigate why this core Windows service is unable to start.</source>
         <translation>Η υπηρεσία Remote Access Connection Manager (RasMan) δεν εκτελείται και δεν ήταν δυνατή η εκκίνησή της. Αυτό αποτρέπει τη χρήση του IKEv2 σε αυτόν τον υπολογιστή. Δοκιμάστε μια άλλη λειτουργία σύνδεσης ή διερευνήστε γιατί δεν είναι δυνατή η εκκίνηση αυτής της βασικής υπηρεσίας των Windows.</translation>
     </message>
@@ -1060,10 +1147,6 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>Creating your account...</source>
         <translation>Δημιουργία λογαριασμού...</translation>
-    </message>
-    <message>
-        <source>Cannot rotate MAC address while connected to VPN. Please disconnect first.</source>
-        <translation>Δεν είναι δυνατή η περιστροφή της διεύθυνσης MAC κατά τη σύνδεση σε VPN. Αποσυνδεθείτε πρώτα.</translation>
     </message>
 </context>
 <context>
@@ -1487,12 +1570,40 @@ If the problem persists after a restart, please send a debug log and open a supp
         <translation>Επιτρέψτε την πρόσβαση σε τοπικές υπηρεσίες και εκτυπωτές ενώ είστε συνδεδεμένοι στο Windscrib.</translation>
     </message>
     <message>
-        <source>Spoof your device&apos;s physical address (MAC address).</source>
-        <translation>Πλαστογραφήστε τη φυσική διεύθυνση της συσκευής σας (διεύθυνση MAC).</translation>
+        <source>Hydra Profile</source>
+        <translation>Προφίλ Hydra</translation>
     </message>
     <message>
-        <source>MAC spoofing requires NetworkManager to be installed and running.</source>
-        <translation>Η πλαστογράφηση MAC απαιτεί την εγκατάσταση και εκτέλεση του NetworkManager.</translation>
+        <source>Import Profile</source>
+        <translation>Εισαγωγή προφίλ</translation>
+    </message>
+    <message>
+        <source>Remove Profile</source>
+        <translation>Κατάργηση προφίλ</translation>
+    </message>
+    <message>
+        <source>All locations</source>
+        <translation>Όλες οι τοποθεσίες</translation>
+    </message>
+    <message>
+        <source>Connect to Windscribe through a private hydra server you run. Applies to WireGuard.</source>
+        <translation>Συνδεθείτε στο Windscribe μέσω ενός ιδιωτικού διακομιστή hydra που εκτελείτε εσείς. Ισχύει για το WireGuard.</translation>
+    </message>
+    <message>
+        <source>+1 more location</source>
+        <translation>+1 ακόμη τοποθεσία</translation>
+    </message>
+    <message>
+        <source>+%1 more locations</source>
+        <translation>+%1 ακόμη τοποθεσίες</translation>
+    </message>
+    <message>
+        <source>Select this location to connect through your hydra server.</source>
+        <translation>Επιλέξτε αυτή την τοποθεσία για σύνδεση μέσω του διακομιστή hydra σας.</translation>
+    </message>
+    <message>
+        <source>Select one of these locations to connect through your hydra server.</source>
+        <translation>Επιλέξτε μία από αυτές τις τοποθεσίες για σύνδεση μέσω του διακομιστή hydra σας.</translation>
     </message>
     <message>
         <source>Close all active TCP sockets when the VPN tunnel is established.</source>
@@ -1868,45 +1979,6 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>Reset</source>
         <translation>Επαναφορά</translation>
-    </message>
-</context>
-<context>
-    <name>PreferencesWindow::MacSpoofingGroup</name>
-    <message>
-        <source>Cannot spoof on &apos;No Interface&apos;</source>
-        <translation>Δεν είναι δυνατή η πλαστογράφηση στο &quot;No Interface&quot;</translation>
-    </message>
-    <message>
-        <source>You can only spoof an existing adapter.</source>
-        <translation>Μπορείτε να πλαστογραφήσετε μόνο έναν υπάρχοντα προσαρμογέα.</translation>
-    </message>
-    <message>
-        <source>Cannot spoof the current interface</source>
-        <translation>Δεν είναι δυνατή η πλαστογράφηση της τρέχουσας διεπαφής</translation>
-    </message>
-    <message>
-        <source>The current primary interface must match the selected interface to spoof.</source>
-        <translation>Η τρέχουσα κύρια διεπαφή πρέπει να ταιριάζει με την επιλεγμένη διεπαφή για πλαστογράφηση.</translation>
-    </message>
-    <message>
-        <source>No Interface</source>
-        <translation>Χωρίς διεπαφή</translation>
-    </message>
-    <message>
-        <source>MAC Spoofing</source>
-        <translation>Πλαστογράφηση MAC</translation>
-    </message>
-    <message>
-        <source>MAC Address</source>
-        <translation>Διεύθυνση MAC</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>Διεπαφή</translation>
-    </message>
-    <message>
-        <source>Auto-Rotate MAC</source>
-        <translation>Αυτόματη περιστροφή MAC</translation>
     </message>
 </context>
 <context>
@@ -2821,6 +2893,126 @@ If the reinstall does not help, please contact Windscribe support for assistance
     <message>
         <source>Windscribe is already running in another user session on this computer. Quit Windscribe in that session, then try again.</source>
         <translation>Το Windscribe εκτελείται ήδη στην περίοδο λειτουργίας άλλου χρήστη σε αυτόν τον υπολογιστή. Πραγματοποιήστε έξοδο από το Windscribe σε εκείνη την περίοδο λειτουργίας και δοκιμάστε ξανά.</translation>
+    </message>
+    <message>
+        <source>%1 is required</source>
+        <translation>Το %1 είναι υποχρεωτικό</translation>
+    </message>
+    <message>
+        <source>%1 must be a string</source>
+        <translation>Το %1 πρέπει να είναι συμβολοσειρά</translation>
+    </message>
+    <message>
+        <source>%1 must be 1-65535</source>
+        <translation>Το %1 πρέπει να είναι 1-65535</translation>
+    </message>
+    <message>
+        <source>%1 must be a positive whole number</source>
+        <translation>Το %1 πρέπει να είναι θετικός ακέραιος αριθμός</translation>
+    </message>
+    <message>
+        <source>%1 must be a hostname</source>
+        <translation>Το %1 πρέπει να είναι όνομα κεντρικού υπολογιστή</translation>
+    </message>
+    <message>
+        <source>%1 must be an IPv4 address</source>
+        <translation>Το %1 πρέπει να είναι διεύθυνση IPv4</translation>
+    </message>
+    <message>
+        <source>must be an object</source>
+        <translation>πρέπει να είναι αντικείμενο</translation>
+    </message>
+    <message>
+        <source>unknown field %1</source>
+        <translation>άγνωστο πεδίο %1</translation>
+    </message>
+    <message>
+        <source>unsupported protocol %1</source>
+        <translation>μη υποστηριζόμενο πρωτόκολλο %1</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a hydra profile.</source>
+        <translation>Το αρχείο είναι πολύ μεγάλο για να είναι προφίλ hydra.</translation>
+    </message>
+    <message>
+        <source>Not a hydra profile: the file is not a JSON object.</source>
+        <translation>Δεν είναι προφίλ hydra: το αρχείο δεν είναι αντικείμενο JSON.</translation>
+    </message>
+    <message>
+        <source>Not a hydra profile: kind must be %1.</source>
+        <translation>Δεν είναι προφίλ hydra: το kind πρέπει να είναι %1.</translation>
+    </message>
+    <message>
+        <source>This hydra profile is from an older hydra and names one server; ask for a new one.</source>
+        <translation>Αυτό το προφίλ hydra προέρχεται από παλαιότερη έκδοση του hydra και ορίζει έναν διακομιστή· ζητήστε ένα νέο.</translation>
+    </message>
+    <message>
+        <source>Unsupported hydra profile version; this app reads versions 2 and 3.</source>
+        <translation>Μη υποστηριζόμενη έκδοση προφίλ hydra· αυτή η εφαρμογή διαβάζει τις εκδόσεις 2 και 3.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: unknown field %1.</source>
+        <translation>Μη έγκυρο προφίλ hydra: άγνωστο πεδίο %1.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: %1.</source>
+        <translation>Μη έγκυρο προφίλ hydra: %1.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: all must be true or false.</source>
+        <translation>Μη έγκυρο προφίλ hydra: το all πρέπει να είναι true ή false.</translation>
+    </message>
+    <message>
+        <source>%1 must be an array</source>
+        <translation>Το %1 πρέπει να είναι πίνακας</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: it has no fronts or static IPs.</source>
+        <translation>Μη έγκυρο προφίλ hydra: δεν έχει fronts ή στατικές IP.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: it has no fronts.</source>
+        <translation>Μη έγκυρο προφίλ hydra: δεν έχει fronts.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: front %1: %2.</source>
+        <translation>Μη έγκυρο προφίλ hydra: front %1: %2.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: front %1: entry %2 is listed twice.</source>
+        <translation>Μη έγκυρο προφίλ hydra: front %1: η καταχώριση %2 εμφανίζεται δύο φορές.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: static IP %1: %2.</source>
+        <translation>Μη έγκυρο προφίλ hydra: στατική IP %1: %2.</translation>
+    </message>
+    <message>
+        <source>%1 is listed twice</source>
+        <translation>Το %1 εμφανίζεται δύο φορές</translation>
+    </message>
+    <message>
+        <source>%1 via %2</source>
+        <translation>%1 μέσω %2</translation>
+    </message>
+    <message>
+        <source>%1 via %2 (not in the server list)</source>
+        <translation>%1 μέσω %2 (δεν υπάρχει στη λίστα διακομιστών)</translation>
+    </message>
+    <message>
+        <source>%1 (not in your static IPs)</source>
+        <translation>%1 (δεν είναι στις στατικές IP σας)</translation>
+    </message>
+    <message>
+        <source>Could not read the hydra profile: %1</source>
+        <translation>Δεν ήταν δυνατή η ανάγνωση του προφίλ hydra: %1</translation>
+    </message>
+    <message>
+        <source>Could not save the hydra profile: %1</source>
+        <translation>Δεν ήταν δυνατή η αποθήκευση του προφίλ hydra: %1</translation>
+    </message>
+    <message>
+        <source>%1 (not in the server list)</source>
+        <translation>%1 (δεν υπάρχει στη λίστα διακομιστών)</translation>
     </message>
 </context>
 <context>

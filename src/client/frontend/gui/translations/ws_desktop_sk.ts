@@ -300,6 +300,45 @@
     </message>
 </context>
 <context>
+    <name>LocalIPCServer</name>
+    <message>
+        <source>Malformed hydra profile command.</source>
+        <translation>Chybný príkaz profilu hydra.</translation>
+    </message>
+    <message>
+        <source>Could not remove the hydra profile.</source>
+        <translation>Profil hydra sa nepodarilo odstrániť.</translation>
+    </message>
+    <message>
+        <source>Hydra profile removed.</source>
+        <translation>Profil hydra bol odstránený.</translation>
+    </message>
+    <message>
+        <source>No hydra profile imported.</source>
+        <translation>Nie je importovaný žiadny profil hydra.</translation>
+    </message>
+    <message>
+        <source>The imported hydra profile is not in use. %1</source>
+        <translation>Importovaný profil hydra sa nepoužíva. %1</translation>
+    </message>
+    <message>
+        <source>Hydra profile %1:</source>
+        <translation>Profil hydra %1:</translation>
+    </message>
+    <message>
+        <source>(unnamed)</source>
+        <translation>(bez názvu)</translation>
+    </message>
+    <message>
+        <source>It maps every location: all of them connect through your hydra server.</source>
+        <translation>Pokrýva všetky lokality: všetky sa pripájajú cez váš server hydra.</translation>
+    </message>
+    <message>
+        <source>Connect to one of these locations to go through your hydra server; the others connect directly.</source>
+        <translation>Pripojte sa k jednej z týchto lokalít, aby ste išli cez váš server hydra; ostatné sa pripájajú priamo.</translation>
+    </message>
+</context>
+<context>
     <name>LogViewer::LogViewerWindow</name>
     <message>
         <source>Word Wrap</source>
@@ -454,6 +493,22 @@
         <source>Your username should not be an email address. Please try again.</source>
         <translation>Vaše používateľské meno by nemalo byť e-mailová adresa. Prosím, skúste to znova.</translation>
     </message>
+    <message>
+        <source>Username must be 3 to 255 characters</source>
+        <translation>Používateľské meno musí mať 3 až 255 znakov</translation>
+    </message>
+    <message>
+        <source>Use only A–Z, a–z, 0–9, _ and -</source>
+        <translation>Len A–Z, a–z, 0–9, _ a -</translation>
+    </message>
+    <message>
+        <source>Password must be 8 to 255 characters</source>
+        <translation>Heslo musí mať 8 až 255 znakov</translation>
+    </message>
+    <message>
+        <source>An unknown error occurred.</source>
+        <translation>Vyskytla sa neznáma chyba.</translation>
+    </message>
 </context>
 <context>
     <name>LoginWindow::SignupWindowItem</name>
@@ -484,10 +539,6 @@
     <message>
         <source>Enter password</source>
         <translation>Zadajte heslo</translation>
-    </message>
-    <message>
-        <source>8 or more characters with at least one uppercase and lowercase(ie. &quot;Hello1234&quot;, &quot;Solyanka&quot;).</source>
-        <translation>8 alebo viac znakov s aspoň jedným veľkým a malým (napr. &quot;Hello1234&quot;, &quot;Solyanka&quot;).</translation>
     </message>
     <message>
         <source>Email (Optional)</source>
@@ -540,10 +591,6 @@ Ak stratíte hash účtu, je navždy preč a podpora vám ho nemôže pomôcť o
         <translation>Všetky súbory (*.*)</translation>
     </message>
     <message>
-        <source>Username must be at least 3 characters</source>
-        <translation>Používateľské meno musí mať aspoň 3 znaky</translation>
-    </message>
-    <message>
         <source>Your username should not be an email address.</source>
         <translation>Vaše používateľské meno by nemalo byť e-mailová adresa.</translation>
     </message>
@@ -554,6 +601,18 @@ Ak stratíte hash účtu, je navždy preč a podpora vám ho nemôže pomôcť o
     <message>
         <source>Invalid hash</source>
         <translation>Neplatný hash</translation>
+    </message>
+    <message>
+        <source>Username must be 3 to 255 characters</source>
+        <translation>Používateľské meno musí mať 3 až 255 znakov</translation>
+    </message>
+    <message>
+        <source>Use only A–Z, a–z, 0–9, _ and -</source>
+        <translation>Len A–Z, a–z, 0–9, _ a -</translation>
+    </message>
+    <message>
+        <source>Password must be 8 to 255 characters</source>
+        <translation>Heslo musí mať 8 až 255 znakov</translation>
     </message>
 </context>
 <context>
@@ -606,10 +665,6 @@ Ak stratíte hash účtu, je navždy preč a podpora vám ho nemôže pomôcť o
         <translation>VPN je aktívna</translation>
     </message>
     <message>
-        <source>Rotating your MAC address will result in a disconnect event from the current network. Are you sure?</source>
-        <translation>Rotácia vašej MAC adresy spôsobí odpojenie od aktuálnej siete. Naozaj?</translation>
-    </message>
-    <message>
         <source>Cannot detect appropriate packet size while connected. Please disconnect first.</source>
         <translation>Počas pripojenia nie je možné zistiť vhodnú veľkosť paketu. Najprv sa odpojte.</translation>
     </message>
@@ -658,8 +713,48 @@ Ak stratíte hash účtu, je navždy preč a podpora vám ho nemôže pomôcť o
         <translation>Odpojené</translation>
     </message>
     <message>
+        <source>Import Hydra Profile</source>
+        <translation>Importovať profil Hydra</translation>
+    </message>
+    <message>
+        <source>Unable to import hydra profile</source>
+        <translation>Profil hydra sa nepodarilo importovať</translation>
+    </message>
+    <message>
+        <source>The imported hydra profile is not in use. %1</source>
+        <translation>Importovaný profil hydra sa nepoužíva. %1</translation>
+    </message>
+    <message>
         <source>The selected directory is writeable for other users. Custom configs in this directory may pose a potential security risk.</source>
         <translation>Vybraný adresár je zapisovateľný pre ostatných používateľov. Vlastné konfigurácie v tomto adresári môžu predstavovať potenciálne bezpečnostné riziko.</translation>
+    </message>
+    <message>
+        <source>MAC Spoofing Removed</source>
+        <translation>Podvrhnutie MAC adresy odstránené</translation>
+    </message>
+    <message>
+        <source>MAC spoofing has been removed. Your spoofed MAC address stays active until you restart your computer or network adapter. To use a random address on Wi-Fi, turn on Random hardware addresses.</source>
+        <translation>Podvrhnutie MAC adresy bolo odstránené. Podvrhnutá MAC adresa zostane aktívna, kým nereštartujete počítač alebo sieťový adaptér. Ak chcete v sieti Wi-Fi používať náhodnú adresu, zapnite „Náhodné hardvérové adresy“.</translation>
+    </message>
+    <message>
+        <source>Open Wi-Fi Settings</source>
+        <translation>Otvoriť nastavenia Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Zavrieť</translation>
+    </message>
+    <message>
+        <source>MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, set Private Wi-Fi address to Rotating in System Settings &gt; Wi-Fi &gt; Details.</source>
+        <translation>Podvrhnutie MAC adresy už vo Windscribe nie je k dispozícii. Ak chcete v sieti Wi-Fi používať náhodnú MAC adresu, nastavte v časti Systémové nastavenia &gt; Wi-Fi &gt; Detaily položku „Privátna Wi-Fi adresa“ na „Otáčanie“.</translation>
+    </message>
+    <message>
+        <source>MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, update to macOS 15 or later, then set Private Wi-Fi address to Rotating in System Settings &gt; Wi-Fi &gt; Details.</source>
+        <translation>Podvrhnutie MAC adresy už vo Windscribe nie je k dispozícii. Ak chcete v sieti Wi-Fi používať náhodnú MAC adresu, aktualizujte systém na macOS 15 alebo novší a potom nastavte v časti Systémové nastavenia &gt; Wi-Fi &gt; Detaily položku „Privátna Wi-Fi adresa“ na „Otáčanie“.</translation>
+    </message>
+    <message>
+        <source>MAC spoofing has been removed. Your network connection may still use the spoofed MAC address. To change it, set its cloned MAC address to Random, or clear it, in your network settings.</source>
+        <translation>Podvrhnutie MAC adresy bolo odstránené. Sieťové pripojenie môže stále používať podvrhnutú MAC adresu. Ak to chcete zmeniť, nastavte v nastaveniach siete klonovanú MAC adresu pripojenia na „Náhodná“ alebo ju vymažte.</translation>
     </message>
     <message>
         <source>Installation Incomplete</source>
@@ -748,26 +843,6 @@ Ak stratíte hash účtu, je navždy preč a podpora vám ho nemôže pomôcť o
         <translation>Chyba služby</translation>
     </message>
     <message>
-        <source>Windscribe has detected that %1 is using a high amount of CPU due to a potential conflict with the VPN connection. Do you want to disable the Windscribe TCP socket termination feature that may be causing this issue?</source>
-        <translation>Windscribe zistil, že %1 využíva vysoké množstvo CPU kvôli potenciálnemu konfliktu s pripojením VPN. Chcete vypnúť funkciu uzavretia soketu TCP Windscribe, ktorá môže spôsobovať tento problém?</translation>
-    </message>
-    <message>
-        <source>High CPU Usage</source>
-        <translation>Vysoké využitie CPU</translation>
-    </message>
-    <message>
-        <source>MAC Spoofing Failed</source>
-        <translation>Podvrhnutie MAC adresy sa nepodarilo</translation>
-    </message>
-    <message>
-        <source>Your network adapter does not support MAC spoofing. Try a different adapter.</source>
-        <translation>Váš sieťový adaptér nepodporuje podvrhnutie MAC adresy. Skúste použiť iný adaptér.</translation>
-    </message>
-    <message>
-        <source>Could not spoof MAC address.  Please try a different network interface or contact support.</source>
-        <translation>Nepodarilo sa podvrhnúť MAC adresu.  Skúste použiť iné sieťové rozhranie alebo kontaktujte podporu.</translation>
-    </message>
-    <message>
         <source>Detection Error</source>
         <translation>Chyba detekcie</translation>
     </message>
@@ -832,6 +907,22 @@ Ak problém pretrváva aj po reštarte, pošlite nám denník ladenia, otvorte �
     <message>
         <source>Windscribe could not generate the connection configuration. If this error persists, please send a debug log and open a support ticket.</source>
         <translation>Windscribe nedokázal vygenerovať konfiguráciu spojenia. Ak táto chyba pretrváva, pošlite prosím debug log a otvorte ticket na podporu.</translation>
+    </message>
+    <message>
+        <source>Can&apos;t reach your hydra server</source>
+        <translation>Váš server hydra je nedostupný</translation>
+    </message>
+    <message>
+        <source>Windscribe couldn&apos;t connect through the hydra server at %1. Check that it&apos;s running (hydra doctor), or remove the hydra profile in Preferences &gt; Connection to connect without it.</source>
+        <translation>Windscribe sa nemohol pripojiť cez server hydra na %1. Skontrolujte, či je spustený (hydra doctor), alebo odstráňte profil hydra v Predvoľby &gt; Pripojenie a pripojte sa bez neho.</translation>
+    </message>
+    <message>
+        <source>Hydra needs WireGuard</source>
+        <translation>Hydra vyžaduje WireGuard</translation>
+    </message>
+    <message>
+        <source>This location is set to connect through your hydra server, which works with WireGuard only. Choose WireGuard or Auto, or remove the hydra profile in Preferences &gt; Connection.</source>
+        <translation>Táto lokalita sa pripája cez váš server hydra, ktorý funguje iba s WireGuard. Vyberte WireGuard alebo Auto, alebo odstráňte profil hydra v Predvoľby &gt; Pripojenie.</translation>
     </message>
     <message>
         <source>The Remote Access Connection Manager (RasMan) service is not running and could not be started. This prevents IKEv2 from being used on this PC. Please try another connection mode or investigate why this core Windows service is unable to start.</source>
@@ -912,10 +1003,6 @@ Ak problém pretrváva aj po reštarte, pošlite nám denník ladenia, otvorte �
     <message>
         <source>IKEv2 connectivity is not available in MacOS Lockdown Mode. Please disable Lockdown Mode in System Settings or change your connection settings.</source>
         <translation>Pripojenie IKEv2 nie je k dispozícii v režime blokovania MacOS. Vypnite režim blokovania v nastaveniach systému alebo zmeňte nastavenia pripojenia.</translation>
-    </message>
-    <message>
-        <source>Rotating MAC Address</source>
-        <translation>Rotácia MAC adries</translation>
     </message>
     <message>
         <source>Wi-Fi is off</source>
@@ -1060,10 +1147,6 @@ Ak problém pretrváva aj po reštarte, pošlite nám denník ladenia, otvorte �
     <message>
         <source>Creating your account...</source>
         <translation>Vytváram si účet...</translation>
-    </message>
-    <message>
-        <source>Cannot rotate MAC address while connected to VPN. Please disconnect first.</source>
-        <translation>Nemôžem otáčať MAC adresu, keď som pripojený na VPN. Prosím, najprv sa odpoj.</translation>
     </message>
 </context>
 <context>
@@ -1475,12 +1558,40 @@ Ak problém pretrváva aj po reštarte, pošlite nám denník ladenia, otvorte �
         <translation>Povolenie prístupu k lokálnym službám a tlačiarňam počas pripojenia k Windscribe.</translation>
     </message>
     <message>
-        <source>Spoof your device&apos;s physical address (MAC address).</source>
-        <translation>Podvrhnite fyzickú adresu zariadenia (MAC adresu).</translation>
+        <source>Hydra Profile</source>
+        <translation>Profil Hydra</translation>
     </message>
     <message>
-        <source>MAC spoofing requires NetworkManager to be installed and running.</source>
-        <translation>MAC spoofing vyžaduje inštaláciu a spustenie NetworkManagera.</translation>
+        <source>Import Profile</source>
+        <translation>Importovať profil</translation>
+    </message>
+    <message>
+        <source>Remove Profile</source>
+        <translation>Odstrániť profil</translation>
+    </message>
+    <message>
+        <source>All locations</source>
+        <translation>Všetky lokality</translation>
+    </message>
+    <message>
+        <source>Connect to Windscribe through a private hydra server you run. Applies to WireGuard.</source>
+        <translation>Pripojte sa k Windscribe cez vlastný súkromný server hydra. Platí pre WireGuard.</translation>
+    </message>
+    <message>
+        <source>+1 more location</source>
+        <translation>+1 ďalšia lokalita</translation>
+    </message>
+    <message>
+        <source>+%1 more locations</source>
+        <translation>+ďalšie lokality: %1</translation>
+    </message>
+    <message>
+        <source>Select this location to connect through your hydra server.</source>
+        <translation>Vyberte túto lokalitu na pripojenie cez váš server hydra.</translation>
+    </message>
+    <message>
+        <source>Select one of these locations to connect through your hydra server.</source>
+        <translation>Vyberte jednu z týchto lokalít na pripojenie cez váš server hydra.</translation>
     </message>
     <message>
         <source>Close all active TCP sockets when the VPN tunnel is established.</source>
@@ -1868,45 +1979,6 @@ Ak problém pretrváva aj po reštarte, pošlite nám denník ladenia, otvorte �
     <message>
         <source>Tray Icon Colour</source>
         <translation>Farba ikony v systémovom paneli</translation>
-    </message>
-</context>
-<context>
-    <name>PreferencesWindow::MacSpoofingGroup</name>
-    <message>
-        <source>Cannot spoof on &apos;No Interface&apos;</source>
-        <translation>Nie je možné podvrhnúť pre &apos;Žiadne rozhranie&apos;</translation>
-    </message>
-    <message>
-        <source>You can only spoof an existing adapter.</source>
-        <translation>Podvrhnúť môžete iba existujúci adaptér.</translation>
-    </message>
-    <message>
-        <source>Cannot spoof the current interface</source>
-        <translation>Podvrhnutie nie je možné pre aktuálne rozhranie</translation>
-    </message>
-    <message>
-        <source>The current primary interface must match the selected interface to spoof.</source>
-        <translation>Aktuálne primárne rozhranie sa musí zhodovať s vybraným rozhraním na podvrhnutie.</translation>
-    </message>
-    <message>
-        <source>No Interface</source>
-        <translation>Žiadne rozhranie</translation>
-    </message>
-    <message>
-        <source>MAC Spoofing</source>
-        <translation>Podvrhnutie MAC</translation>
-    </message>
-    <message>
-        <source>MAC Address</source>
-        <translation>MAC adresa</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>Rozhranie</translation>
-    </message>
-    <message>
-        <source>Auto-Rotate MAC</source>
-        <translation>Automatické rotovanie MAC</translation>
     </message>
 </context>
 <context>
@@ -2821,6 +2893,126 @@ Ak preinštalovanie nepomôže, obráťte sa na podporu Windscribe a požiadajte
     <message>
         <source>Windscribe is already running in another user session on this computer. Quit Windscribe in that session, then try again.</source>
         <translation>Windscribe už beží v relácii iného používateľa na tomto počítači. Ukončite Windscribe v danej relácii a skúste to znova.</translation>
+    </message>
+    <message>
+        <source>%1 is required</source>
+        <translation>%1 je povinné</translation>
+    </message>
+    <message>
+        <source>%1 must be a string</source>
+        <translation>%1 musí byť reťazec</translation>
+    </message>
+    <message>
+        <source>%1 must be 1-65535</source>
+        <translation>%1 musí byť 1-65535</translation>
+    </message>
+    <message>
+        <source>%1 must be a positive whole number</source>
+        <translation>%1 musí byť kladné celé číslo</translation>
+    </message>
+    <message>
+        <source>%1 must be a hostname</source>
+        <translation>%1 musí byť názov hostiteľa</translation>
+    </message>
+    <message>
+        <source>%1 must be an IPv4 address</source>
+        <translation>%1 musí byť adresa IPv4</translation>
+    </message>
+    <message>
+        <source>must be an object</source>
+        <translation>musí byť objekt</translation>
+    </message>
+    <message>
+        <source>unknown field %1</source>
+        <translation>neznáme pole %1</translation>
+    </message>
+    <message>
+        <source>unsupported protocol %1</source>
+        <translation>nepodporovaný protokol %1</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a hydra profile.</source>
+        <translation>Súbor je príliš veľký na to, aby bol profilom hydra.</translation>
+    </message>
+    <message>
+        <source>Not a hydra profile: the file is not a JSON object.</source>
+        <translation>Nie je to profil hydra: súbor nie je objekt JSON.</translation>
+    </message>
+    <message>
+        <source>Not a hydra profile: kind must be %1.</source>
+        <translation>Nie je to profil hydra: kind musí byť %1.</translation>
+    </message>
+    <message>
+        <source>This hydra profile is from an older hydra and names one server; ask for a new one.</source>
+        <translation>Tento profil hydra pochádza zo staršej verzie hydra a uvádza iba jeden server; požiadajte o nový.</translation>
+    </message>
+    <message>
+        <source>Unsupported hydra profile version; this app reads versions 2 and 3.</source>
+        <translation>Nepodporovaná verzia profilu hydra; táto aplikácia číta verzie 2 a 3.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: unknown field %1.</source>
+        <translation>Neplatný profil hydra: neznáme pole %1.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: %1.</source>
+        <translation>Neplatný profil hydra: %1.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: all must be true or false.</source>
+        <translation>Neplatný profil hydra: all musí byť true alebo false.</translation>
+    </message>
+    <message>
+        <source>%1 must be an array</source>
+        <translation>%1 musí byť pole</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: it has no fronts or static IPs.</source>
+        <translation>Neplatný profil hydra: neobsahuje žiadne fronts ani statické IP adresy.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: it has no fronts.</source>
+        <translation>Neplatný profil hydra: neobsahuje žiadne fronts.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: front %1: %2.</source>
+        <translation>Neplatný profil hydra: front %1: %2.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: front %1: entry %2 is listed twice.</source>
+        <translation>Neplatný profil hydra: front %1: položka %2 je uvedená dvakrát.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: static IP %1: %2.</source>
+        <translation>Neplatný profil hydra: statická IP adresa %1: %2.</translation>
+    </message>
+    <message>
+        <source>%1 is listed twice</source>
+        <translation>%1 je uvedené dvakrát</translation>
+    </message>
+    <message>
+        <source>%1 via %2</source>
+        <translation>%1 cez %2</translation>
+    </message>
+    <message>
+        <source>%1 via %2 (not in the server list)</source>
+        <translation>%1 cez %2 (nie je v zozname serverov)</translation>
+    </message>
+    <message>
+        <source>%1 (not in your static IPs)</source>
+        <translation>%1 (nie je medzi vašimi statickými IP adresami)</translation>
+    </message>
+    <message>
+        <source>Could not read the hydra profile: %1</source>
+        <translation>Profil hydra sa nepodarilo načítať: %1</translation>
+    </message>
+    <message>
+        <source>Could not save the hydra profile: %1</source>
+        <translation>Profil hydra sa nepodarilo uložiť: %1</translation>
+    </message>
+    <message>
+        <source>%1 (not in the server list)</source>
+        <translation>%1 (nie je v zozname serverov)</translation>
     </message>
 </context>
 <context>

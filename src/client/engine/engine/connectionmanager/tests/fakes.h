@@ -3,6 +3,8 @@
 #include <QPointer>
 #include <QVector>
 
+#include <optional>
+
 #include "engine/adaptergatewayinfo.h"
 #include "engine/connectionmanager/attemptstrategy/iconnectionattemptstrategy.h"
 #include "engine/connectionmanager/attemptstrategy/iconnectionattemptstrategyfactory.h"
@@ -222,7 +224,11 @@ public:
         lastCreated_->setTunnelDefaultDns(tunnelDefaultDns_);
         return lastCreated_;
     }
-    void removeIkev2ConnectionFromOS() override { removeIkev2Count_++; }
+    void removeIkev2ConnectionFromOS(bool isLogout) override
+    {
+        removeIkev2Count_++;
+        lastRemoveIkev2IsLogout_ = isLogout;
+    }
     bool hasUsableStoredConfig() const override { return hasUsableStoredConfig_; }
     void removeStoredConfig() override { removeStoredConfigCount_++; }
 
@@ -231,6 +237,7 @@ public:
     FakeConnection *lastCreated() const { return lastCreated_.data(); }
     int createdCount() const { return createdCount_; }
     int removeIkev2Count() const { return removeIkev2Count_; }
+    std::optional<bool> lastRemoveIkev2IsLogout() const { return lastRemoveIkev2IsLogout_; }
     int removeStoredConfigCount() const { return removeStoredConfigCount_; }
     void setHasUsableStoredConfig(bool value) { hasUsableStoredConfig_ = value; }
     int prevTeardownCountAtCreate() const { return prevTeardownCountAtCreate_; }
@@ -253,6 +260,7 @@ private:
     int removeStoredConfigCount_ = 0;
     int createdCount_ = 0;
     int removeIkev2Count_ = 0;
+    std::optional<bool> lastRemoveIkev2IsLogout_;
     int prevTeardownCountAtCreate_ = -1;
     int teardownTotal_ = 0;
 };
@@ -355,6 +363,7 @@ public:
     bool hasProtocolChanged() override { return hasProtocolChanged_; }
     bool shouldWaitForNetwork() const override { return waitForNetwork_; }
     bool shouldRetryOnAttemptFailure() const override { return retryOnAttemptFailure_; }
+    ConnectError giveUpError() const override { return giveUpError_; }
 
     void setCurrentConnectionSettings(const CurrentConnectionDescr &descr) { currentConnectionDescr_ = descr; }
     void setFailed(bool failed) { isFailed_ = failed; }
@@ -364,6 +373,7 @@ public:
     void setAutoResolveHostnames(bool value) { autoResolveHostnames_ = value; }
     void setWaitForNetwork(bool value) { waitForNetwork_ = value; }
     void setRetryOnAttemptFailure(bool value) { retryOnAttemptFailure_ = value; }
+    void setGiveUpError(ConnectError err) { giveUpError_ = err; }
     void driveProtocolStatusChanged() { emit protocolStatusChanged({}, isAutomaticMode_); }
     // Bounded so a budget-accounting regression fails assertions instead of hanging the suite.
     void exhaustCachedConfigBudget()
@@ -384,6 +394,7 @@ private:
     bool autoResolveHostnames_ = true;
     bool waitForNetwork_ = true;
     bool retryOnAttemptFailure_ = false;
+    ConnectError giveUpError_ = ConnectError::kNoError;
     int resetCount_ = 0;
     int putFailedConnectionCount_ = 0;
 };
@@ -412,6 +423,7 @@ public:
         lastCreated_->setAutoResolveHostnames(autoResolveHostnames_);
         lastCreated_->setWaitForNetwork(waitForNetwork_);
         lastCreated_->setRetryOnAttemptFailure(retryOnAttemptFailure_);
+        lastCreated_->setGiveUpError(giveUpError_);
         // Mirror the production factory: the fresh strategy receives the availability snapshot.
         lastCreated_->setCachedConfigAvailability(hasUsableCachedWgConfig);
         return lastCreated_;
@@ -428,6 +440,7 @@ public:
     void setAutoResolveHostnames(bool value) { autoResolveHostnames_ = value; }
     void setWaitForNetwork(bool value) { waitForNetwork_ = value; }
     void setRetryOnAttemptFailure(bool value) { retryOnAttemptFailure_ = value; }
+    void setGiveUpError(ConnectError err) { giveUpError_ = err; }
 
 private:
     QPointer<FakeConnectionAttemptStrategy> lastCreated_;
@@ -439,6 +452,7 @@ private:
     bool autoResolveHostnames_ = true;
     bool waitForNetwork_ = true;
     bool retryOnAttemptFailure_ = false;
+    ConnectError giveUpError_ = ConnectError::kNoError;
 };
 
 // CM owns the ISleepEvents it is handed (setParent + SAFE_DELETE); tests keep a raw pointer only to

@@ -21,6 +21,10 @@ public:
 
     void start();
     void setDisconnectedByKeyLimit();
+    // The GUI shows or takes down its WireGuard key limit prompt, so a CLI waiting on the connection can say so.
+    void setKeyLimitPromptPending(bool isPending);
+    // The GUI took the CAPTCHA solution; the login goes on without it.
+    void clearCaptchaRequired();
 
 signals:
     void connectToLocation(const LocationID &id, const types::Protocol &protocol, uint port);
@@ -28,6 +32,8 @@ signals:
     void setKeyLimitBehavior(bool deleteKey);
     void setIgnoreSslErrors(bool ignore);
     void update();
+    // windscribe-cli imported or removed the hydra profile.
+    void hydraProfileChanged();
 
 private slots:
     void onServerCallbackAcceptFunction(IPC::Connection *connection);
@@ -63,6 +69,7 @@ private:
 
     bool isCaptchaRequired_ = false;
     QString asciiArt_;
+    bool isKeyLimitPromptPending_ = false;
 
     UPDATE_VERSION_STATE updateState_;
     UPDATE_VERSION_ERROR updateError_;
@@ -97,4 +104,5 @@ private:
     void reply(IPC::Connection *connection, const IPC::Command &command);
     QList<IPC::CliCommands::IpcLocation> locationsList(IPC::CliCommands::LocationType type) const;
     void sendLocations(IPC::Connection *connection, const QList<IPC::CliCommands::IpcLocation> &locations, IPC::CliCommands::LocationType type);
+    IPC::CliCommands::Acknowledge hydraProfileAnswer(const IPC::CliCommands::SetHydraProfile &cmd) const;
 };

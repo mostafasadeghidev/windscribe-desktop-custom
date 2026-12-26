@@ -10,8 +10,8 @@
       {
         "kind": "git",
         "repository": "https://github.com/Windscribe/ws-vcpkg-registry",
-        "reference": "dccef93be8c0fe34b513317176d749ab70cc2718",
-        "baseline": "dccef93be8c0fe34b513317176d749ab70cc2718",
+        "reference": "df4d60feb9f857cd521517f6f0a15feb624abb09",
+        "baseline": "df4d60feb9f857cd521517f6f0a15feb624abb09",
         "packages": [
           "amneziawg",
           "boost-context",
@@ -34,7 +34,8 @@
           "skyr-url",
           "spdlog",
           "tap-windows6-driver",
-          "wireguard-windows"
+          "wireguard-windows",
+          "wstunnel"
         ]
       }
     ]

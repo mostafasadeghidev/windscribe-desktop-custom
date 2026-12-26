@@ -12,9 +12,6 @@
 #include "languagecontroller.h"
 #include "tooltips/tooltipcontroller.h"
 #include "utils/hardcodedsettings.h"
-#ifdef Q_OS_LINUX
-#include "utils/linuxutils.h"
-#endif
 
 extern QWidget *g_mainWindow;
 
@@ -32,7 +29,6 @@ ConnectionWindowItem::ConnectionWindowItem(ScalableGraphicsObject *parent, Prefe
     connect(preferences, &Preferences::connectionSettingsChanged, this, &ConnectionWindowItem::onConnectionModePreferencesChanged);
     connect(preferences, &Preferences::packetSizeChanged, this, &ConnectionWindowItem::onPacketSizePreferencesChanged);
     connect(preferences, &Preferences::isAllowLanTrafficChanged, this, &ConnectionWindowItem::onIsAllowLanTrafficPreferencesChanged);
-    connect(preferences, &Preferences::macAddrSpoofingChanged, this, &ConnectionWindowItem::onMacAddrSpoofingPreferencesChanged);
     connect(preferences, &Preferences::connectedDnsInfoChanged, this, &ConnectionWindowItem::onConnectedDnsPreferencesChanged);
     connect(preferences, &Preferences::decoyTrafficSettingsChanged, this, &ConnectionWindowItem::onDecoyTrafficPreferencesChanged);
     connect(preferences_, &Preferences::shareSecureHotspotChanged, this, &ConnectionWindowItem::onSecureHotspotPreferencesChanged);
@@ -116,22 +112,6 @@ ConnectionWindowItem::ConnectionWindowItem(ScalableGraphicsObject *parent, Prefe
     allowLanTrafficGroup_->addItem(checkBoxAllowLanTraffic_);
     addItem(allowLanTrafficGroup_);
 
-    macSpoofingGroup_ = new MacSpoofingGroup(this);
-    connect(macSpoofingGroup_, &MacSpoofingGroup::macAddrSpoofingChanged, this, &ConnectionWindowItem::onMacAddrSpoofingPreferencesChangedByUser);
-    connect(macSpoofingGroup_, &MacSpoofingGroup::cycleMacAddressClick, this, &ConnectionWindowItem::cycleMacAddressClick);
-    macSpoofingGroup_->setMacSpoofingSettings(preferences->macAddrSpoofing());
-    addItem(macSpoofingGroup_);
-#ifdef Q_OS_MACOS
-    macSpoofingGroup_->setVisible(false);
-#elif defined(Q_OS_LINUX)
-    // Spoofing is applied through live nmcli calls, so it needs NetworkManager actually running, not just
-    // installed/enabled. Decide once here; onLanguageChanged() reuses this so it only swaps the string.
-    isMacSpoofingSupported_ = LinuxUtils::isNetworkManagerActive();
-    if (!isMacSpoofingSupported_) {
-        macSpoofingGroup_->setEnabled(false);
-    }
-#endif
-
 #if defined(Q_OS_WIN)
     terminateSocketsGroup_ = new PreferenceGroup(this);
     terminateSocketsItem_ = new ToggleItem(terminateSocketsGroup_, tr("Terminate Sockets"));
@@ -159,6 +139,24 @@ ConnectionWindowItem::ConnectionWindowItem(ScalableGraphicsObject *parent, Prefe
     decoyTrafficGroup_->setDecoyTrafficSettings(preferences->decoyTrafficSettings());
     connect(decoyTrafficGroup_, &DecoyTrafficGroup::decoyTrafficSettingsChanged, this, &ConnectionWindowItem::onDecoyTrafficSettingsChangedByUser);
     addItem(decoyTrafficGroup_);
+
+    hydraProfileGroup_ = new PreferenceGroup(this);
+    hydraProfileItem_ = new LinkItem(hydraProfileGroup_, LinkItem::LinkType::TEXT_ONLY);
+    hydraProfileItem_->setIcon(ImageResourcesSvg::instance().getIndependentPixmap("preferences/IMPORT_ICON"));
+    hydraProfileGroup_->addItem(hydraProfileItem_);
+    for (LinkItem *&item : hydraLocationItems_) {
+        item = new LinkItem(hydraProfileGroup_, LinkItem::LinkType::TEXT_ONLY);
+        hydraProfileGroup_->addItem(item);
+        hydraProfileGroup_->hideItems(hydraProfileGroup_->indexOf(item), -1, PreferenceGroup::FLAG_NO_ANIMATION);
+    }
+    importHydraProfileItem_ = new LinkItem(hydraProfileGroup_, LinkItem::LinkType::SUBPAGE_LINK);
+    connect(importHydraProfileItem_, &LinkItem::clicked, this, &ConnectionWindowItem::importHydraProfileClick);
+    hydraProfileGroup_->addItem(importHydraProfileItem_);
+    removeHydraProfileItem_ = new LinkItem(hydraProfileGroup_, LinkItem::LinkType::BLANK_LINK);
+    connect(removeHydraProfileItem_, &LinkItem::clicked, this, &ConnectionWindowItem::removeHydraProfileClick);
+    hydraProfileGroup_->addItem(removeHydraProfileItem_);
+    hydraProfileGroup_->hideItems(hydraProfileGroup_->indexOf(removeHydraProfileItem_), -1, PreferenceGroup::FLAG_NO_ANIMATION);
+    addItem(hydraProfileGroup_);
 
     clearWifiHistoryGroup_ = new PreferenceGroup(this);
     clearWifiHistoryItem_ = new LinkItem(clearWifiHistoryGroup_, LinkItem::LinkType::SUBPAGE_LINK);
@@ -193,16 +191,6 @@ void ConnectionWindowItem::setScreen(CONNECTION_SCREEN_TYPE subScreen)
     currentScreen_ = subScreen;
     if (subScreen == CONNECTION_SCREEN_HOME) {
         checkLocalDns();
-#ifdef Q_OS_LINUX
-        // Re-evaluate NetworkManager availability every time the connection page is shown, so a mid-session
-        // NM stop/start is reflected here instead of being frozen at the value sampled at GUI startup.
-        const bool supported = LinuxUtils::isNetworkManagerActive();
-        if (supported != isMacSpoofingSupported_) {
-            isMacSpoofingSupported_ = supported;
-            macSpoofingGroup_->setEnabled(isMacSpoofingSupported_);
-            updateMacSpoofingDescription();
-        }
-#endif
     }
 }
 
@@ -214,11 +202,6 @@ void ConnectionWindowItem::checkLocalDns()
 void ConnectionWindowItem::onControldDevicesFetched(CONTROLD_FETCH_RESULT result, const QList<QPair<QString, QString>> &devices)
 {
     connectedDnsGroup_->onControldDevicesFetched(result, devices);
-}
-
-void ConnectionWindowItem::setCurrentNetwork(const types::NetworkInterface &networkInterface)
-{
-    macSpoofingGroup_->setCurrentNetwork(networkInterface);
 }
 
 void ConnectionWindowItem::setPacketSizeDetectionState(bool on)
@@ -279,11 +262,6 @@ void ConnectionWindowItem::onPacketSizePreferencesChangedByUser(const types::Pac
     preferences_->setPacketSize(ps);
 }
 
-void ConnectionWindowItem::onMacAddrSpoofingPreferencesChangedByUser(const types::MacAddrSpoofing &mas)
-{
-    preferences_->setMacAddrSpoofing(mas);
-}
-
 void ConnectionWindowItem::onTerminateSocketsPreferencesChangedByUser(bool isChecked)
 {
 #if defined(Q_OS_WIN)
@@ -327,11 +305,6 @@ void ConnectionWindowItem::onConnectionModePreferencesChanged(const types::Conne
 void ConnectionWindowItem::onPacketSizePreferencesChanged(const types::PacketSize &ps)
 {
     packetSizeGroup_->setPacketSizeSettings(ps);
-}
-
-void ConnectionWindowItem::onMacAddrSpoofingPreferencesChanged(const types::MacAddrSpoofing &mas)
-{
-    macSpoofingGroup_->setMacSpoofingSettings(mas);
 }
 
 void ConnectionWindowItem::onTerminateSocketsPreferencesChanged(bool b)
@@ -403,8 +376,6 @@ void ConnectionWindowItem::onLanguageChanged()
                                              QString("https://%1/features/lan-traffic").arg(HardcodedSettings::instance().windscribeServerUrl()));
     checkBoxAllowLanTraffic_->setCaption(tr("Allow LAN Traffic"));
 
-    updateMacSpoofingDescription();
-
 #if defined(Q_OS_WIN)
     terminateSocketsItem_->setCaption(tr("Terminate Sockets"));
     terminateSocketsItem_->setDescription(tr("Close all active TCP sockets when the VPN tunnel is established."),
@@ -415,21 +386,80 @@ void ConnectionWindowItem::onLanguageChanged()
 
     proxyGatewayGroup_->setDescription(tr("Configure your TV, gaming console, or other devices that support proxy servers."),
                                        QString("https://%1/features/proxy-gateway").arg(HardcodedSettings::instance().windscribeServerUrl()));
+    hydraProfileItem_->setTitle(tr("Hydra Profile"));
+    importHydraProfileItem_->setTitle(tr("Import Profile"));
+    removeHydraProfileItem_->setTitle(tr("Remove Profile"));
+    updateHydraProfileDescription();
     clearWifiHistoryItem_->setTitle(tr("Clear Wi-Fi History"));
     clearWifiHistoryGroup_->setDescription(tr("Remove Wi-Fi SSID and MAC information from your operating system to prevent location history tracking."),
                                             QString("https://%1/features/clear-wifi-history").arg(HardcodedSettings::instance().windscribeServerUrl()));
 }
 
-void ConnectionWindowItem::updateMacSpoofingDescription()
+void ConnectionWindowItem::setHydraProfile(bool imported, const HydraProfile::Locations &locations, const QString &problem)
 {
-    const QString url = QString("https://%1/features/mac-spoofing").arg(HardcodedSettings::instance().windscribeServerUrl());
-    QString description = tr("Spoof your device's physical address (MAC address).");
-#ifdef Q_OS_LINUX
-    if (!isMacSpoofingSupported_) {
-        description = tr("MAC spoofing requires NetworkManager to be installed and running.");
+    if (imported != hydraImported_) {
+        const int removeIndex = hydraProfileGroup_->indexOf(removeHydraProfileItem_);
+        if (imported) {
+            hydraProfileGroup_->showItems(removeIndex);
+        } else {
+            hydraProfileGroup_->hideItems(removeIndex);
+        }
     }
-#endif
-    macSpoofingGroup_->setDescription(description, url);
+    hydraImported_ = imported;
+    hydraLocations_ = locations;
+    hydraProblem_ = problem;
+    updateHydraProfileDescription();
+}
+
+void ConnectionWindowItem::updateHydraProfileDescription()
+{
+    // The rows name the locations to select; "All locations" stands for every location in the server list, and
+    // only the profile's static IPs follow it.
+    const bool usable = hydraImported_ && hydraProblem_.isEmpty();
+    QStringList rows;
+    if (usable) {
+        if (hydraLocations_.all) {
+            rows << tr("All locations");
+        }
+        rows << hydraLocations_.shown;
+    }
+    for (int i = 0; i < HydraProfile::kShownLocations; ++i) {
+        const bool show = i < rows.size();
+        if (show) {
+            hydraLocationItems_[i]->setTitle(rows[i]);
+        }
+        if (show != hydraLocationShown_[i]) {
+            const int index = hydraProfileGroup_->indexOf(hydraLocationItems_[i]);
+            if (show) {
+                hydraProfileGroup_->showItems(index);
+            } else {
+                hydraProfileGroup_->hideItems(index);
+            }
+            hydraLocationShown_[i] = show;
+        }
+    }
+
+    const QString url = QString("https://%1/features/hydra").arg(HardcodedSettings::instance().windscribeServerUrl());
+    if (!hydraImported_) {
+        hydraProfileGroup_->setDescription(tr("Connect to Windscribe through a private hydra server you run. Applies to WireGuard."), url);
+    } else if (!hydraProblem_.isEmpty()) {
+        hydraProfileGroup_->setDescription(hydraProblem_, url);
+    } else if (hydraLocations_.all && hydraLocations_.more == 0) {
+        hydraProfileGroup_->setDescription(QString());
+    } else {
+        QStringList lines;
+        if (hydraLocations_.more == 1) {
+            lines << tr("+1 more location");
+        } else if (hydraLocations_.more > 1) {
+            lines << tr("+%1 more locations").arg(hydraLocations_.more);
+        }
+        if (!hydraLocations_.all) {
+            lines << (hydraLocations_.shown.size() + hydraLocations_.more == 1
+                          ? tr("Select this location to connect through your hydra server.")
+                          : tr("Select one of these locations to connect through your hydra server."));
+        }
+        hydraProfileGroup_->setDescription(lines.join("\n"), url);
+    }
 }
 
 void ConnectionWindowItem::onIsAllowLanTrafficPreferencesChangedByUser(bool b)

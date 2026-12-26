@@ -35,19 +35,15 @@ std::string clearWifiHistoryData(const std::string &pars);
 std::string addHosts(const std::string &pars);
 std::string removeHosts(const std::string &pars);
 std::string closeAllTcpConnections(const std::string &pars);
-std::string getProcessesList(const std::string &pars);
 std::string whitelistPorts(const std::string &pars);
 std::string deleteWhitelistPorts(const std::string &pars);
 std::string enableDnsLeaksProtection(const std::string &pars);
 std::string disableDnsLeaksProtection(const std::string &pars);
 std::string reinstallWanIkev2(const std::string &pars);
 std::string enableWanIkev2(const std::string &pars);
-std::string setMacAddressSpoof(const std::string &pars);
-std::string removeMacAddressSpoof(const std::string &pars);
-std::string resetNetworkAdapter(const std::string &pars);
 std::string addIKEv2DefaultRoute(const std::string &pars);
 std::string removeAppNetworkProfiles(const std::string &pars);
-std::string setIKEv2IPSecParameters(const std::string &pars, HANDLE clientPipe);
+std::string disableIKEv2MODP2048Support(const std::string &pars);
 std::string createOpenVpnAdapter(const std::string &pars);
 std::string removeOpenVpnAdapter(const std::string &pars);
 std::string disableDohSettings(const std::string &pars);
@@ -55,6 +51,7 @@ std::string enableDohSettings(const std::string &pars);
 std::string ssidFromInterfaceGUID(const std::string &pars);
 std::string installerStageAndVerify(const std::string &pars);
 std::string installerCleanupStaged(const std::string &pars);
+std::string setDebugTrace(const std::string &pars);
 
 static const std::map<const HelperCommand, std::function<std::string(const std::string &)>> kCommands = {
     { HelperCommand::setSplitTunnelingSettings, setSplitTunnelingSettings },
@@ -86,19 +83,15 @@ static const std::map<const HelperCommand, std::function<std::string(const std::
     { HelperCommand::addHosts, addHosts },
     { HelperCommand::removeHosts, removeHosts },
     { HelperCommand::closeAllTcpConnections, closeAllTcpConnections },
-    { HelperCommand::getProcessesList, getProcessesList },
     { HelperCommand::whitelistPorts, whitelistPorts },
     { HelperCommand::deleteWhitelistPorts, deleteWhitelistPorts },
     { HelperCommand::enableDnsLeaksProtection, enableDnsLeaksProtection },
     { HelperCommand::disableDnsLeaksProtection, disableDnsLeaksProtection },
     { HelperCommand::reinstallWanIkev2, reinstallWanIkev2 },
     { HelperCommand::enableWanIkev2, enableWanIkev2 },
-    { HelperCommand::setMacAddressRegistryValueSz, setMacAddressSpoof },
-    { HelperCommand::removeMacAddressRegistryProperty, removeMacAddressSpoof },
-    { HelperCommand::resetNetworkAdapter, resetNetworkAdapter },
     { HelperCommand::addIKEv2DefaultRoute, addIKEv2DefaultRoute },
     { HelperCommand::removeAppNetworkProfiles, removeAppNetworkProfiles },
-    // setIKEv2IPSecParameters is dispatched directly by processCommand (needs the client pipe handle).
+    { HelperCommand::disableIKEv2MODP2048Support, disableIKEv2MODP2048Support },
     { HelperCommand::createOpenVpnAdapter, createOpenVpnAdapter },
     { HelperCommand::removeOpenVpnAdapter, removeOpenVpnAdapter },
     { HelperCommand::disableDohSettings, disableDohSettings },
@@ -106,6 +99,7 @@ static const std::map<const HelperCommand, std::function<std::string(const std::
     { HelperCommand::ssidFromInterfaceGUID, ssidFromInterfaceGUID },
     { HelperCommand::installerStageAndVerify, installerStageAndVerify },
     { HelperCommand::installerCleanupStaged, installerCleanupStaged },
+    { HelperCommand::setDebugTrace, setDebugTrace },
 };
 
 std::string processCommand(HelperCommand cmdId, const std::string &pars, HANDLE clientPipe);

@@ -300,6 +300,45 @@
     </message>
 </context>
 <context>
+    <name>LocalIPCServer</name>
+    <message>
+        <source>Malformed hydra profile command.</source>
+        <translation>hydra प्रोफ़ाइल कमांड गलत है।</translation>
+    </message>
+    <message>
+        <source>Could not remove the hydra profile.</source>
+        <translation>hydra प्रोफ़ाइल हटाई नहीं जा सकी।</translation>
+    </message>
+    <message>
+        <source>Hydra profile removed.</source>
+        <translation>Hydra प्रोफ़ाइल हटा दी गई।</translation>
+    </message>
+    <message>
+        <source>No hydra profile imported.</source>
+        <translation>कोई hydra प्रोफ़ाइल इम्पोर्ट नहीं की गई है।</translation>
+    </message>
+    <message>
+        <source>The imported hydra profile is not in use. %1</source>
+        <translation>इम्पोर्ट की गई hydra प्रोफ़ाइल उपयोग में नहीं है। %1</translation>
+    </message>
+    <message>
+        <source>Hydra profile %1:</source>
+        <translation>Hydra प्रोफ़ाइल %1:</translation>
+    </message>
+    <message>
+        <source>(unnamed)</source>
+        <translation>(बिना नाम)</translation>
+    </message>
+    <message>
+        <source>It maps every location: all of them connect through your hydra server.</source>
+        <translation>यह हर लोकेशन को मैप करती है: सभी आपके hydra सर्वर के ज़रिए कनेक्ट होती हैं।</translation>
+    </message>
+    <message>
+        <source>Connect to one of these locations to go through your hydra server; the others connect directly.</source>
+        <translation>अपने hydra सर्वर के ज़रिए जाने के लिए इनमें से किसी एक लोकेशन से कनेक्ट करें; बाकी सीधे कनेक्ट होती हैं।</translation>
+    </message>
+</context>
+<context>
     <name>LogViewer::LogViewerWindow</name>
     <message>
         <source>Word Wrap</source>
@@ -454,6 +493,22 @@
         <source>Your username should not be an email address. Please try again.</source>
         <translation>आपका उपयोगकर्ता नाम ईमेल पता नहीं होना चाहिए। कृपया पुन: प्रयास करें.</translation>
     </message>
+    <message>
+        <source>Username must be 3 to 255 characters</source>
+        <translation>उपयोगकर्ता नाम 3 से 255 वर्णों का होना चाहिए</translation>
+    </message>
+    <message>
+        <source>Use only A–Z, a–z, 0–9, _ and -</source>
+        <translation>केवल A–Z, a–z, 0–9, _ और -</translation>
+    </message>
+    <message>
+        <source>Password must be 8 to 255 characters</source>
+        <translation>पासवर्ड 8 से 255 वर्णों का होना चाहिए</translation>
+    </message>
+    <message>
+        <source>An unknown error occurred.</source>
+        <translation>कोई अज्ञात त्रुटि उत्पन्न हुई।</translation>
+    </message>
 </context>
 <context>
     <name>LoginWindow::SignupWindowItem</name>
@@ -484,10 +539,6 @@
     <message>
         <source>Enter password</source>
         <translation>पासवर्ड दर्ज करें</translation>
-    </message>
-    <message>
-        <source>8 or more characters with at least one uppercase and lowercase(ie. &quot;Hello1234&quot;, &quot;Solyanka&quot;).</source>
-        <translation>कम से कम एक अपरकेस और लोअरकेस के साथ 8 या अधिक वर्ण (यानी। &quot;हैलो1234&quot;, &quot;सोल्यंका&quot;)।</translation>
     </message>
     <message>
         <source>Email (Optional)</source>
@@ -540,10 +591,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>सभी फ़ाइलें (*.*)</translation>
     </message>
     <message>
-        <source>Username must be at least 3 characters</source>
-        <translation>उपयोगकर्ता नाम कम से कम 3 वर्णों का होना चाहिए</translation>
-    </message>
-    <message>
         <source>Your username should not be an email address.</source>
         <translation>आपका उपयोगकर्ता नाम ईमेल पता नहीं होना चाहिए।</translation>
     </message>
@@ -554,6 +601,18 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
     <message>
         <source>Invalid hash</source>
         <translation>अमान्य हैश</translation>
+    </message>
+    <message>
+        <source>Username must be 3 to 255 characters</source>
+        <translation>उपयोगकर्ता नाम 3 से 255 वर्णों का होना चाहिए</translation>
+    </message>
+    <message>
+        <source>Use only A–Z, a–z, 0–9, _ and -</source>
+        <translation>केवल A–Z, a–z, 0–9, _ और -</translation>
+    </message>
+    <message>
+        <source>Password must be 8 to 255 characters</source>
+        <translation>पासवर्ड 8 से 255 वर्णों का होना चाहिए</translation>
     </message>
 </context>
 <context>
@@ -606,10 +665,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>VPN सक्रिय है</translation>
     </message>
     <message>
-        <source>Rotating your MAC address will result in a disconnect event from the current network. Are you sure?</source>
-        <translation>अपने मैक पते को घुमाने से वर्तमान नेटवर्क से डिस्कनेक्ट ईवेंट होगा। क्या आपको यकीन है?</translation>
-    </message>
-    <message>
         <source>Cannot detect appropriate packet size while connected. Please disconnect first.</source>
         <translation>कनेक्ट करते समय उपयुक्त पैकेट आकार का पता नहीं लगा सकता. कृपया पहले डिस्कनेक्ट करें।</translation>
     </message>
@@ -634,10 +689,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>हमने पाया है कि आपकी नेटवर्क सेटिंग्स विंडस्क्राइब में हस्तक्षेप कर सकती हैं।  कृपया समस्या निवारण के लिए हमें एक डीबग लॉग भेजें.</translation>
     </message>
     <message>
-        <source>Could not spoof MAC address.  Please try a different network interface or contact support.</source>
-        <translation>MAC पते को स्पूफ नहीं कर सका.  कृपया किसी भिन्न नेटवर्क इंटरफ़ेस का प्रयास करें या समर्थन से संपर्क करें.</translation>
-    </message>
-    <message>
         <source>Could not download update.  Please try again or use a different network.</source>
         <translation>अद्यतन डाउनलोड नहीं किया जा सका.  कृपया पुन: प्रयास करें या किसी भिन्न नेटवर्क का उपयोग करें.</translation>
     </message>
@@ -656,6 +707,22 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
     <message>
         <source>Windscribe could not generate the connection configuration. If this error persists, please send a debug log and open a support ticket.</source>
         <translation>Windscribe कनेक्शन कॉन्फ़िगरेशन जनरेट नहीं कर सका। यदि यह त्रुटि बनी रहती है, तो कृपया एक डीबग लॉग भेजें और एक समर्थन टिकट खोलें।</translation>
+    </message>
+    <message>
+        <source>Can&apos;t reach your hydra server</source>
+        <translation>आपके hydra सर्वर तक नहीं पहुँचा जा सका</translation>
+    </message>
+    <message>
+        <source>Windscribe couldn&apos;t connect through the hydra server at %1. Check that it&apos;s running (hydra doctor), or remove the hydra profile in Preferences &gt; Connection to connect without it.</source>
+        <translation>Windscribe %1 पर मौजूद hydra सर्वर के ज़रिए कनेक्ट नहीं कर सका। जाँचें कि वह चल रहा है (hydra doctor), या उसके बिना कनेक्ट करने के लिए प्राथमिकताएँ &gt; नाता में hydra प्रोफ़ाइल हटा दें।</translation>
+    </message>
+    <message>
+        <source>Hydra needs WireGuard</source>
+        <translation>Hydra के लिए WireGuard ज़रूरी है</translation>
+    </message>
+    <message>
+        <source>This location is set to connect through your hydra server, which works with WireGuard only. Choose WireGuard or Auto, or remove the hydra profile in Preferences &gt; Connection.</source>
+        <translation>यह लोकेशन आपके hydra सर्वर के ज़रिए कनेक्ट होने के लिए सेट है, जो केवल WireGuard के साथ काम करता है। WireGuard या Auto चुनें, या प्राथमिकताएँ &gt; नाता में hydra प्रोफ़ाइल हटा दें।</translation>
     </message>
     <message>
         <source>The Remote Access Connection Manager (RasMan) service is not running and could not be started. This prevents IKEv2 from being used on this PC. Please try another connection mode or investigate why this core Windows service is unable to start.</source>
@@ -694,8 +761,48 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>डिस्कनेक्ट</translation>
     </message>
     <message>
+        <source>Import Hydra Profile</source>
+        <translation>Hydra प्रोफ़ाइल इम्पोर्ट करें</translation>
+    </message>
+    <message>
+        <source>Unable to import hydra profile</source>
+        <translation>hydra प्रोफ़ाइल इम्पोर्ट नहीं की जा सकी</translation>
+    </message>
+    <message>
+        <source>The imported hydra profile is not in use. %1</source>
+        <translation>इम्पोर्ट की गई hydra प्रोफ़ाइल उपयोग में नहीं है। %1</translation>
+    </message>
+    <message>
         <source>The selected directory is writeable for other users. Custom configs in this directory may pose a potential security risk.</source>
         <translation>चयनित निर्देशिका अन्य उपयोगकर्ताओं के लिए लिखने योग्य है। इस निर्देशिका में कस्टम कॉन्फ़िगरेशन एक संभावित सुरक्षा जोखिम पैदा कर सकता है।</translation>
+    </message>
+    <message>
+        <source>MAC Spoofing Removed</source>
+        <translation>MAC स्पूफिंग हटा दी गई</translation>
+    </message>
+    <message>
+        <source>MAC spoofing has been removed. Your spoofed MAC address stays active until you restart your computer or network adapter. To use a random address on Wi-Fi, turn on Random hardware addresses.</source>
+        <translation>MAC स्पूफिंग हटा दी गई है। स्पूफ किया गया MAC पता तब तक सक्रिय रहता है जब तक आप अपने कंप्यूटर या नेटवर्क एडाप्टर को पुनः आरंभ नहीं करते। वाई-फ़ाई पर यादृच्छिक पते का उपयोग करने के लिए, &quot;यादृच्छिक हार्डवेयर पते&quot; चालू करें।</translation>
+    </message>
+    <message>
+        <source>Open Wi-Fi Settings</source>
+        <translation>वाई-फ़ाई सेटिंग्स खोलें</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>बंद करें</translation>
+    </message>
+    <message>
+        <source>MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, set Private Wi-Fi address to Rotating in System Settings &gt; Wi-Fi &gt; Details.</source>
+        <translation>Windscribe में MAC स्पूफिंग अब उपलब्ध नहीं है। वाई-फ़ाई पर यादृच्छिक MAC पते का उपयोग करने के लिए, सिस्टम सेटिंग्ज़ &gt; वाई-फ़ाई &gt; विवरण में &quot;निजी वाई-फ़ाई पता&quot; को &quot;लगातार बदलने वाला&quot; पर सेट करें।</translation>
+    </message>
+    <message>
+        <source>MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, update to macOS 15 or later, then set Private Wi-Fi address to Rotating in System Settings &gt; Wi-Fi &gt; Details.</source>
+        <translation>Windscribe में MAC स्पूफिंग अब उपलब्ध नहीं है। वाई-फ़ाई पर यादृच्छिक MAC पते का उपयोग करने के लिए, macOS 15 या उसके बाद के संस्करण में अपडेट करें, फिर सिस्टम सेटिंग्ज़ &gt; वाई-फ़ाई &gt; विवरण में &quot;निजी वाई-फ़ाई पता&quot; को &quot;लगातार बदलने वाला&quot; पर सेट करें।</translation>
+    </message>
+    <message>
+        <source>MAC spoofing has been removed. Your network connection may still use the spoofed MAC address. To change it, set its cloned MAC address to Random, or clear it, in your network settings.</source>
+        <translation>MAC स्पूफिंग हटा दी गई है। हो सकता है आपका नेटवर्क कनेक्शन अभी भी स्पूफ किए गए MAC पते का उपयोग कर रहा हो। इसे बदलने के लिए, अपनी नेटवर्क सेटिंग्स में कनेक्शन के क्लोन किए गए MAC पते को &quot;यादृच्छिक&quot; पर सेट करें या उसे साफ़ करें।</translation>
     </message>
     <message>
         <source>Installation Incomplete</source>
@@ -774,22 +881,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
     <message>
         <source>Service Error</source>
         <translation>सेवा त्रुटि</translation>
-    </message>
-    <message>
-        <source>Windscribe has detected that %1 is using a high amount of CPU due to a potential conflict with the VPN connection. Do you want to disable the Windscribe TCP socket termination feature that may be causing this issue?</source>
-        <translation>विंडस्क्राइब ने पता लगाया है कि वीपीएन कनेक्शन के साथ संभावित संघर्ष के कारण %1 उच्च मात्रा में सीपीयू का उपयोग कर रहा है. क्या आप विंडस्क्राइब TCP सॉकेट समाप्ति सुविधा को अक्षम करना चाहते हैं जो इस समस्या का कारण हो सकता है?</translation>
-    </message>
-    <message>
-        <source>High CPU Usage</source>
-        <translation>उच्च सीपीयू उपयोग</translation>
-    </message>
-    <message>
-        <source>MAC Spoofing Failed</source>
-        <translation>मैक स्पूफिंग विफल</translation>
-    </message>
-    <message>
-        <source>Your network adapter does not support MAC spoofing. Try a different adapter.</source>
-        <translation>आपका नेटवर्क एडाप्टर MAC स्पूफिंग का समर्थन नहीं करता. किसी भिन्न एडाप्टर का प्रयास करें.</translation>
     </message>
     <message>
         <source>Detection Error</source>
@@ -912,10 +1003,6 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>IKEv2 connectivity is not available in MacOS Lockdown Mode. Please disable Lockdown Mode in System Settings or change your connection settings.</source>
         <translation>IKEv2 कनेक्टिविटी MacOS लॉकडाउन मोड में उपलब्ध नहीं है। कृपया सिस्टम सेटिंग्स में लॉकडाउन मोड अक्षम करें या अपनी कनेक्शन सेटिंग्स परिवर्तित करें.</translation>
-    </message>
-    <message>
-        <source>Rotating MAC Address</source>
-        <translation>घूर्णन मैक पता</translation>
     </message>
     <message>
         <source>Wi-Fi is off</source>
@@ -1060,10 +1147,6 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>Creating your account...</source>
         <translation>अपना खाता बनाना...</translation>
-    </message>
-    <message>
-        <source>Cannot rotate MAC address while connected to VPN. Please disconnect first.</source>
-        <translation>वीपीएन से कनेक्ट होने के दौरान मैक पते को घुमा नहीं सकता। कृपया पहले डिस्कनेक्ट करें।</translation>
     </message>
 </context>
 <context>
@@ -1471,12 +1554,40 @@ If the problem persists after a restart, please send a debug log and open a supp
         <translation>विंडस्क्राइब से कनेक्ट होने के दौरान स्थानीय सेवाओं और प्रिंटर तक पहुंच की अनुमति दें।</translation>
     </message>
     <message>
-        <source>Spoof your device&apos;s physical address (MAC address).</source>
-        <translation>अपने डिवाइस के भौतिक पते (MAC पता) को स्पूफ करें।</translation>
+        <source>Hydra Profile</source>
+        <translation>Hydra प्रोफ़ाइल</translation>
     </message>
     <message>
-        <source>MAC spoofing requires NetworkManager to be installed and running.</source>
-        <translation>मैक स्पूफिंग को स्थापित करने और चलाने के लिए NetworkManager की आवश्यकता होती है।</translation>
+        <source>Import Profile</source>
+        <translation>प्रोफ़ाइल इम्पोर्ट करें</translation>
+    </message>
+    <message>
+        <source>Remove Profile</source>
+        <translation>प्रोफ़ाइल हटाएँ</translation>
+    </message>
+    <message>
+        <source>All locations</source>
+        <translation>सभी लोकेशन</translation>
+    </message>
+    <message>
+        <source>Connect to Windscribe through a private hydra server you run. Applies to WireGuard.</source>
+        <translation>अपने चलाए जा रहे निजी hydra सर्वर के ज़रिए Windscribe से कनेक्ट करें। WireGuard पर लागू होता है।</translation>
+    </message>
+    <message>
+        <source>+1 more location</source>
+        <translation>+1 और लोकेशन</translation>
+    </message>
+    <message>
+        <source>+%1 more locations</source>
+        <translation>+%1 और लोकेशन</translation>
+    </message>
+    <message>
+        <source>Select this location to connect through your hydra server.</source>
+        <translation>अपने hydra सर्वर के ज़रिए कनेक्ट करने के लिए यह लोकेशन चुनें।</translation>
+    </message>
+    <message>
+        <source>Select one of these locations to connect through your hydra server.</source>
+        <translation>अपने hydra सर्वर के ज़रिए कनेक्ट करने के लिए इनमें से कोई एक लोकेशन चुनें।</translation>
     </message>
     <message>
         <source>Close all active TCP sockets when the VPN tunnel is established.</source>
@@ -1868,45 +1979,6 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>Tray Icon Colour</source>
         <translation>ट्रे आइकन रंग</translation>
-    </message>
-</context>
-<context>
-    <name>PreferencesWindow::MacSpoofingGroup</name>
-    <message>
-        <source>You can only spoof an existing adapter.</source>
-        <translation>आप केवल मौजूदा एडाप्टर को स्पूफ कर सकते हैं।</translation>
-    </message>
-    <message>
-        <source>Cannot spoof on &apos;No Interface&apos;</source>
-        <translation>&apos;नो इंटरफेस&apos; पर स्पूफ नहीं कर सकता</translation>
-    </message>
-    <message>
-        <source>Cannot spoof the current interface</source>
-        <translation>वर्तमान इंटरफ़ेस को स्पूफ नहीं कर सकता</translation>
-    </message>
-    <message>
-        <source>The current primary interface must match the selected interface to spoof.</source>
-        <translation>वर्तमान प्राथमिक इंटरफ़ेस चयनित इंटरफ़ेस को स्पूफ से मेल खाना चाहिए।</translation>
-    </message>
-    <message>
-        <source>No Interface</source>
-        <translation>कोई इंटरफ़ेस नहीं</translation>
-    </message>
-    <message>
-        <source>MAC Spoofing</source>
-        <translation>मैक स्पूफिंग</translation>
-    </message>
-    <message>
-        <source>MAC Address</source>
-        <translation>मैक का पता</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>इंटरफ़ेस</translation>
-    </message>
-    <message>
-        <source>Auto-Rotate MAC</source>
-        <translation>ऑटो-रोटेट मैक</translation>
     </message>
 </context>
 <context>
@@ -2821,6 +2893,126 @@ If the reinstall does not help, please contact Windscribe support for assistance
     <message>
         <source>Windscribe is already running in another user session on this computer. Quit Windscribe in that session, then try again.</source>
         <translation>Windscribe इस कंप्यूटर पर किसी अन्य उपयोगकर्ता के सत्र में पहले से चल रहा है। कृपया उस सत्र में Windscribe से बाहर निकलें, फिर पुनः प्रयास करें।</translation>
+    </message>
+    <message>
+        <source>%1 is required</source>
+        <translation>%1 ज़रूरी है</translation>
+    </message>
+    <message>
+        <source>%1 must be a string</source>
+        <translation>%1 एक स्ट्रिंग होनी चाहिए</translation>
+    </message>
+    <message>
+        <source>%1 must be 1-65535</source>
+        <translation>%1 का मान 1-65535 होना चाहिए</translation>
+    </message>
+    <message>
+        <source>%1 must be a positive whole number</source>
+        <translation>%1 एक धनात्मक पूर्ण संख्या होनी चाहिए</translation>
+    </message>
+    <message>
+        <source>%1 must be a hostname</source>
+        <translation>%1 एक होस्टनेम होना चाहिए</translation>
+    </message>
+    <message>
+        <source>%1 must be an IPv4 address</source>
+        <translation>%1 एक IPv4 पता होना चाहिए</translation>
+    </message>
+    <message>
+        <source>must be an object</source>
+        <translation>एक ऑब्जेक्ट होना चाहिए</translation>
+    </message>
+    <message>
+        <source>unknown field %1</source>
+        <translation>अज्ञात फ़ील्ड %1</translation>
+    </message>
+    <message>
+        <source>unsupported protocol %1</source>
+        <translation>असमर्थित प्रोटोकॉल %1</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a hydra profile.</source>
+        <translation>फ़ाइल hydra प्रोफ़ाइल होने के लिए बहुत बड़ी है।</translation>
+    </message>
+    <message>
+        <source>Not a hydra profile: the file is not a JSON object.</source>
+        <translation>यह hydra प्रोफ़ाइल नहीं है: फ़ाइल JSON ऑब्जेक्ट नहीं है।</translation>
+    </message>
+    <message>
+        <source>Not a hydra profile: kind must be %1.</source>
+        <translation>यह hydra प्रोफ़ाइल नहीं है: kind का मान %1 होना चाहिए।</translation>
+    </message>
+    <message>
+        <source>This hydra profile is from an older hydra and names one server; ask for a new one.</source>
+        <translation>यह hydra प्रोफ़ाइल hydra के पुराने वर्ज़न की है और इसमें एक ही सर्वर है; नई प्रोफ़ाइल माँगें।</translation>
+    </message>
+    <message>
+        <source>Unsupported hydra profile version; this app reads versions 2 and 3.</source>
+        <translation>असमर्थित hydra प्रोफ़ाइल संस्करण; यह ऐप संस्करण 2 और 3 पढ़ता है।</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: unknown field %1.</source>
+        <translation>अमान्य hydra प्रोफ़ाइल: अज्ञात फ़ील्ड %1।</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: %1.</source>
+        <translation>अमान्य hydra प्रोफ़ाइल: %1।</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: all must be true or false.</source>
+        <translation>अमान्य hydra प्रोफ़ाइल: all का मान true या false होना चाहिए।</translation>
+    </message>
+    <message>
+        <source>%1 must be an array</source>
+        <translation>%1 एक सरणी होनी चाहिए</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: it has no fronts or static IPs.</source>
+        <translation>अमान्य hydra प्रोफ़ाइल: इसमें कोई फ्रंट या स्थैतिक आईपी नहीं है।</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: it has no fronts.</source>
+        <translation>अमान्य hydra प्रोफ़ाइल: इसमें कोई फ्रंट नहीं है।</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: front %1: %2.</source>
+        <translation>अमान्य hydra प्रोफ़ाइल: फ्रंट %1: %2।</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: front %1: entry %2 is listed twice.</source>
+        <translation>अमान्य hydra प्रोफ़ाइल: फ्रंट %1: एंट्री %2 दो बार दी गई है।</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: static IP %1: %2.</source>
+        <translation>अमान्य hydra प्रोफ़ाइल: स्थैतिक आईपी %1: %2।</translation>
+    </message>
+    <message>
+        <source>%1 is listed twice</source>
+        <translation>%1 दो बार दिया गया है</translation>
+    </message>
+    <message>
+        <source>%1 via %2</source>
+        <translation>%1, %2 के ज़रिए</translation>
+    </message>
+    <message>
+        <source>%1 via %2 (not in the server list)</source>
+        <translation>%1, %2 के ज़रिए (सर्वर सूची में नहीं)</translation>
+    </message>
+    <message>
+        <source>%1 (not in your static IPs)</source>
+        <translation>%1 (आपके स्थैतिक आईपी में नहीं)</translation>
+    </message>
+    <message>
+        <source>Could not read the hydra profile: %1</source>
+        <translation>hydra प्रोफ़ाइल पढ़ी नहीं जा सकी: %1</translation>
+    </message>
+    <message>
+        <source>Could not save the hydra profile: %1</source>
+        <translation>hydra प्रोफ़ाइल सेव नहीं की जा सकी: %1</translation>
+    </message>
+    <message>
+        <source>%1 (not in the server list)</source>
+        <translation>%1 (सर्वर सूची में नहीं)</translation>
     </message>
 </context>
 <context>

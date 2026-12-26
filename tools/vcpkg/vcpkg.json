@@ -21,7 +21,10 @@
         "boost-serialization",
         "boost-thread",
         "boost-process",
-        "openssl",
+        {
+            "name": "openssl",
+            "features": [ "tools" ]
+        },
         "openvpn",
         "gtest",
        {    
@@ -41,6 +44,7 @@
         "miniaudio",
         "ctrld",
         "amneziawg",
+        "wstunnel",
         {
             "name": "wireguard-windows",
             "platform": "windows"

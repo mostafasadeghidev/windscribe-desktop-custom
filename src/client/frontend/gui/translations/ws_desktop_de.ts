@@ -300,6 +300,45 @@
     </message>
 </context>
 <context>
+    <name>LocalIPCServer</name>
+    <message>
+        <source>Malformed hydra profile command.</source>
+        <translation>Ungültiger hydra-Profilbefehl.</translation>
+    </message>
+    <message>
+        <source>Could not remove the hydra profile.</source>
+        <translation>Das hydra-Profil konnte nicht entfernt werden.</translation>
+    </message>
+    <message>
+        <source>Hydra profile removed.</source>
+        <translation>Hydra-Profil entfernt.</translation>
+    </message>
+    <message>
+        <source>No hydra profile imported.</source>
+        <translation>Kein hydra-Profil importiert.</translation>
+    </message>
+    <message>
+        <source>The imported hydra profile is not in use. %1</source>
+        <translation>Das importierte hydra-Profil wird nicht verwendet. %1</translation>
+    </message>
+    <message>
+        <source>Hydra profile %1:</source>
+        <translation>Hydra-Profil %1:</translation>
+    </message>
+    <message>
+        <source>(unnamed)</source>
+        <translation>(unbenannt)</translation>
+    </message>
+    <message>
+        <source>It maps every location: all of them connect through your hydra server.</source>
+        <translation>Es umfasst alle Standorte: Alle verbinden sich über deinen hydra-Server.</translation>
+    </message>
+    <message>
+        <source>Connect to one of these locations to go through your hydra server; the others connect directly.</source>
+        <translation>Verbinde dich mit einem dieser Standorte, um über deinen hydra-Server zu gehen; die anderen verbinden sich direkt.</translation>
+    </message>
+</context>
+<context>
     <name>LogViewer::LogViewerWindow</name>
     <message>
         <source>Word Wrap</source>
@@ -454,6 +493,22 @@
         <source>Your username should not be an email address. Please try again.</source>
         <translation>Dein Benutzername sollte keine E-Mail-Adresse sein. Bitte versuchen Sie es erneut.</translation>
     </message>
+    <message>
+        <source>Username must be 3 to 255 characters</source>
+        <translation>Der Benutzername muss 3 bis 255 Zeichen umfassen</translation>
+    </message>
+    <message>
+        <source>Use only A–Z, a–z, 0–9, _ and -</source>
+        <translation>Nur A–Z, a–z, 0–9, _ und -</translation>
+    </message>
+    <message>
+        <source>Password must be 8 to 255 characters</source>
+        <translation>Das Passwort muss 8 bis 255 Zeichen umfassen</translation>
+    </message>
+    <message>
+        <source>An unknown error occurred.</source>
+        <translation>Ein unbekannter Fehler trat auf.</translation>
+    </message>
 </context>
 <context>
     <name>LoginWindow::SignupWindowItem</name>
@@ -484,10 +539,6 @@
     <message>
         <source>Enter password</source>
         <translation>Passwort eingeben</translation>
-    </message>
-    <message>
-        <source>8 or more characters with at least one uppercase and lowercase(ie. &quot;Hello1234&quot;, &quot;Solyanka&quot;).</source>
-        <translation>8 oder mehr Zeichen mit mindestens einem Groß- und Kleinbuchstaben (z. B. &quot;Hallo1234&quot;, &quot;Solyanka&quot;).</translation>
     </message>
     <message>
         <source>Email (Optional)</source>
@@ -540,10 +591,6 @@ Wenn du den Hash deines Kontos verlierst, ist er für immer weg und der Support 
         <translation>Alle Dateien (*.*)</translation>
     </message>
     <message>
-        <source>Username must be at least 3 characters</source>
-        <translation>Der Benutzername muss mindestens 3 Zeichen umfassen</translation>
-    </message>
-    <message>
         <source>Your username should not be an email address.</source>
         <translation>Dein Benutzername sollte keine E-Mail-Adresse sein.</translation>
     </message>
@@ -554,6 +601,18 @@ Wenn du den Hash deines Kontos verlierst, ist er für immer weg und der Support 
     <message>
         <source>Invalid hash</source>
         <translation>Ungültiger Hash</translation>
+    </message>
+    <message>
+        <source>Username must be 3 to 255 characters</source>
+        <translation>Der Benutzername muss 3 bis 255 Zeichen umfassen</translation>
+    </message>
+    <message>
+        <source>Use only A–Z, a–z, 0–9, _ and -</source>
+        <translation>Nur A–Z, a–z, 0–9, _ und -</translation>
+    </message>
+    <message>
+        <source>Password must be 8 to 255 characters</source>
+        <translation>Das Passwort muss 8 bis 255 Zeichen umfassen</translation>
     </message>
 </context>
 <context>
@@ -606,10 +665,6 @@ Wenn du den Hash deines Kontos verlierst, ist er für immer weg und der Support 
         <translation>VPN ist aktiv</translation>
     </message>
     <message>
-        <source>Rotating your MAC address will result in a disconnect event from the current network. Are you sure?</source>
-        <translation>Wenn Sie Ihre MAC-Adresse rotieren, wird die Verbindung zum aktuellen Netzwerk getrennt. Bist du sicher?</translation>
-    </message>
-    <message>
         <source>Cannot detect appropriate packet size while connected. Please disconnect first.</source>
         <translation>Die entsprechende Paketgröße kann während der Verbindung nicht erkannt werden. Bitte trennen Sie zuerst die Verbindung.</translation>
     </message>
@@ -634,10 +689,6 @@ Wenn du den Hash deines Kontos verlierst, ist er für immer weg und der Support 
         <translation>Wir haben festgestellt, dass Ihre Netzwerkeinstellungen Windscribe beeinträchtigen können.  Bitte senden Sie uns ein Debug-Protokoll zur Fehlerbehebung.</translation>
     </message>
     <message>
-        <source>Could not spoof MAC address.  Please try a different network interface or contact support.</source>
-        <translation>MAC-Adresse konnte nicht gefälscht werden.  Bitte versuchen Sie es mit einer anderen Netzwerkschnittstelle oder wenden Sie sich an den Support.</translation>
-    </message>
-    <message>
         <source>Could not download update.  Please try again or use a different network.</source>
         <translation>Update konnte nicht heruntergeladen werden.  Bitte versuchen Sie es erneut oder verwenden Sie ein anderes Netzwerk.</translation>
     </message>
@@ -656,6 +707,22 @@ Wenn du den Hash deines Kontos verlierst, ist er für immer weg und der Support 
     <message>
         <source>Windscribe could not generate the connection configuration. If this error persists, please send a debug log and open a support ticket.</source>
         <translation>Windscribe konnte die Verbindungskonfiguration nicht erzeugen. Wenn dieser Fehler weiterhin auftritt, senden Sie bitte ein Debug-Log und eröffnen Sie ein Support-Ticket.</translation>
+    </message>
+    <message>
+        <source>Can&apos;t reach your hydra server</source>
+        <translation>Dein hydra-Server ist nicht erreichbar</translation>
+    </message>
+    <message>
+        <source>Windscribe couldn&apos;t connect through the hydra server at %1. Check that it&apos;s running (hydra doctor), or remove the hydra profile in Preferences &gt; Connection to connect without it.</source>
+        <translation>Windscribe konnte keine Verbindung über den hydra-Server unter %1 herstellen. Prüfe, ob er läuft (hydra doctor), oder entferne das hydra-Profil unter Einstellungen &gt; Verbindung, um ohne ihn zu verbinden.</translation>
+    </message>
+    <message>
+        <source>Hydra needs WireGuard</source>
+        <translation>Hydra benötigt WireGuard</translation>
+    </message>
+    <message>
+        <source>This location is set to connect through your hydra server, which works with WireGuard only. Choose WireGuard or Auto, or remove the hydra profile in Preferences &gt; Connection.</source>
+        <translation>Dieser Standort verbindet sich über deinen hydra-Server, der nur mit WireGuard funktioniert. Wähle WireGuard oder Auto oder entferne das hydra-Profil unter Einstellungen &gt; Verbindung.</translation>
     </message>
     <message>
         <source>The Remote Access Connection Manager (RasMan) service is not running and could not be started. This prevents IKEv2 from being used on this PC. Please try another connection mode or investigate why this core Windows service is unable to start.</source>
@@ -694,8 +761,48 @@ Wenn du den Hash deines Kontos verlierst, ist er für immer weg und der Support 
         <translation>Getrennt</translation>
     </message>
     <message>
+        <source>Import Hydra Profile</source>
+        <translation>Hydra-Profil importieren</translation>
+    </message>
+    <message>
+        <source>Unable to import hydra profile</source>
+        <translation>Hydra-Profil kann nicht importiert werden</translation>
+    </message>
+    <message>
+        <source>The imported hydra profile is not in use. %1</source>
+        <translation>Das importierte hydra-Profil wird nicht verwendet. %1</translation>
+    </message>
+    <message>
         <source>The selected directory is writeable for other users. Custom configs in this directory may pose a potential security risk.</source>
         <translation>Das ausgewählte Verzeichnis ist für andere Benutzer beschreibbar. Benutzerdefinierte Konfigurationen in diesem Verzeichnis können ein potenzielles Sicherheitsrisiko darstellen.</translation>
+    </message>
+    <message>
+        <source>MAC Spoofing Removed</source>
+        <translation>MAC-Spoofing entfernt</translation>
+    </message>
+    <message>
+        <source>MAC spoofing has been removed. Your spoofed MAC address stays active until you restart your computer or network adapter. To use a random address on Wi-Fi, turn on Random hardware addresses.</source>
+        <translation>MAC-Spoofing wurde entfernt. Die gefälschte MAC-Adresse bleibt aktiv, bis Sie Ihren Computer oder Netzwerkadapter neu starten. Um im WLAN eine zufällige Adresse zu verwenden, aktivieren Sie „Zufällige Hardwareadressen“.</translation>
+    </message>
+    <message>
+        <source>Open Wi-Fi Settings</source>
+        <translation>WLAN-Einstellungen öffnen</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Schließen</translation>
+    </message>
+    <message>
+        <source>MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, set Private Wi-Fi address to Rotating in System Settings &gt; Wi-Fi &gt; Details.</source>
+        <translation>MAC-Spoofing ist in Windscribe nicht mehr verfügbar. Um im WLAN eine zufällige MAC-Adresse zu verwenden, setzen Sie „Private WLAN-Adresse“ unter Systemeinstellungen &gt; WLAN &gt; Details auf „Rotierend“.</translation>
+    </message>
+    <message>
+        <source>MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, update to macOS 15 or later, then set Private Wi-Fi address to Rotating in System Settings &gt; Wi-Fi &gt; Details.</source>
+        <translation>MAC-Spoofing ist in Windscribe nicht mehr verfügbar. Um im WLAN eine zufällige MAC-Adresse zu verwenden, aktualisieren Sie auf macOS 15 oder neuer und setzen Sie dann „Private WLAN-Adresse“ unter Systemeinstellungen &gt; WLAN &gt; Details auf „Rotierend“.</translation>
+    </message>
+    <message>
+        <source>MAC spoofing has been removed. Your network connection may still use the spoofed MAC address. To change it, set its cloned MAC address to Random, or clear it, in your network settings.</source>
+        <translation>MAC-Spoofing wurde entfernt. Ihre Netzwerkverbindung verwendet möglicherweise noch die gefälschte MAC-Adresse. Um dies zu ändern, setzen Sie in Ihren Netzwerkeinstellungen die geklonte MAC-Adresse der Verbindung auf „Zufällig“ oder leeren Sie sie.</translation>
     </message>
     <message>
         <source>Installation Incomplete</source>
@@ -774,22 +881,6 @@ Wenn du den Hash deines Kontos verlierst, ist er für immer weg und der Support 
     <message>
         <source>Service Error</source>
         <translation>Service-Fehler</translation>
-    </message>
-    <message>
-        <source>Windscribe has detected that %1 is using a high amount of CPU due to a potential conflict with the VPN connection. Do you want to disable the Windscribe TCP socket termination feature that may be causing this issue?</source>
-        <translation>Windscribe hat festgestellt, dass %1 aufgrund eines möglichen Konflikts mit der VPN-Verbindung eine hohe CPU-Menge verwendet. Möchten Sie die Windscribe TCP-Socket-Terminierungsfunktion deaktivieren, die dieses Problem verursachen könnte?</translation>
-    </message>
-    <message>
-        <source>High CPU Usage</source>
-        <translation>Hohe CPU-Auslastung</translation>
-    </message>
-    <message>
-        <source>MAC Spoofing Failed</source>
-        <translation>MAC-Spoofing fehlgeschlagen</translation>
-    </message>
-    <message>
-        <source>Your network adapter does not support MAC spoofing. Try a different adapter.</source>
-        <translation>Ihr Netzwerkadapter unterstützt kein MAC-Spoofing. Versuchen Sie es mit einem anderen Adapter.</translation>
     </message>
     <message>
         <source>Detection Error</source>
@@ -912,10 +1003,6 @@ Wenn das Problem nach einem Neustart weiterhin besteht, senden Sie bitte ein Deb
     <message>
         <source>IKEv2 connectivity is not available in MacOS Lockdown Mode. Please disable Lockdown Mode in System Settings or change your connection settings.</source>
         <translation>Die IKEv2-Konnektivität ist im MacOS-Sperrmodus nicht verfügbar. Bitte deaktivieren Sie den Sperrmodus in den Systemeinstellungen oder ändern Sie Ihre Verbindungseinstellungen.</translation>
-    </message>
-    <message>
-        <source>Rotating MAC Address</source>
-        <translation>Rotieren der MAC-Adresse</translation>
     </message>
     <message>
         <source>Wi-Fi is off</source>
@@ -1060,10 +1147,6 @@ Wenn das Problem nach einem Neustart weiterhin besteht, senden Sie bitte ein Deb
     <message>
         <source>Creating your account...</source>
         <translation>Erstelle deines Kontos...</translation>
-    </message>
-    <message>
-        <source>Cannot rotate MAC address while connected to VPN. Please disconnect first.</source>
-        <translation>MAC-Adresse kann nicht rotiert werden, während ich mit VPN verbunden bin. Bitte trennen Sie sich zuerst.</translation>
     </message>
 </context>
 <context>
@@ -1471,12 +1554,40 @@ Wenn das Problem nach einem Neustart weiterhin besteht, senden Sie bitte ein Deb
         <translation>Erlauben Sie den Zugriff auf lokale Dienste und Drucker, während Sie mit Windscribe verbunden sind.</translation>
     </message>
     <message>
-        <source>Spoof your device&apos;s physical address (MAC address).</source>
-        <translation>Fälschen Sie die physische Adresse Ihres Geräts (MAC-Adresse).</translation>
+        <source>Hydra Profile</source>
+        <translation>Hydra-Profil</translation>
     </message>
     <message>
-        <source>MAC spoofing requires NetworkManager to be installed and running.</source>
-        <translation>MAC-Fälschung erfordert, dass NetworkManager installiert und ausgeführt wird.</translation>
+        <source>Import Profile</source>
+        <translation>Profil importieren</translation>
+    </message>
+    <message>
+        <source>Remove Profile</source>
+        <translation>Profil entfernen</translation>
+    </message>
+    <message>
+        <source>All locations</source>
+        <translation>Alle Standorte</translation>
+    </message>
+    <message>
+        <source>Connect to Windscribe through a private hydra server you run. Applies to WireGuard.</source>
+        <translation>Verbinde dich mit Windscribe über einen privaten hydra-Server, den du selbst betreibst. Gilt für WireGuard.</translation>
+    </message>
+    <message>
+        <source>+1 more location</source>
+        <translation>+1 weiterer Standort</translation>
+    </message>
+    <message>
+        <source>+%1 more locations</source>
+        <translation>+%1 weitere Standorte</translation>
+    </message>
+    <message>
+        <source>Select this location to connect through your hydra server.</source>
+        <translation>Wähle diesen Standort, um dich über deinen hydra-Server zu verbinden.</translation>
+    </message>
+    <message>
+        <source>Select one of these locations to connect through your hydra server.</source>
+        <translation>Wähle einen dieser Standorte, um dich über deinen hydra-Server zu verbinden.</translation>
     </message>
     <message>
         <source>Close all active TCP sockets when the VPN tunnel is established.</source>
@@ -1868,45 +1979,6 @@ Wenn das Problem nach einem Neustart weiterhin besteht, senden Sie bitte ein Deb
     <message>
         <source>Tray Icon Colour</source>
         <translation>Farbe des Tray-Symbols</translation>
-    </message>
-</context>
-<context>
-    <name>PreferencesWindow::MacSpoofingGroup</name>
-    <message>
-        <source>You can only spoof an existing adapter.</source>
-        <translation>Sie können nur einen vorhandenen Adapter vortäuschen.</translation>
-    </message>
-    <message>
-        <source>Cannot spoof on &apos;No Interface&apos;</source>
-        <translation>Spoofing auf &quot;No Interface&quot; nicht möglich</translation>
-    </message>
-    <message>
-        <source>Cannot spoof the current interface</source>
-        <translation>Die aktuelle Schnittstelle kann nicht vorgetäuscht werden</translation>
-    </message>
-    <message>
-        <source>The current primary interface must match the selected interface to spoof.</source>
-        <translation>Die aktuelle primäre Schnittstelle muss mit der ausgewählten Schnittstelle für Spoofing übereinstimmen.</translation>
-    </message>
-    <message>
-        <source>No Interface</source>
-        <translation>Keine Schnittstelle</translation>
-    </message>
-    <message>
-        <source>MAC Spoofing</source>
-        <translation>MAC-Spoofing</translation>
-    </message>
-    <message>
-        <source>MAC Address</source>
-        <translation>MAC-Adresse</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>Schnittstelle</translation>
-    </message>
-    <message>
-        <source>Auto-Rotate MAC</source>
-        <translation>MAC automatisch Rotieren</translation>
     </message>
 </context>
 <context>
@@ -2821,6 +2893,126 @@ Wenn die Neuinstallation nicht hilft, wenden Sie sich bitte an den Windscribe-Su
     <message>
         <source>Windscribe is already running in another user session on this computer. Quit Windscribe in that session, then try again.</source>
         <translation>Windscribe wird bereits in der Sitzung eines anderen Benutzers auf diesem Computer ausgeführt. Beenden Sie Windscribe in dieser Sitzung und versuchen Sie es dann erneut.</translation>
+    </message>
+    <message>
+        <source>%1 is required</source>
+        <translation>%1 ist erforderlich</translation>
+    </message>
+    <message>
+        <source>%1 must be a string</source>
+        <translation>%1 muss eine Zeichenkette sein</translation>
+    </message>
+    <message>
+        <source>%1 must be 1-65535</source>
+        <translation>%1 muss zwischen 1-65535 liegen</translation>
+    </message>
+    <message>
+        <source>%1 must be a positive whole number</source>
+        <translation>%1 muss eine positive ganze Zahl sein</translation>
+    </message>
+    <message>
+        <source>%1 must be a hostname</source>
+        <translation>%1 muss ein Hostname sein</translation>
+    </message>
+    <message>
+        <source>%1 must be an IPv4 address</source>
+        <translation>%1 muss eine IPv4-Adresse sein</translation>
+    </message>
+    <message>
+        <source>must be an object</source>
+        <translation>muss ein Objekt sein</translation>
+    </message>
+    <message>
+        <source>unknown field %1</source>
+        <translation>unbekanntes Feld %1</translation>
+    </message>
+    <message>
+        <source>unsupported protocol %1</source>
+        <translation>nicht unterstütztes Protokoll %1</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a hydra profile.</source>
+        <translation>Die Datei ist zu groß für ein hydra-Profil.</translation>
+    </message>
+    <message>
+        <source>Not a hydra profile: the file is not a JSON object.</source>
+        <translation>Kein hydra-Profil: Die Datei ist kein JSON-Objekt.</translation>
+    </message>
+    <message>
+        <source>Not a hydra profile: kind must be %1.</source>
+        <translation>Kein hydra-Profil: kind muss %1 sein.</translation>
+    </message>
+    <message>
+        <source>This hydra profile is from an older hydra and names one server; ask for a new one.</source>
+        <translation>Dieses hydra-Profil stammt von einer älteren hydra-Version und nennt nur einen Server; fordere ein neues an.</translation>
+    </message>
+    <message>
+        <source>Unsupported hydra profile version; this app reads versions 2 and 3.</source>
+        <translation>Nicht unterstützte hydra-Profilversion; diese App liest die Versionen 2 und 3.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: unknown field %1.</source>
+        <translation>Ungültiges hydra-Profil: unbekanntes Feld %1.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: %1.</source>
+        <translation>Ungültiges hydra-Profil: %1.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: all must be true or false.</source>
+        <translation>Ungültiges hydra-Profil: all muss true oder false sein.</translation>
+    </message>
+    <message>
+        <source>%1 must be an array</source>
+        <translation>%1 muss ein Array sein</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: it has no fronts or static IPs.</source>
+        <translation>Ungültiges hydra-Profil: Es enthält keine Fronts oder statischen IP-Adressen.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: it has no fronts.</source>
+        <translation>Ungültiges hydra-Profil: Es enthält keine Fronts.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: front %1: %2.</source>
+        <translation>Ungültiges hydra-Profil: Front %1: %2.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: front %1: entry %2 is listed twice.</source>
+        <translation>Ungültiges hydra-Profil: Front %1: Eintrag %2 ist doppelt aufgeführt.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: static IP %1: %2.</source>
+        <translation>Ungültiges hydra-Profil: Statische IP-Adresse %1: %2.</translation>
+    </message>
+    <message>
+        <source>%1 is listed twice</source>
+        <translation>%1 ist doppelt aufgeführt</translation>
+    </message>
+    <message>
+        <source>%1 via %2</source>
+        <translation>%1 über %2</translation>
+    </message>
+    <message>
+        <source>%1 via %2 (not in the server list)</source>
+        <translation>%1 über %2 (nicht in der Serverliste)</translation>
+    </message>
+    <message>
+        <source>%1 (not in your static IPs)</source>
+        <translation>%1 (nicht unter Ihren statischen IP-Adressen)</translation>
+    </message>
+    <message>
+        <source>Could not read the hydra profile: %1</source>
+        <translation>Das hydra-Profil konnte nicht gelesen werden: %1</translation>
+    </message>
+    <message>
+        <source>Could not save the hydra profile: %1</source>
+        <translation>Das hydra-Profil konnte nicht gespeichert werden: %1</translation>
+    </message>
+    <message>
+        <source>%1 (not in the server list)</source>
+        <translation>%1 (nicht in der Serverliste)</translation>
     </message>
 </context>
 <context>

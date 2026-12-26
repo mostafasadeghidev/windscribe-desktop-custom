@@ -125,6 +125,10 @@ private slots:
     void onPreferencesViewLogClick();
     void onPreferencesExportSettingsClick();
     void onPreferencesImportSettingsClick();
+    void onPreferencesImportHydraProfileClick();
+    void onPreferencesRemoveHydraProfileClick();
+    // Lists the imported hydra profile's fronts in Preferences > Connection, named as the server list names them.
+    void updateHydraProfileInPreferences();
     void onPreferencesSendConfirmEmailClick();
     void onSendDebugLogClick(); // also used by protocol window
     void onPreferencesManageAccountClick();
@@ -132,7 +136,6 @@ private slots:
     void onPreferencesManageRobertRulesClick();
     void onPreferencesQuitAppClick();
     void onPreferencesAccountLoginClick();
-    void onPreferencesCycleMacAddressClick();
     void onPreferencesWindowDetectPacketSizeClick();
     void onPreferencesAdvancedParametersClicked();
     void onPreferencesCustomConfigsPathChanged(QString path);
@@ -218,8 +221,6 @@ private slots:
     void onBackendSessionDeleted();
     void onBackendTestTunnelResult(bool success);
     void onBackendLostConnectionToHelper();
-    void onBackendHighCpuUsage(const QStringList &processesList);
-    void onBackendUserWarning(USER_WARNING_TYPE userWarningType);
     void onBackendInternetConnectivityChanged(bool connectivity);
     void onBackendProtocolPortChanged(const types::Protocol &protocol, const uint port);
     void onBackendPacketSizeDetectionStateChanged(bool on, bool isError);
@@ -313,6 +314,7 @@ private:
     QModelIndex selectedApiLocationIndex() const;
     void gotoWelcomeWindow();
     void gotoLoginWindow();
+    void showMacSpoofingRemoved();
     void gotoLogoutWindow();
     void gotoExitWindow();
     void collapsePreferences();
@@ -382,7 +384,6 @@ private:
     bool revealingConnectWindow_;
     bool internetConnected_;
 
-    QSet<USER_WARNING_TYPE> alreadyShownWarnings_;
 
     types::NetworkInterface curNetwork_;
 
@@ -394,6 +395,7 @@ private:
 
 #if defined(Q_OS_MACOS)
     void hideShowDockIcon(bool hideFromDock);
+    void showDockIcon();
     QTimer hideShowDockIconTimer_;
     bool currentDockIconVisibility_;
     bool desiredDockIconVisibility_;
@@ -415,13 +417,13 @@ private:
     void cleanupAdvParametersWindow();
     void cleanupLogViewerWindow();
 
-    void showUserWarning(USER_WARNING_TYPE userWarningType);
     void openBrowserToMyAccountWithToken(const QString &tempSessionToken);
     void updateConnectWindowStateProtocolPortDisplay();
 
     types::Protocol getDefaultProtocolForNetwork(const QString &network);
     bool userProtocolOverride_;
     bool askedAboutPreferredProtocol_;
+    bool isCliInitiatedConnection_;
 
     bool sendDebugLogOnDisconnect_;
     bool receivedInitialIpAfterConnect_;

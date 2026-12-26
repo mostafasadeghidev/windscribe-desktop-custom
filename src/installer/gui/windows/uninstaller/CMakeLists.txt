@@ -14,15 +14,18 @@ find_package(fmt CONFIG REQUIRED)
 set(SOURCES
     arguments_parser.cpp
     copy_and_run.cpp
+    delete_user_data.cpp
     main.cpp
     registry.cpp
     remove_directory.cpp
     uninstall.cpp
     ../../../../client/client-common/utils/servicecontrolmanager.cpp
     ../utils/applicationinfo.cpp
+    ../utils/interactive_user.cpp
     ../utils/path.cpp
     ../utils/persistent_log.cpp
     ../utils/secure_dir.cpp
+    ../utils/user_app_data.cpp
     ../utils/utils.cpp
     uninstall.rc
 )
@@ -54,6 +57,8 @@ target_include_directories(uninstall
 target_link_libraries(uninstall
                       PRIVATE
                       bcrypt
+                      comctl32
+                      ntdll
                       shlwapi
                       fmt::fmt-header-only
                       spdlog::spdlog_header_only

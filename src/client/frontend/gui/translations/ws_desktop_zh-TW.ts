@@ -300,6 +300,45 @@
     </message>
 </context>
 <context>
+    <name>LocalIPCServer</name>
+    <message>
+        <source>Malformed hydra profile command.</source>
+        <translation>hydra 設定檔命令格式錯誤。</translation>
+    </message>
+    <message>
+        <source>Could not remove the hydra profile.</source>
+        <translation>無法移除 hydra 設定檔。</translation>
+    </message>
+    <message>
+        <source>Hydra profile removed.</source>
+        <translation>已移除 hydra 設定檔。</translation>
+    </message>
+    <message>
+        <source>No hydra profile imported.</source>
+        <translation>未匯入 hydra 設定檔。</translation>
+    </message>
+    <message>
+        <source>The imported hydra profile is not in use. %1</source>
+        <translation>匯入的 hydra 設定檔未在使用中。%1</translation>
+    </message>
+    <message>
+        <source>Hydra profile %1:</source>
+        <translation>hydra 設定檔 %1：</translation>
+    </message>
+    <message>
+        <source>(unnamed)</source>
+        <translation>（未命名）</translation>
+    </message>
+    <message>
+        <source>It maps every location: all of them connect through your hydra server.</source>
+        <translation>涵蓋所有位置：所有位置皆透過您的 hydra 伺服器連線。</translation>
+    </message>
+    <message>
+        <source>Connect to one of these locations to go through your hydra server; the others connect directly.</source>
+        <translation>連線到以下任一位置即可經由您的 hydra 伺服器；其他位置直接連線。</translation>
+    </message>
+</context>
+<context>
     <name>LogViewer::LogViewerWindow</name>
     <message>
         <source>Word Wrap</source>
@@ -454,6 +493,22 @@
         <source>Your username should not be an email address. Please try again.</source>
         <translation>你的用戶名稱不應該是電子郵件地址。請再試一次。</translation>
     </message>
+    <message>
+        <source>Username must be 3 to 255 characters</source>
+        <translation>使用者名稱必須為 3 到 255 個字元</translation>
+    </message>
+    <message>
+        <source>Use only A–Z, a–z, 0–9, _ and -</source>
+        <translation>只能使用 A–Z, a–z, 0–9, _ 和 -</translation>
+    </message>
+    <message>
+        <source>Password must be 8 to 255 characters</source>
+        <translation>密碼必須為 8 到 255 個字元</translation>
+    </message>
+    <message>
+        <source>An unknown error occurred.</source>
+        <translation>發生了未知錯誤。</translation>
+    </message>
 </context>
 <context>
     <name>LoginWindow::SignupWindowItem</name>
@@ -484,10 +539,6 @@
     <message>
         <source>Enter password</source>
         <translation>輸入密碼</translation>
-    </message>
-    <message>
-        <source>8 or more characters with at least one uppercase and lowercase(ie. &quot;Hello1234&quot;, &quot;Solyanka&quot;).</source>
-        <translation>8個或以上的字元，至少包含一個大寫和一個小寫（例如：「Hello1234」、「Solyanka」）。</translation>
     </message>
     <message>
         <source>Email (Optional)</source>
@@ -540,10 +591,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>所有檔案（*.*）</translation>
     </message>
     <message>
-        <source>Username must be at least 3 characters</source>
-        <translation>使用者名稱必須至少 3 個字元</translation>
-    </message>
-    <message>
         <source>Your username should not be an email address.</source>
         <translation>你的用戶名稱不應該是電子郵件地址。</translation>
     </message>
@@ -554,6 +601,18 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
     <message>
         <source>Invalid hash</source>
         <translation>無效雜湊值</translation>
+    </message>
+    <message>
+        <source>Username must be 3 to 255 characters</source>
+        <translation>使用者名稱必須為 3 到 255 個字元</translation>
+    </message>
+    <message>
+        <source>Use only A–Z, a–z, 0–9, _ and -</source>
+        <translation>只能使用 A–Z, a–z, 0–9, _ 和 -</translation>
+    </message>
+    <message>
+        <source>Password must be 8 to 255 characters</source>
+        <translation>密碼必須為 8 到 255 個字元</translation>
     </message>
 </context>
 <context>
@@ -606,10 +665,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>VPN 處於活動狀態</translation>
     </message>
     <message>
-        <source>Rotating your MAC address will result in a disconnect event from the current network. Are you sure?</source>
-        <translation>旋轉 MAC 位址將導致與當前網路斷開連接的事件。是否確定？</translation>
-    </message>
-    <message>
         <source>Cannot detect appropriate packet size while connected. Please disconnect first.</source>
         <translation>連接時無法檢測到適當的數據包大小。請先斷開連接。</translation>
     </message>
@@ -658,8 +713,48 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>斷開</translation>
     </message>
     <message>
+        <source>Import Hydra Profile</source>
+        <translation>匯入 Hydra 設定檔</translation>
+    </message>
+    <message>
+        <source>Unable to import hydra profile</source>
+        <translation>無法匯入 hydra 設定檔</translation>
+    </message>
+    <message>
+        <source>The imported hydra profile is not in use. %1</source>
+        <translation>匯入的 hydra 設定檔未在使用中。%1</translation>
+    </message>
+    <message>
         <source>The selected directory is writeable for other users. Custom configs in this directory may pose a potential security risk.</source>
         <translation>所選目錄可寫入給其他使用者。此目錄中的自訂設定可能構成潛在的安全風險。</translation>
+    </message>
+    <message>
+        <source>MAC Spoofing Removed</source>
+        <translation>已移除 MAC 位址偽裝</translation>
+    </message>
+    <message>
+        <source>MAC spoofing has been removed. Your spoofed MAC address stays active until you restart your computer or network adapter. To use a random address on Wi-Fi, turn on Random hardware addresses.</source>
+        <translation>已移除 MAC 位址偽裝。偽裝的 MAC 位址會保持作用中，直到您重新啟動電腦或網路介面卡為止。若要在 Wi-Fi 上使用隨機位址，請開啟「隨機硬體位址」。</translation>
+    </message>
+    <message>
+        <source>Open Wi-Fi Settings</source>
+        <translation>開啟 Wi-Fi 設定</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>關閉</translation>
+    </message>
+    <message>
+        <source>MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, set Private Wi-Fi address to Rotating in System Settings &gt; Wi-Fi &gt; Details.</source>
+        <translation>Windscribe 已不再提供 MAC 位址偽裝。若要在 Wi-Fi 上使用隨機 MAC 位址，請在「系統設定 &gt; Wi-Fi &gt; 詳細資訊」中將「專用 Wi-Fi 位址」設為「輪替」。</translation>
+    </message>
+    <message>
+        <source>MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, update to macOS 15 or later, then set Private Wi-Fi address to Rotating in System Settings &gt; Wi-Fi &gt; Details.</source>
+        <translation>Windscribe 已不再提供 MAC 位址偽裝。若要在 Wi-Fi 上使用隨機 MAC 位址，請更新至 macOS 15 或更新版本，然後在「系統設定 &gt; Wi-Fi &gt; 詳細資訊」中將「專用 Wi-Fi 位址」設為「輪替」。</translation>
+    </message>
+    <message>
+        <source>MAC spoofing has been removed. Your network connection may still use the spoofed MAC address. To change it, set its cloned MAC address to Random, or clear it, in your network settings.</source>
+        <translation>已移除 MAC 位址偽裝。您的網路連線可能仍在使用偽裝的 MAC 位址。若要變更，請在網路設定中將該連線的複製 MAC 位址設為「隨機」，或將其清除。</translation>
     </message>
     <message>
         <source>Installation Incomplete</source>
@@ -748,26 +843,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>服務錯誤</translation>
     </message>
     <message>
-        <source>Windscribe has detected that %1 is using a high amount of CPU due to a potential conflict with the VPN connection. Do you want to disable the Windscribe TCP socket termination feature that may be causing this issue?</source>
-        <translation>Windscribe 檢測到 %1 由於與 VPN 連接的潛在衝突而使用大量 CPU。是否要禁用可能導致此問題的Windscribe TCP套接字終止功能？</translation>
-    </message>
-    <message>
-        <source>High CPU Usage</source>
-        <translation>高 CPU 使用率</translation>
-    </message>
-    <message>
-        <source>MAC Spoofing Failed</source>
-        <translation>MAC 欺騙失敗</translation>
-    </message>
-    <message>
-        <source>Your network adapter does not support MAC spoofing. Try a different adapter.</source>
-        <translation>您的網路適配器不支援 MAC 欺騙。嘗試使用其他適配器。</translation>
-    </message>
-    <message>
-        <source>Could not spoof MAC address.  Please try a different network interface or contact support.</source>
-        <translation>無法欺騙 MAC 位址。 請嘗試其他網路介面或聯繫支持人員。</translation>
-    </message>
-    <message>
         <source>Detection Error</source>
         <translation>檢測錯誤</translation>
     </message>
@@ -832,6 +907,22 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>Windscribe could not generate the connection configuration. If this error persists, please send a debug log and open a support ticket.</source>
         <translation>Windscribe 無法產生連線設定。如果這個錯誤持續存在，請寄出除錯日誌並開啟支援單。</translation>
+    </message>
+    <message>
+        <source>Can&apos;t reach your hydra server</source>
+        <translation>無法連上您的 hydra 伺服器</translation>
+    </message>
+    <message>
+        <source>Windscribe couldn&apos;t connect through the hydra server at %1. Check that it&apos;s running (hydra doctor), or remove the hydra profile in Preferences &gt; Connection to connect without it.</source>
+        <translation>Windscribe 無法透過位於 %1 的 hydra 伺服器連線。請確認其是否正在執行（hydra doctor），或在「偏好設定 &gt; 連線」中移除 hydra 設定檔，以不經由它連線。</translation>
+    </message>
+    <message>
+        <source>Hydra needs WireGuard</source>
+        <translation>Hydra 需要 WireGuard</translation>
+    </message>
+    <message>
+        <source>This location is set to connect through your hydra server, which works with WireGuard only. Choose WireGuard or Auto, or remove the hydra profile in Preferences &gt; Connection.</source>
+        <translation>此位置設定為透過您的 hydra 伺服器連線，而該伺服器僅支援 WireGuard。請選擇 WireGuard 或 Auto，或在「偏好設定 &gt; 連線」中移除 hydra 設定檔。</translation>
     </message>
     <message>
         <source>The Remote Access Connection Manager (RasMan) service is not running and could not be started. This prevents IKEv2 from being used on this PC. Please try another connection mode or investigate why this core Windows service is unable to start.</source>
@@ -912,10 +1003,6 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>IKEv2 connectivity is not available in MacOS Lockdown Mode. Please disable Lockdown Mode in System Settings or change your connection settings.</source>
         <translation>IKEv2 連接在MacOS鎖定模式下不可用。請在系統設置中禁用鎖定模式或更改連接設置。</translation>
-    </message>
-    <message>
-        <source>Rotating MAC Address</source>
-        <translation>輪換 MAC 位址</translation>
     </message>
     <message>
         <source>Wi-Fi is off</source>
@@ -1060,10 +1147,6 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>Creating your account...</source>
         <translation>建立你的帳號......</translation>
-    </message>
-    <message>
-        <source>Cannot rotate MAC address while connected to VPN. Please disconnect first.</source>
-        <translation>連接 VPN 時無法更換 MAC 位址。請先斷開。</translation>
     </message>
 </context>
 <context>
@@ -1475,12 +1558,40 @@ If the problem persists after a restart, please send a debug log and open a supp
         <translation>允許在連接到Windscribe時訪問本地服務和印表機。</translation>
     </message>
     <message>
-        <source>Spoof your device&apos;s physical address (MAC address).</source>
-        <translation>欺騙設備的物理位址（MAC 位址）。</translation>
+        <source>Hydra Profile</source>
+        <translation>Hydra 設定檔</translation>
     </message>
     <message>
-        <source>MAC spoofing requires NetworkManager to be installed and running.</source>
-        <translation>MAC 偽造需要安裝並執行 NetworkManager。</translation>
+        <source>Import Profile</source>
+        <translation>匯入設定檔</translation>
+    </message>
+    <message>
+        <source>Remove Profile</source>
+        <translation>移除設定檔</translation>
+    </message>
+    <message>
+        <source>All locations</source>
+        <translation>所有位置</translation>
+    </message>
+    <message>
+        <source>Connect to Windscribe through a private hydra server you run. Applies to WireGuard.</source>
+        <translation>透過您自行架設的私人 hydra 伺服器連線至 Windscribe。適用於 WireGuard。</translation>
+    </message>
+    <message>
+        <source>+1 more location</source>
+        <translation>+另外 1 個位置</translation>
+    </message>
+    <message>
+        <source>+%1 more locations</source>
+        <translation>+另外 %1 個位置</translation>
+    </message>
+    <message>
+        <source>Select this location to connect through your hydra server.</source>
+        <translation>選擇此位置以透過您的 hydra 伺服器連線。</translation>
+    </message>
+    <message>
+        <source>Select one of these locations to connect through your hydra server.</source>
+        <translation>選擇以下任一位置以透過您的 hydra 伺服器連線。</translation>
     </message>
     <message>
         <source>Close all active TCP sockets when the VPN tunnel is established.</source>
@@ -1868,45 +1979,6 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>Tray Icon Colour</source>
         <translation>托盤圖示顏色</translation>
-    </message>
-</context>
-<context>
-    <name>PreferencesWindow::MacSpoofingGroup</name>
-    <message>
-        <source>Cannot spoof on &apos;No Interface&apos;</source>
-        <translation>無法欺騙「無介面」</translation>
-    </message>
-    <message>
-        <source>You can only spoof an existing adapter.</source>
-        <translation>您只能欺騙現有配接器。</translation>
-    </message>
-    <message>
-        <source>Cannot spoof the current interface</source>
-        <translation>無法欺騙當前介面</translation>
-    </message>
-    <message>
-        <source>The current primary interface must match the selected interface to spoof.</source>
-        <translation>當前主介面必須與所選介面匹配以進行欺騙。</translation>
-    </message>
-    <message>
-        <source>No Interface</source>
-        <translation>無介面</translation>
-    </message>
-    <message>
-        <source>MAC Spoofing</source>
-        <translation>MAC 欺騙</translation>
-    </message>
-    <message>
-        <source>MAC Address</source>
-        <translation>MAC位址</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>介面</translation>
-    </message>
-    <message>
-        <source>Auto-Rotate MAC</source>
-        <translation>自動旋轉 MAC</translation>
     </message>
 </context>
 <context>
@@ -2821,6 +2893,126 @@ If the reinstall does not help, please contact Windscribe support for assistance
     <message>
         <source>Windscribe is already running in another user session on this computer. Quit Windscribe in that session, then try again.</source>
         <translation>Windscribe 已在這台電腦上另一位使用者的工作階段中執行。請在該工作階段中結束 Windscribe，然後再試一次。</translation>
+    </message>
+    <message>
+        <source>%1 is required</source>
+        <translation>%1 為必填</translation>
+    </message>
+    <message>
+        <source>%1 must be a string</source>
+        <translation>%1 必須是字串</translation>
+    </message>
+    <message>
+        <source>%1 must be 1-65535</source>
+        <translation>%1 必須介於 1-65535</translation>
+    </message>
+    <message>
+        <source>%1 must be a positive whole number</source>
+        <translation>%1 必須是正整數</translation>
+    </message>
+    <message>
+        <source>%1 must be a hostname</source>
+        <translation>%1 必須是主機名稱</translation>
+    </message>
+    <message>
+        <source>%1 must be an IPv4 address</source>
+        <translation>%1 必須是 IPv4 位址</translation>
+    </message>
+    <message>
+        <source>must be an object</source>
+        <translation>必須是物件</translation>
+    </message>
+    <message>
+        <source>unknown field %1</source>
+        <translation>未知欄位 %1</translation>
+    </message>
+    <message>
+        <source>unsupported protocol %1</source>
+        <translation>不支援的通訊協定 %1</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a hydra profile.</source>
+        <translation>檔案過大，不是有效的 hydra 設定檔。</translation>
+    </message>
+    <message>
+        <source>Not a hydra profile: the file is not a JSON object.</source>
+        <translation>不是 hydra 設定檔：該檔案不是 JSON 物件。</translation>
+    </message>
+    <message>
+        <source>Not a hydra profile: kind must be %1.</source>
+        <translation>不是 hydra 設定檔：kind 必須為 %1。</translation>
+    </message>
+    <message>
+        <source>This hydra profile is from an older hydra and names one server; ask for a new one.</source>
+        <translation>此 hydra 設定檔來自舊版 hydra，僅指定一台伺服器；請索取新的設定檔。</translation>
+    </message>
+    <message>
+        <source>Unsupported hydra profile version; this app reads versions 2 and 3.</source>
+        <translation>不支援的 hydra 設定檔版本；此應用程式讀取版本 2 和 3。</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: unknown field %1.</source>
+        <translation>無效的 hydra 設定檔：未知欄位 %1。</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: %1.</source>
+        <translation>無效的 hydra 設定檔：%1。</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: all must be true or false.</source>
+        <translation>無效的 hydra 設定檔：all 必須為 true 或 false。</translation>
+    </message>
+    <message>
+        <source>%1 must be an array</source>
+        <translation>%1 必須是陣列</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: it has no fronts or static IPs.</source>
+        <translation>無效的 hydra 設定檔：沒有任何 front 或靜態IP。</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: it has no fronts.</source>
+        <translation>無效的 hydra 設定檔：沒有任何 front。</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: front %1: %2.</source>
+        <translation>無效的 hydra 設定檔：front %1：%2。</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: front %1: entry %2 is listed twice.</source>
+        <translation>無效的 hydra 設定檔：front %1：項目 %2 重複列出。</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: static IP %1: %2.</source>
+        <translation>無效的 hydra 設定檔：靜態IP %1：%2。</translation>
+    </message>
+    <message>
+        <source>%1 is listed twice</source>
+        <translation>%1 重複列出</translation>
+    </message>
+    <message>
+        <source>%1 via %2</source>
+        <translation>%1，經由 %2</translation>
+    </message>
+    <message>
+        <source>%1 via %2 (not in the server list)</source>
+        <translation>%1，經由 %2（不在伺服器清單中）</translation>
+    </message>
+    <message>
+        <source>%1 (not in your static IPs)</source>
+        <translation>%1（不在您的靜態IP中）</translation>
+    </message>
+    <message>
+        <source>Could not read the hydra profile: %1</source>
+        <translation>無法讀取 hydra 設定檔：%1</translation>
+    </message>
+    <message>
+        <source>Could not save the hydra profile: %1</source>
+        <translation>無法儲存 hydra 設定檔：%1</translation>
+    </message>
+    <message>
+        <source>%1 (not in the server list)</source>
+        <translation>%1（不在伺服器清單中）</translation>
     </message>
 </context>
 <context>

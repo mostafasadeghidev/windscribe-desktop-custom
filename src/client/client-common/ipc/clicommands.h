@@ -164,6 +164,40 @@ public:
     bool isEnable_ = false;
 };
 
+// Imports the hydra profile in json_, removes it (remove_), or, with neither, asks what is imported.
+// The service answers with an Acknowledge: the profile's fronts, or why it was refused.
+class SetHydraProfile : public Command
+{
+public:
+    SetHydraProfile() {}
+    explicit SetHydraProfile(char *buf, int size)
+    {
+        QByteArray arr(buf, size);
+        QDataStream ds(&arr, QIODevice::ReadOnly);
+        ds >> remove_ >> json_;
+        isValid_ = ds.status() == QDataStream::Ok;
+    }
+
+    std::vector<char> getData() const override
+    {
+        QByteArray arr;
+        QDataStream ds(&arr, QIODevice::WriteOnly);
+        ds << remove_ << json_;
+        return std::vector<char>(arr.begin(), arr.end());
+    }
+
+    std::string getStringId() const override { return getCommandStringId(); }
+    std::string getDebugString() const override
+    {
+        return "CliCommands::SetHydraProfile debug string";
+    }
+    static std::string getCommandStringId() { return "CliCommands::SetHydraProfile";  }
+
+    bool remove_ = false;
+    QByteArray json_;
+    bool isValid_ = true;
+};
+
 class ShowLocations : public Command
 {
 public:
@@ -371,7 +405,7 @@ public:
             >> connectState_ >> isCaptchaRequired_ >> asciiArt_ >> connectId_ >> protocol_ >> port_ >> tunnelTestState_ >> location_
            >> isFirewallOn_ >> isFirewallAlwaysOn_
            >> updateState_ >> updateError_ >> updateProgress_ >> updatePath_ >> updateAvailable_
-           >> trafficUsed_ >> trafficMax_ >> myIp_ >> connectRequestCount_;
+           >> trafficUsed_ >> trafficMax_ >> myIp_ >> connectRequestCount_ >> isKeyLimitPromptPending_;
     }
 
     std::vector<char> getData() const override
@@ -382,7 +416,7 @@ public:
            << connectState_ << isCaptchaRequired_ << asciiArt_ << connectId_ << protocol_ << port_ << tunnelTestState_ << location_
            << isFirewallOn_ << isFirewallAlwaysOn_
            << updateState_ << updateError_ << updateProgress_ << updatePath_ << updateAvailable_
-           << trafficUsed_ << trafficMax_ << myIp_ << connectRequestCount_;
+           << trafficUsed_ << trafficMax_ << myIp_ << connectRequestCount_ << isKeyLimitPromptPending_;
         return std::vector<char>(arr.begin(), arr.end());
     }
 
@@ -418,6 +452,8 @@ public:
     QString myIp_;
     // Changes whenever anything starts a connection, so a connect command can tell it was replaced by another.
     uint connectRequestCount_ = 0;
+    // The GUI is asking the user whether to delete the oldest WireGuard key; the connection waits for the answer.
+    bool isKeyLimitPromptPending_ = false;
 };
 
 class Update : public Command

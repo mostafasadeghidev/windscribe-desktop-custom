@@ -300,6 +300,45 @@
     </message>
 </context>
 <context>
+    <name>LocalIPCServer</name>
+    <message>
+        <source>Malformed hydra profile command.</source>
+        <translation>Perintah profil hydra tidak valid.</translation>
+    </message>
+    <message>
+        <source>Could not remove the hydra profile.</source>
+        <translation>Tidak dapat menghapus profil hydra.</translation>
+    </message>
+    <message>
+        <source>Hydra profile removed.</source>
+        <translation>Profil hydra dihapus.</translation>
+    </message>
+    <message>
+        <source>No hydra profile imported.</source>
+        <translation>Belum ada profil hydra yang diimpor.</translation>
+    </message>
+    <message>
+        <source>The imported hydra profile is not in use. %1</source>
+        <translation>Profil hydra yang diimpor tidak digunakan. %1</translation>
+    </message>
+    <message>
+        <source>Hydra profile %1:</source>
+        <translation>Profil hydra %1:</translation>
+    </message>
+    <message>
+        <source>(unnamed)</source>
+        <translation>(tanpa nama)</translation>
+    </message>
+    <message>
+        <source>It maps every location: all of them connect through your hydra server.</source>
+        <translation>Profil ini memetakan semua lokasi: semuanya terhubung melalui server hydra Anda.</translation>
+    </message>
+    <message>
+        <source>Connect to one of these locations to go through your hydra server; the others connect directly.</source>
+        <translation>Hubungkan ke salah satu lokasi ini untuk melewati server hydra Anda; lokasi lainnya terhubung langsung.</translation>
+    </message>
+</context>
+<context>
     <name>LogViewer::LogViewerWindow</name>
     <message>
         <source>Word Wrap</source>
@@ -454,6 +493,22 @@
         <source>Your username should not be an email address. Please try again.</source>
         <translation>Nama pengguna Anda tidak boleh berupa alamat email. Silakan coba lagi.</translation>
     </message>
+    <message>
+        <source>Username must be 3 to 255 characters</source>
+        <translation>Nama pengguna harus 3 hingga 255 karakter</translation>
+    </message>
+    <message>
+        <source>Use only A–Z, a–z, 0–9, _ and -</source>
+        <translation>Hanya A–Z, a–z, 0–9, _, dan -</translation>
+    </message>
+    <message>
+        <source>Password must be 8 to 255 characters</source>
+        <translation>Kata sandi harus 8 hingga 255 karakter</translation>
+    </message>
+    <message>
+        <source>An unknown error occurred.</source>
+        <translation>Terjadi kesalahan yang tidak diketahui.</translation>
+    </message>
 </context>
 <context>
     <name>LoginWindow::SignupWindowItem</name>
@@ -484,10 +539,6 @@
     <message>
         <source>Enter password</source>
         <translation>Masukkan kata sandi</translation>
-    </message>
-    <message>
-        <source>8 or more characters with at least one uppercase and lowercase(ie. &quot;Hello1234&quot;, &quot;Solyanka&quot;).</source>
-        <translation>8 atau lebih karakter dengan setidaknya satu huruf besar dan huruf kecil (yaitu. &quot;Halo1234&quot;, &quot;Solyanka&quot;).</translation>
     </message>
     <message>
         <source>Email (Optional)</source>
@@ -540,10 +591,6 @@ Jika Anda kehilangan hash akun, itu akan hilang selamanya dan dukungan tidak dap
         <translation>Semua File (*.*)</translation>
     </message>
     <message>
-        <source>Username must be at least 3 characters</source>
-        <translation>Nama pengguna harus minimal 3 karakter</translation>
-    </message>
-    <message>
         <source>Your username should not be an email address.</source>
         <translation>Nama pengguna Anda tidak boleh berupa alamat email.</translation>
     </message>
@@ -554,6 +601,18 @@ Jika Anda kehilangan hash akun, itu akan hilang selamanya dan dukungan tidak dap
     <message>
         <source>Invalid hash</source>
         <translation>Hash tidak valid</translation>
+    </message>
+    <message>
+        <source>Username must be 3 to 255 characters</source>
+        <translation>Nama pengguna harus 3 hingga 255 karakter</translation>
+    </message>
+    <message>
+        <source>Use only A–Z, a–z, 0–9, _ and -</source>
+        <translation>Hanya A–Z, a–z, 0–9, _, dan -</translation>
+    </message>
+    <message>
+        <source>Password must be 8 to 255 characters</source>
+        <translation>Kata sandi harus 8 hingga 255 karakter</translation>
     </message>
 </context>
 <context>
@@ -606,10 +665,6 @@ Jika Anda kehilangan hash akun, itu akan hilang selamanya dan dukungan tidak dap
         <translation>VPN aktif</translation>
     </message>
     <message>
-        <source>Rotating your MAC address will result in a disconnect event from the current network. Are you sure?</source>
-        <translation>Memutar alamat MAC Anda akan menghasilkan peristiwa pemutusan dari jaringan saat ini. Kamu yakin?</translation>
-    </message>
-    <message>
         <source>Cannot detect appropriate packet size while connected. Please disconnect first.</source>
         <translation>Tidak dapat mendeteksi ukuran paket yang sesuai saat terhubung. Harap putuskan sambungan terlebih dahulu.</translation>
     </message>
@@ -658,8 +713,48 @@ Jika Anda kehilangan hash akun, itu akan hilang selamanya dan dukungan tidak dap
         <translation>Terputus</translation>
     </message>
     <message>
+        <source>Import Hydra Profile</source>
+        <translation>Impor Profil Hydra</translation>
+    </message>
+    <message>
+        <source>Unable to import hydra profile</source>
+        <translation>Tidak dapat mengimpor profil hydra</translation>
+    </message>
+    <message>
+        <source>The imported hydra profile is not in use. %1</source>
+        <translation>Profil hydra yang diimpor tidak digunakan. %1</translation>
+    </message>
+    <message>
         <source>The selected directory is writeable for other users. Custom configs in this directory may pose a potential security risk.</source>
         <translation>Direktori yang dipilih dapat ditulis untuk pengguna lain. Konfigurasi kustom di direktori ini dapat menimbulkan potensi risiko keamanan.</translation>
+    </message>
+    <message>
+        <source>MAC Spoofing Removed</source>
+        <translation>Spoofing MAC Dihapus</translation>
+    </message>
+    <message>
+        <source>MAC spoofing has been removed. Your spoofed MAC address stays active until you restart your computer or network adapter. To use a random address on Wi-Fi, turn on Random hardware addresses.</source>
+        <translation>Spoofing MAC telah dihapus. Alamat MAC palsu tetap aktif hingga Anda memulai ulang komputer atau adaptor jaringan. Untuk menggunakan alamat acak di Wi-Fi, aktifkan &quot;Alamat perangkat keras acak&quot;.</translation>
+    </message>
+    <message>
+        <source>Open Wi-Fi Settings</source>
+        <translation>Buka Pengaturan Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Tutup</translation>
+    </message>
+    <message>
+        <source>MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, set Private Wi-Fi address to Rotating in System Settings &gt; Wi-Fi &gt; Details.</source>
+        <translation>Spoofing MAC tidak lagi tersedia di Windscribe. Untuk menggunakan alamat MAC acak di Wi-Fi, atur &quot;Alamat Wi-Fi pribadi&quot; ke &quot;Dirotasi&quot; di Pengaturan Sistem &gt; Wi-Fi &gt; Detail.</translation>
+    </message>
+    <message>
+        <source>MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, update to macOS 15 or later, then set Private Wi-Fi address to Rotating in System Settings &gt; Wi-Fi &gt; Details.</source>
+        <translation>Spoofing MAC tidak lagi tersedia di Windscribe. Untuk menggunakan alamat MAC acak di Wi-Fi, perbarui ke macOS 15 atau yang lebih baru, lalu atur &quot;Alamat Wi-Fi pribadi&quot; ke &quot;Dirotasi&quot; di Pengaturan Sistem &gt; Wi-Fi &gt; Detail.</translation>
+    </message>
+    <message>
+        <source>MAC spoofing has been removed. Your network connection may still use the spoofed MAC address. To change it, set its cloned MAC address to Random, or clear it, in your network settings.</source>
+        <translation>Spoofing MAC telah dihapus. Koneksi jaringan Anda mungkin masih menggunakan alamat MAC palsu. Untuk mengubahnya, atur alamat MAC kloning koneksi ke &quot;Acak&quot; atau kosongkan di pengaturan jaringan Anda.</translation>
     </message>
     <message>
         <source>Installation Incomplete</source>
@@ -748,26 +843,6 @@ Jika Anda kehilangan hash akun, itu akan hilang selamanya dan dukungan tidak dap
         <translation>Kesalahan Layanan</translation>
     </message>
     <message>
-        <source>Windscribe has detected that %1 is using a high amount of CPU due to a potential conflict with the VPN connection. Do you want to disable the Windscribe TCP socket termination feature that may be causing this issue?</source>
-        <translation>Windscribe telah mendeteksi bahwa%1 menggunakan CPU dalam jumlah besar karena potensi konflik dengan koneksi VPN. Apakah Anda ingin menonaktifkan fitur penghentian soket TCP Windscribe yang mungkin menyebabkan masalah ini?</translation>
-    </message>
-    <message>
-        <source>High CPU Usage</source>
-        <translation>Penggunaan CPU Tinggi</translation>
-    </message>
-    <message>
-        <source>MAC Spoofing Failed</source>
-        <translation>Spoofing MAC Gagal</translation>
-    </message>
-    <message>
-        <source>Your network adapter does not support MAC spoofing. Try a different adapter.</source>
-        <translation>Adaptor jaringan Anda tidak mendukung spoofing MAC. Coba adaptor lain.</translation>
-    </message>
-    <message>
-        <source>Could not spoof MAC address.  Please try a different network interface or contact support.</source>
-        <translation>Tidak dapat menipu alamat MAC.  Silakan coba antarmuka jaringan lain atau hubungi dukungan.</translation>
-    </message>
-    <message>
         <source>Detection Error</source>
         <translation>Kesalahan Deteksi</translation>
     </message>
@@ -832,6 +907,22 @@ Jika masalah berlanjut setelah restart, silakan kirim log debug dan buka tiket d
     <message>
         <source>Windscribe could not generate the connection configuration. If this error persists, please send a debug log and open a support ticket.</source>
         <translation>Windscribe tidak dapat menghasilkan konfigurasi koneksi. Jika kesalahan ini berlanjut, kirim log debug dan buka tiket dukungan.</translation>
+    </message>
+    <message>
+        <source>Can&apos;t reach your hydra server</source>
+        <translation>Tidak dapat menjangkau server hydra Anda</translation>
+    </message>
+    <message>
+        <source>Windscribe couldn&apos;t connect through the hydra server at %1. Check that it&apos;s running (hydra doctor), or remove the hydra profile in Preferences &gt; Connection to connect without it.</source>
+        <translation>Windscribe tidak dapat terhubung melalui server hydra di %1. Pastikan server berjalan (hydra doctor), atau hapus profil hydra di Preferensi &gt; Sambungan untuk terhubung tanpanya.</translation>
+    </message>
+    <message>
+        <source>Hydra needs WireGuard</source>
+        <translation>Hydra memerlukan WireGuard</translation>
+    </message>
+    <message>
+        <source>This location is set to connect through your hydra server, which works with WireGuard only. Choose WireGuard or Auto, or remove the hydra profile in Preferences &gt; Connection.</source>
+        <translation>Lokasi ini diatur untuk terhubung melalui server hydra Anda, yang hanya berfungsi dengan WireGuard. Pilih WireGuard atau Auto, atau hapus profil hydra di Preferensi &gt; Sambungan.</translation>
     </message>
     <message>
         <source>The Remote Access Connection Manager (RasMan) service is not running and could not be started. This prevents IKEv2 from being used on this PC. Please try another connection mode or investigate why this core Windows service is unable to start.</source>
@@ -912,10 +1003,6 @@ Jika masalah berlanjut setelah restart, silakan kirim log debug dan buka tiket d
     <message>
         <source>IKEv2 connectivity is not available in MacOS Lockdown Mode. Please disable Lockdown Mode in System Settings or change your connection settings.</source>
         <translation>Konektivitas IKEv2 tidak tersedia dalam Mode Penguncian MacOS. Harap nonaktifkan Mode Penguncian di Pengaturan Sistem atau ubah pengaturan koneksi Anda.</translation>
-    </message>
-    <message>
-        <source>Rotating MAC Address</source>
-        <translation>Memutar Alamat MAC</translation>
     </message>
     <message>
         <source>Wi-Fi is off</source>
@@ -1060,10 +1147,6 @@ Jika masalah berlanjut setelah restart, silakan kirim log debug dan buka tiket d
     <message>
         <source>Creating your account...</source>
         <translation>Membuat akun Anda...</translation>
-    </message>
-    <message>
-        <source>Cannot rotate MAC address while connected to VPN. Please disconnect first.</source>
-        <translation>Tidak dapat memutar alamat MAC saat terhubung ke VPN. Silakan putuskan sambungan terlebih dahulu.</translation>
     </message>
 </context>
 <context>
@@ -1475,12 +1558,40 @@ Jika masalah berlanjut setelah restart, silakan kirim log debug dan buka tiket d
         <translation>Izinkan akses ke layanan dan printer lokal saat terhubung ke Windscribe.</translation>
     </message>
     <message>
-        <source>Spoof your device&apos;s physical address (MAC address).</source>
-        <translation>Memalsukan alamat fisik perangkat Anda (alamat MAC).</translation>
+        <source>Hydra Profile</source>
+        <translation>Profil Hydra</translation>
     </message>
     <message>
-        <source>MAC spoofing requires NetworkManager to be installed and running.</source>
-        <translation>Spoofing MAC mengharuskan NetworkManager diinstal dan dijalankan.</translation>
+        <source>Import Profile</source>
+        <translation>Impor Profil</translation>
+    </message>
+    <message>
+        <source>Remove Profile</source>
+        <translation>Hapus Profil</translation>
+    </message>
+    <message>
+        <source>All locations</source>
+        <translation>Semua lokasi</translation>
+    </message>
+    <message>
+        <source>Connect to Windscribe through a private hydra server you run. Applies to WireGuard.</source>
+        <translation>Hubungkan ke Windscribe melalui server hydra pribadi yang Anda jalankan. Berlaku untuk WireGuard.</translation>
+    </message>
+    <message>
+        <source>+1 more location</source>
+        <translation>+1 lokasi lainnya</translation>
+    </message>
+    <message>
+        <source>+%1 more locations</source>
+        <translation>+%1 lokasi lainnya</translation>
+    </message>
+    <message>
+        <source>Select this location to connect through your hydra server.</source>
+        <translation>Pilih lokasi ini untuk terhubung melalui server hydra Anda.</translation>
+    </message>
+    <message>
+        <source>Select one of these locations to connect through your hydra server.</source>
+        <translation>Pilih salah satu lokasi ini untuk terhubung melalui server hydra Anda.</translation>
     </message>
     <message>
         <source>Close all active TCP sockets when the VPN tunnel is established.</source>
@@ -1868,45 +1979,6 @@ Jika masalah berlanjut setelah restart, silakan kirim log debug dan buka tiket d
     <message>
         <source>Tray Icon Colour</source>
         <translation>Warna Ikon Baki</translation>
-    </message>
-</context>
-<context>
-    <name>PreferencesWindow::MacSpoofingGroup</name>
-    <message>
-        <source>Cannot spoof on &apos;No Interface&apos;</source>
-        <translation>Tidak dapat menipu pada &apos;Tidak Ada Antarmuka&apos;</translation>
-    </message>
-    <message>
-        <source>You can only spoof an existing adapter.</source>
-        <translation>Anda hanya dapat menipu adaptor yang ada.</translation>
-    </message>
-    <message>
-        <source>Cannot spoof the current interface</source>
-        <translation>Tidak dapat memalsukan antarmuka saat ini</translation>
-    </message>
-    <message>
-        <source>The current primary interface must match the selected interface to spoof.</source>
-        <translation>Antarmuka utama saat ini harus cocok dengan antarmuka yang dipilih untuk spoof.</translation>
-    </message>
-    <message>
-        <source>No Interface</source>
-        <translation>Tidak Ada Antarmuka</translation>
-    </message>
-    <message>
-        <source>MAC Spoofing</source>
-        <translation>MAC Spoofing</translation>
-    </message>
-    <message>
-        <source>MAC Address</source>
-        <translation>Alamat MAC</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>Antarmuka</translation>
-    </message>
-    <message>
-        <source>Auto-Rotate MAC</source>
-        <translation>Putar Otomatis MAC</translation>
     </message>
 </context>
 <context>
@@ -2821,6 +2893,126 @@ Jika penginstalan ulang tidak membantu, hubungi dukungan Windscribe untuk mendap
     <message>
         <source>Windscribe is already running in another user session on this computer. Quit Windscribe in that session, then try again.</source>
         <translation>Windscribe sudah berjalan di sesi pengguna lain di komputer ini. Silakan berhenti dari Windscribe di sesi tersebut, lalu coba lagi.</translation>
+    </message>
+    <message>
+        <source>%1 is required</source>
+        <translation>%1 wajib diisi</translation>
+    </message>
+    <message>
+        <source>%1 must be a string</source>
+        <translation>%1 harus berupa string</translation>
+    </message>
+    <message>
+        <source>%1 must be 1-65535</source>
+        <translation>%1 harus 1-65535</translation>
+    </message>
+    <message>
+        <source>%1 must be a positive whole number</source>
+        <translation>%1 harus berupa bilangan bulat positif</translation>
+    </message>
+    <message>
+        <source>%1 must be a hostname</source>
+        <translation>%1 harus berupa nama host</translation>
+    </message>
+    <message>
+        <source>%1 must be an IPv4 address</source>
+        <translation>%1 harus berupa alamat IPv4</translation>
+    </message>
+    <message>
+        <source>must be an object</source>
+        <translation>harus berupa objek</translation>
+    </message>
+    <message>
+        <source>unknown field %1</source>
+        <translation>kolom tidak dikenal %1</translation>
+    </message>
+    <message>
+        <source>unsupported protocol %1</source>
+        <translation>protokol tidak didukung %1</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a hydra profile.</source>
+        <translation>File terlalu besar untuk menjadi profil hydra.</translation>
+    </message>
+    <message>
+        <source>Not a hydra profile: the file is not a JSON object.</source>
+        <translation>Bukan profil hydra: file bukan objek JSON.</translation>
+    </message>
+    <message>
+        <source>Not a hydra profile: kind must be %1.</source>
+        <translation>Bukan profil hydra: kind harus %1.</translation>
+    </message>
+    <message>
+        <source>This hydra profile is from an older hydra and names one server; ask for a new one.</source>
+        <translation>Profil hydra ini berasal dari hydra versi lama dan hanya menyebut satu server; mintalah yang baru.</translation>
+    </message>
+    <message>
+        <source>Unsupported hydra profile version; this app reads versions 2 and 3.</source>
+        <translation>Versi profil hydra tidak didukung; aplikasi ini membaca versi 2 dan 3.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: unknown field %1.</source>
+        <translation>Profil hydra tidak valid: kolom tidak dikenal %1.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: %1.</source>
+        <translation>Profil hydra tidak valid: %1.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: all must be true or false.</source>
+        <translation>Profil hydra tidak valid: all harus true atau false.</translation>
+    </message>
+    <message>
+        <source>%1 must be an array</source>
+        <translation>%1 harus berupa array</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: it has no fronts or static IPs.</source>
+        <translation>Profil hydra tidak valid: tidak memiliki front atau IP statis.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: it has no fronts.</source>
+        <translation>Profil hydra tidak valid: tidak memiliki front.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: front %1: %2.</source>
+        <translation>Profil hydra tidak valid: front %1: %2.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: front %1: entry %2 is listed twice.</source>
+        <translation>Profil hydra tidak valid: front %1: entri %2 tercantum dua kali.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: static IP %1: %2.</source>
+        <translation>Profil hydra tidak valid: IP statis %1: %2.</translation>
+    </message>
+    <message>
+        <source>%1 is listed twice</source>
+        <translation>%1 tercantum dua kali</translation>
+    </message>
+    <message>
+        <source>%1 via %2</source>
+        <translation>%1 melalui %2</translation>
+    </message>
+    <message>
+        <source>%1 via %2 (not in the server list)</source>
+        <translation>%1 melalui %2 (tidak ada di daftar server)</translation>
+    </message>
+    <message>
+        <source>%1 (not in your static IPs)</source>
+        <translation>%1 (tidak ada di IP statis Anda)</translation>
+    </message>
+    <message>
+        <source>Could not read the hydra profile: %1</source>
+        <translation>Tidak dapat membaca profil hydra: %1</translation>
+    </message>
+    <message>
+        <source>Could not save the hydra profile: %1</source>
+        <translation>Tidak dapat menyimpan profil hydra: %1</translation>
+    </message>
+    <message>
+        <source>%1 (not in the server list)</source>
+        <translation>%1 (tidak ada di daftar server)</translation>
     </message>
 </context>
 <context>

@@ -69,6 +69,11 @@ if(SIGN_APP)
         message(FATAL_ERROR "SIGN_APP=ON but LINUX_SIGNING_GPG_KEY_ID env var is not set")
     endif()
     set(LINUX_SIGNING_KEY_ID "$ENV{LINUX_SIGNING_GPG_KEY_ID}")
+    foreach(_var LINUX_UPDATE_MLDSA_KEY LINUX_UPDATE_MLDSA_SIGNED_SUBKEY)
+        if(NOT DEFINED ENV{${_var}} OR NOT EXISTS "$ENV{${_var}}")
+            message(FATAL_ERROR "SIGN_APP=ON but ${_var} does not name an existing file")
+        endif()
+    endforeach()
     find_program(GPG_EXECUTABLE gpg)
     if(NOT GPG_EXECUTABLE)
         message(FATAL_ERROR "SIGN_APP=ON but gpg not found on PATH")
@@ -290,6 +295,7 @@ if(SIGN_APP)
         COMMAND bash "${CMAKE_CURRENT_SOURCE_DIR}/tools/sign-linux-packages.sh"
                 "${LINUX_SIGNING_KEY_ID}"
                 "${BUILD_EXE_DIR}"
+                "${PROJECT_VERSION}"
         COMMENT "Signing Linux packages..."
         VERBATIM
     )

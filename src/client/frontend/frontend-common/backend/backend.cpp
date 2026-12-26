@@ -13,7 +13,6 @@
 #include "types/ipaddress.h"
 #include "utils/dns_utils/dnsutils.h"
 #include "utils/log/categories.h"
-#include "utils/network_utils/network_utils.h"
 
 #ifdef Q_OS_WIN
 #include "utils/wincryptutils.h"
@@ -109,15 +108,12 @@ void Backend::init()
     connect(engine_, &Engine::proxySharingFailed, this, &Backend::proxySharingFailed);
     connect(engine_, &Engine::logoutFinished, this, &Backend::onEngineLogoutFinished);
     connect(engine_, &Engine::gotoCustomOvpnConfigModeFinished, this, &Backend::onEngineGotoCustomOvpnConfigModeFinished);
-    connect(engine_, &Engine::detectionCpuUsageAfterConnected, this, &Backend::onEngineDetectionCpuUsageAfterConnected);
     connect(engine_, &Engine::requestUsernameAndPassword, this, &Backend::onEngineRequestUsernameAndPassword);
     connect(engine_, &Engine::requestPrivKeyPassword, this, &Backend::onEngineRequestPrivKeyPassword);
     connect(engine_, &Engine::networkChanged, this, &Backend::onEngineNetworkChanged);
     connect(engine_, &Engine::confirmEmailFinished, this, &Backend::onEngineConfirmEmailFinished);
     connect(engine_, &Engine::sendDebugLogFinished, this, &Backend::onEngineSendDebugLogFinished);
     connect(engine_, &Engine::webSessionToken, this, &Backend::onEngineWebSessionToken);
-    connect(engine_, &Engine::macAddrSpoofingChanged, this, &Backend::onEngineMacAddrSpoofingChanged);
-    connect(engine_, &Engine::sendUserWarning, this, &Backend::onEngineSendUserWarning);
     connect(engine_, &Engine::internetConnectivityChanged, this, &Backend::onEngineInternetConnectivityChanged);
     connect(engine_, &Engine::packetSizeChanged, this, &Backend::onEnginePacketSizeChanged);
     connect(engine_, &Engine::packetSizeDetectionStateChanged, this, &Backend::onEnginePacketSizeDetectionStateChanged);
@@ -237,6 +233,32 @@ void Backend::setAccessGuards(std::function<bool()> connectGuard, std::function<
 void Backend::sendConnect(const LocationID &lid, const types::ConnectionSettings &connectionSettings)
 {
     startConnect(lid, connectionSettings, true);
+}
+
+void Backend::reconnectIfHydraFrontChanged(const std::optional<HydraProfile> &before, const std::optional<HydraProfile> &after)
+{
+    const LocationID lid = PersistentState::instance().lastLocation();
+    if (currentConnectState() != CONNECT_STATE_CONNECTED || !lid.isValid()) {
+        return;
+    }
+    if (lid.isStaticIpsLocation()) {
+        // Matched by the static IP's WireGuard server address, as the connection is.
+        const QString server = locationsModelManager_->staticIpServerForLocation(lid);
+        const HydraProfile::StaticIp *was = before ? before->staticIpForServer(server) : nullptr;
+        const HydraProfile::StaticIp *now = after ? after->staticIpForServer(server) : nullptr;
+        if ((!was && !now) || (was && now && was->endpoint() == now->endpoint())) {
+            return;
+        }
+    } else {
+        const int datacenterId = locationsModelManager_->datacenterIdForLocation(lid);
+        const HydraProfile::Front *was = before ? before->frontForDatacenter(datacenterId) : nullptr;
+        const HydraProfile::Front *now = after ? after->frontForDatacenter(datacenterId) : nullptr;
+        if ((!was && !now) || (was && now && was->endpoint() == now->endpoint() && was->datacenter == now->datacenter)) {
+            return;
+        }
+    }
+    qCInfo(LOG_BASIC) << "The hydra profile changed the connected location's route; reconnecting";
+    sendConnect(lid);
 }
 
 void Backend::sendAutomaticConnect(const LocationID &lid)
@@ -743,11 +765,6 @@ void Backend::onEngineNetworkChanged(types::NetworkInterface networkInterface)
     handleNetworkChange(networkInterface);
 }
 
-void Backend::onEngineDetectionCpuUsageAfterConnected(QStringList list)
-{
-    emit highCpuUsage(list);
-}
-
 void Backend::onEngineRequestUsernameAndPassword(const QString &username)
 {
     emit requestCustomOvpnConfigCredentials(username);
@@ -802,16 +819,6 @@ void Backend::onEngineLocationsModelCustomConfigItemsUpdated(QSharedPointer<type
 void Backend::onEngineLocationsModelPingChangedChanged(const LocationID &id, PingTime timeMs)
 {
     locationsModelManager_->changeConnectionSpeed(id, timeMs);
-}
-
-void Backend::onEngineMacAddrSpoofingChanged(const types::EngineSettings &engineSettings)
-{
-    preferences_.setEngineSettings(engineSettings);
-}
-
-void Backend::onEngineSendUserWarning(USER_WARNING_TYPE userWarningType)
-{
-    emit userWarning(userWarningType);
 }
 
 void Backend::onEnginePacketSizeChanged(const types::EngineSettings &engineSettings)
@@ -939,15 +946,6 @@ void Backend::triggerAutoConnect(const types::NetworkInterface &interface)
 types::NetworkInterface Backend::getCurrentNetworkInterface()
 {
     return currentNetworkInterface_;
-}
-
-void Backend::cycleMacAddress()
-{
-    QString macAddress = NetworkUtils::generateRandomMacAddress(); // TODO: move generation into Engine (BEWARE: mac change only occurs on preferences closing and when manual MAC cycled)
-
-    types::MacAddrSpoofing mas = preferences_.macAddrSpoofing();
-    mas.macAddress = macAddress;
-    preferences_.setMacAddrSpoofing(mas);
 }
 
 void Backend::sendDetectPacketSize()

@@ -51,7 +51,6 @@ Requires:	libxkbcommon-x11
 Requires:	coreutils
 Requires:	desktop-file-utils
 Requires:	libacl
-Requires:	gnupg2
 
 %description
 Windscribe client.
@@ -78,6 +77,8 @@ ln -sf /opt/windscribe/windscribe-cli /usr/bin/windscribe-cli
 update-desktop-database || true
 chgrp windscribe /opt/windscribe/Windscribe && chmod 2755 /opt/windscribe/Windscribe
 mkdir -p /etc/windscribe
+# Apply usr/lib/NetworkManager/conf.d/90-windscribe.conf (tunnel interfaces unmanaged) without restarting NetworkManager.
+if systemctl is-active --quiet NetworkManager; then nmcli general reload conf >/dev/null 2>&1 || true; fi
 if [ "`uname -m`" = "aarch64" ]; then
     echo linux_rpm_arm64 > /etc/windscribe/platform
 else
@@ -86,16 +87,15 @@ fi
 
 %preun
 if [ $1 -eq 0 ]; then
-    if [ -x /opt/windscribe/helper ]; then
-        /opt/windscribe/helper --reset-mac-addresses || true
-    fi
+    timeout 10 killall -q -w Windscribe || killall -q -KILL Windscribe || true
+    systemctl stop windscribe-helper || true
     systemctl disable windscribe-helper || true
+    nft delete table inet windscribe 2>/dev/null || true
+    ip link del utun420 2>/dev/null || true
 fi
 
 %postun
 if [ $1 -eq 0 ]; then
-    killall -q Windscribe || true
-    systemctl stop windscribe-helper || true
     userdel -f windscribe || true
     groupdel -f windscribe || true
     rm -f /usr/bin/windscribe-cli
@@ -112,6 +112,9 @@ fi
 %config /etc/windscribe/autostart/windscribe.desktop
 /opt/windscribe/*
 /usr/lib/systemd/system-preset/69-windscribe-helper.preset
+%dir /usr/lib/NetworkManager
+%dir /usr/lib/NetworkManager/conf.d
+/usr/lib/NetworkManager/conf.d/90-windscribe.conf
 /usr/lib/systemd/system/windscribe-helper.service
 /usr/share/applications/windscribe.desktop
 /usr/share/icons/hicolor/*/apps/Windscribe.png

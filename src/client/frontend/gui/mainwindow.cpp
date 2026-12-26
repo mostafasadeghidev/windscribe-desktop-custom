@@ -34,9 +34,12 @@
 #include "multipleaccountdetection/multipleaccountdetectionfactory.h"
 #include "showingdialogstate.h"
 #include "themecontroller.h"
+#include "types/enginesettings.h"
+#include "utils/credentialsvalidation.h"
 #include "utils/directorypermissions.h"
 #include "utils/extraconfig.h"
 #include "utils/hardcodedsettings.h"
+#include "utils/hydraprofile.h"
 #include "utils/log/categories.h"
 #include "utils/log/multiline_message_logger.h"
 #include "utils/network_utils/network_utils.h"
@@ -89,6 +92,7 @@ MainWindow::MainWindow() :
     ignoreUpdateUntilNextRun_(false),
     userProtocolOverride_(false),
     askedAboutPreferredProtocol_(false),
+    isCliInitiatedConnection_(false),
     sendDebugLogOnDisconnect_(false),
     receivedInitialIpAfterConnect_(false)
 {
@@ -151,8 +155,6 @@ MainWindow::MainWindow() :
     connect(backend_, &Backend::sessionDeleted, this, &MainWindow::onBackendSessionDeleted);
     connect(backend_, &Backend::testTunnelResult, this, &MainWindow::onBackendTestTunnelResult);
     connect(backend_, &Backend::lostConnectionToHelper, this, &MainWindow::onBackendLostConnectionToHelper);
-    connect(backend_, &Backend::highCpuUsage, this, &MainWindow::onBackendHighCpuUsage);
-    connect(backend_, &Backend::userWarning, this, &MainWindow::onBackendUserWarning);
     connect(backend_, &Backend::internetConnectivityChanged, this, &MainWindow::onBackendInternetConnectivityChanged);
     connect(backend_, &Backend::protocolPortChanged, this, &MainWindow::onBackendProtocolPortChanged);
     connect(backend_, &Backend::packetSizeDetectionStateChanged, this, &MainWindow::onBackendPacketSizeDetectionStateChanged);
@@ -195,6 +197,7 @@ MainWindow::MainWindow() :
     connect(localIpcServer_, &LocalIPCServer::connectToLocation, this, &MainWindow::onIpcConnect);
     connect(localIpcServer_, &LocalIPCServer::attemptLogin, this, &MainWindow::onLoginClick);
     connect(localIpcServer_, &LocalIPCServer::update, this, &MainWindow::onIpcUpdate);
+    connect(localIpcServer_, &LocalIPCServer::hydraProfileChanged, this, &MainWindow::updateHydraProfileInPreferences);
 
     soundManager_ = new SoundManager(this, backend_->getPreferences());
 
@@ -313,6 +316,14 @@ MainWindow::MainWindow() :
     connect(mainWindowController_->getPreferencesWindow(), &PreferencesWindow::PreferencesWindowItem::viewLogClick, this, &MainWindow::onPreferencesViewLogClick);
     connect(mainWindowController_->getPreferencesWindow(), &PreferencesWindow::PreferencesWindowItem::exportSettingsClick, this, &MainWindow::onPreferencesExportSettingsClick);
     connect(mainWindowController_->getPreferencesWindow(), &PreferencesWindow::PreferencesWindowItem::importSettingsClick, this, &MainWindow::onPreferencesImportSettingsClick);
+    connect(mainWindowController_->getPreferencesWindow(), &PreferencesWindow::PreferencesWindowItem::importHydraProfileClick, this, &MainWindow::onPreferencesImportHydraProfileClick);
+    connect(mainWindowController_->getPreferencesWindow(), &PreferencesWindow::PreferencesWindowItem::removeHydraProfileClick, this, &MainWindow::onPreferencesRemoveHydraProfileClick);
+    // A front is named as the server list names its datacenter, so the list follows the locations.
+    connect(backend_->locationsModelManager()->locationsModel(), &QAbstractItemModel::modelReset, this, &MainWindow::updateHydraProfileInPreferences);
+    // Static IPs arrive after the server list, as inserted rows.
+    connect(backend_->locationsModelManager()->locationsModel(), &QAbstractItemModel::rowsInserted, this, &MainWindow::updateHydraProfileInPreferences);
+    connect(backend_->locationsModelManager()->locationsModel(), &QAbstractItemModel::rowsRemoved, this, &MainWindow::updateHydraProfileInPreferences);
+    updateHydraProfileInPreferences();
     connect(mainWindowController_->getPreferencesWindow(), &PreferencesWindow::PreferencesWindowItem::advancedParametersClicked, this, &MainWindow::onPreferencesAdvancedParametersClicked);
     connect(mainWindowController_->getPreferencesWindow(), &PreferencesWindow::PreferencesWindowItem::currentNetworkUpdated, this, &MainWindow::onCurrentNetworkUpdated);
     connect(mainWindowController_->getPreferencesWindow(), &PreferencesWindow::PreferencesWindowItem::sendConfirmEmailClick, this, &MainWindow::onPreferencesSendConfirmEmailClick);
@@ -321,7 +332,6 @@ MainWindow::MainWindow() :
     connect(mainWindowController_->getPreferencesWindow(), &PreferencesWindow::PreferencesWindowItem::addEmailButtonClick, this, &MainWindow::onPreferencesAddEmailButtonClick);
     connect(mainWindowController_->getPreferencesWindow(), &PreferencesWindow::PreferencesWindowItem::manageRobertRulesClick, this, &MainWindow::onPreferencesManageRobertRulesClick);
     connect(mainWindowController_->getPreferencesWindow(), &PreferencesWindow::PreferencesWindowItem::accountLoginClick, this, &MainWindow::onPreferencesAccountLoginClick);
-    connect(mainWindowController_->getPreferencesWindow(), &PreferencesWindow::PreferencesWindowItem::cycleMacAddressClick, this, &MainWindow::onPreferencesCycleMacAddressClick);
     connect(mainWindowController_->getPreferencesWindow(), &PreferencesWindow::PreferencesWindowItem::detectPacketSizeClick, this, &MainWindow::onPreferencesWindowDetectPacketSizeClick);
     connect(mainWindowController_->getPreferencesWindow(), &PreferencesWindow::PreferencesWindowItem::getRobertFilters, this, &MainWindow::onPreferencesGetRobertFilters);
     connect(mainWindowController_->getPreferencesWindow(), &PreferencesWindow::PreferencesWindowItem::setRobertFilter, this, &MainWindow::onPreferencesSetRobertFilter);
@@ -988,6 +998,7 @@ void MainWindow::onLoginTwoFactorAuthWindowClick(const QString &username, const 
 void MainWindow::onConnectWindowConnectClick()
 {
     if (backend_->isDisconnected()) {
+        isCliInitiatedConnection_ = false;
         mainWindowController_->collapseLocations();
         if (!selectedLocation_->isValid()) {
             LocationID bestLocation = backend_->locationsModelManager()->getBestLocationId();
@@ -1034,6 +1045,7 @@ void MainWindow::onCaptchaBackClicked()
 void MainWindow::onCaptchaResolved(const QString &captchaSolution, const std::vector<float> &captchaTrailX, const std::vector<float> &captchaTrailY)
 {
     mainWindowController_->getLoggingInWindow()->setMessage(tr("Logging you in..."));
+    localIpcServer_->clearCaptchaRequired();
     backend_->continueWithCaptcha(captchaSolution, captchaTrailX, captchaTrailY);
 }
 
@@ -1127,6 +1139,7 @@ void MainWindow::onProtocolWindowProtocolClick(const types::Protocol &protocol, 
     mainWindowController_->getConnectWindow()->setProtocolPort(protocol, port);
     backend_->sendConnect(PersistentState::instance().lastLocation(), types::ConnectionSettings(protocol, port, false));
     userProtocolOverride_ = true;
+    isCliInitiatedConnection_ = false;
 }
 
 void MainWindow::onProtocolWindowDisconnect()
@@ -1229,6 +1242,62 @@ void MainWindow::onPreferencesExportSettingsClick()
     file.write(doc.toJson());
 
     qCDebug(LOG_BASIC) << "Exported preferences to the file.";
+}
+
+void MainWindow::onPreferencesImportHydraProfileClick()
+{
+    ShowingDialogState::instance().setCurrentlyShowingExternalDialog(true);
+    const QString filename = QFileDialog::getOpenFileName(this, tr("Import Hydra Profile"), "", tr("JSON Files (*.json)"));
+    ShowingDialogState::instance().setCurrentlyShowingExternalDialog(false);
+    if (filename.isEmpty()) {
+        return;
+    }
+
+    QFile file(filename);
+    if (!file.open(QIODevice::ReadOnly)) {
+        onPreferencesReportErrorToUser(tr("Unable to import hydra profile"), tr("Could not open file."));
+        return;
+    }
+    QString error;
+    const auto before = HydraProfile::load();
+    const auto profile = HydraProfile::save(file.read(HydraProfile::kMaxFileSize + 1), error);
+    if (!profile) {
+        onPreferencesReportErrorToUser(tr("Unable to import hydra profile"), error);
+        return;
+    }
+    if (profile->staticIps().isEmpty()) {
+        qCInfo(LOG_BASIC) << "Hydra profile imported:" << profile->fronts().size() << "front(s)";
+    } else {
+        qCInfo(LOG_BASIC) << "Hydra profile imported:" << profile->fronts().size() << "front(s)," << profile->staticIps().size()
+                          << "static IP(s)";
+    }
+    updateHydraProfileInPreferences();
+    backend_->reconnectIfHydraFrontChanged(before, profile);
+}
+
+void MainWindow::onPreferencesRemoveHydraProfileClick()
+{
+    const auto before = HydraProfile::load();
+    if (HydraProfile::remove()) {
+        qCInfo(LOG_BASIC) << "Hydra profile removed";
+        backend_->reconnectIfHydraFrontChanged(before, std::nullopt);
+    }
+    updateHydraProfileInPreferences();
+}
+
+void MainWindow::updateHydraProfileInPreferences()
+{
+    QString error;
+    const auto profile = HydraProfile::load(&error);
+    HydraProfile::Locations shown;
+    if (profile) {
+        const gui_locations::LocationsModelManager *locations = backend_->locationsModelManager();
+        shown = profile->locations([locations](int datacenterId) { return locations->cityNameForDatacenter(datacenterId); },
+                                   [locations](const QString &server) { return locations->staticIpNameForServer(server); });
+    }
+    // A file the app can no longer read, such as a version 1 profile, stays listed so it can be removed.
+    const QString problem = !profile && !error.isEmpty() ? tr("The imported hydra profile is not in use. %1").arg(error) : QString();
+    mainWindowController_->getPreferencesWindow()->setHydraProfile(profile.has_value() || !problem.isEmpty(), shown, problem);
 }
 
 void MainWindow::onPreferencesImportSettingsClick()
@@ -1341,39 +1410,6 @@ void MainWindow::onPreferencesAccountLoginClick()
 {
     collapsePreferences();
     gotoLoginWindow();
-}
-
-void MainWindow::onPreferencesCycleMacAddressClick()
-{
-    QString title = tr("Rotating MAC Address");
-    if (!backend_->isDisconnected()) {
-        QString desc = tr("Cannot rotate MAC address while connected to VPN. Please disconnect first.");
-        GeneralMessageController::instance().showMessage(
-            "WARNING_YELLOW",
-            title,
-            desc,
-            GeneralMessageController::tr(GeneralMessageController::kOk),
-            "",
-            "",
-            std::function<void(bool)>(nullptr),
-            std::function<void(bool)>(nullptr),
-            std::function<void(bool)>(nullptr),
-            GeneralMessage::kFromPreferences);
-    }
-    else if (internetConnected_) {
-        QString desc = tr("Rotating your MAC address will result in a disconnect event from the current network. Are you sure?");
-        GeneralMessageController::instance().showMessage(
-            "WARNING_WHITE",
-            title,
-            desc,
-            GeneralMessageController::tr(GeneralMessageController::kYes),
-            GeneralMessageController::tr(GeneralMessageController::kNo),
-            "",
-            [this](bool b) { backend_->cycleMacAddress(); },
-            std::function<void(bool)>(nullptr),
-            std::function<void(bool)>(nullptr),
-            GeneralMessage::kFromPreferences);
-    }
 }
 
 void MainWindow::onPreferencesWindowDetectPacketSizeClick()
@@ -1559,6 +1595,7 @@ void MainWindow::onExitWindowReject()
 
 void MainWindow::onLocationSelected(const LocationID &lid)
 {
+    isCliInitiatedConnection_ = false;
     selectLocation(lid, types::Protocol());
 }
 
@@ -1664,6 +1701,34 @@ void MainWindow::checkCustomConfigPath(const QString &path)
     backend_->getPreferences()->setCustomOvpnConfigsPath(path);
 }
 
+void MainWindow::showMacSpoofingRemoved()
+{
+#if defined(Q_OS_WIN)
+    GeneralMessageController::instance().showMessage(
+        "WARNING_YELLOW",
+        tr("MAC Spoofing Removed"),
+        tr("MAC spoofing has been removed. Your spoofed MAC address stays active until you restart your computer or network adapter. "
+           "To use a random address on Wi-Fi, turn on Random hardware addresses."),
+        tr("Open Wi-Fi Settings"),
+        tr("Close"),
+        "",
+        [](bool) { WinUtils::openSettingsPage(L"ms-settings:network-wifi"); });
+#else
+#if defined(Q_OS_MACOS)
+    const QString description = MacUtils::isOsVersionAtLeast(15, 0)
+        ? tr("MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, set Private Wi-Fi "
+             "address to Rotating in System Settings > Wi-Fi > Details.")
+        : tr("MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, update to macOS 15 or "
+             "later, then set Private Wi-Fi address to Rotating in System Settings > Wi-Fi > Details.");
+#else
+    const QString description = tr("MAC spoofing has been removed. Your network connection may still use the spoofed MAC address. To "
+                                   "change it, set its cloned MAC address to Random, or clear it, in your network settings.");
+#endif
+    GeneralMessageController::instance().showMessage("WARNING_YELLOW", tr("MAC Spoofing Removed"), description,
+                                                     GeneralMessageController::tr(GeneralMessageController::kOk));
+#endif
+}
+
 void MainWindow::onBackendInitFinished(INIT_STATE initState)
 {
     setVariablesToInitState();
@@ -1689,6 +1754,11 @@ void MainWindow::onBackendInitFinished(INIT_STATE initState)
         }
         if (p->shareProxyGateway().isEnabled) {
             onPreferencesShareProxyGatewayChanged(p->shareProxyGateway());
+        }
+
+        if (types::EngineSettings::isMacSpoofingRemovedMarked()) {
+            types::EngineSettings::clearMacSpoofingRemoved();
+            showMacSpoofingRemoved();
         }
 
         // A stored employee session never expires with time; the periodic check below ends it only on
@@ -2163,6 +2233,7 @@ void MainWindow::onBackendConnectStateChanged(const types::ConnectState &connect
         mainWindowController_->getProtocolWindow()->resetProtocolStatus();
         userProtocolOverride_ = false;
         askedAboutPreferredProtocol_ = false;
+        isCliInitiatedConnection_ = false;
 
         if (sendDebugLogOnDisconnect_) {
             sendDebugLogOnDisconnect_ = false;
@@ -2523,8 +2594,9 @@ void MainWindow::onBackendTestTunnelResult(bool success)
         bool isFailover = defaultProtocol != ps.protocol && isAutoMode;
 
         // User manually selected a protocol or we failed over to a different protocol for the first time.
-        // Ask if they want to save (but only ask once per connection)
-        if (userProtocolOverride_ || (isFailover && !askedAboutPreferredProtocol_)) {
+        // Ask if they want to save (but only ask once per connection). Never ask for a connection the
+        // CLI started.
+        if (!isCliInitiatedConnection_ && (userProtocolOverride_ || (isFailover && !askedAboutPreferredProtocol_))) {
             if (!backend_->getPreferences()->hasNetworkPreferredProtocol(curNetwork_.networkOrSsid) ||
                 backend_->getPreferences()->networkPreferredProtocol(curNetwork_.networkOrSsid).protocol() != ps.protocol ||
                 backend_->getPreferences()->networkPreferredProtocol(curNetwork_.networkOrSsid).port() != ps.port)
@@ -2591,63 +2663,6 @@ void MainWindow::onBackendLostConnectionToHelper()
             doClose();
             qApp->quit();
         });
-}
-
-void MainWindow::onBackendHighCpuUsage(const QStringList &processesList)
-{
-    if (!PersistentState::instance().isIgnoreCpuUsageWarnings())
-    {
-        QString processesListString;
-        for (const QString &processName : processesList) {
-            if (!processesListString.isEmpty()) {
-                processesListString += ", ";
-            }
-            processesListString += processName;
-        }
-
-        qCInfo(LOG_BASIC) << "Detected high CPU usage in processes:" << processesListString;
-
-        QString msg = QString(tr("Windscribe has detected that %1 is using a high amount of CPU due to a potential conflict with the VPN connection. Do you want to disable the Windscribe TCP socket termination feature that may be causing this issue?").arg(processesListString));
-
-        GeneralMessageController::instance().showMessage(
-            "WARNING_YELLOW",
-            tr("High CPU Usage"),
-            msg,
-            GeneralMessageController::tr(GeneralMessageController::kYes),
-            GeneralMessageController::tr(GeneralMessageController::kNo),
-            "",
-#if defined(Q_OS_WIN)
-            [this](bool b) { backend_->getPreferences()->setTerminateSockets(false); },
-#else
-            std::function<void(bool)>(nullptr),
-#endif
-            [this](bool b) { if (b) PersistentState::instance().setIgnoreCpuUsageWarnings(true); },
-            std::function<void(bool)>(nullptr),
-            GeneralMessage::kShowBottomPanel,
-            QString("https://%1/support/article/20/tcp-socket-termination").arg(HardcodedSettings::instance().windscribeServerUrl()));
-    }
-}
-
-void MainWindow::showUserWarning(USER_WARNING_TYPE userWarningType)
-{
-    QString titleText;
-    QString descText;
-    if (userWarningType == USER_WARNING_MAC_SPOOFING_FAILURE_HARD) {
-        titleText = tr("MAC Spoofing Failed");
-        descText = tr("Your network adapter does not support MAC spoofing. Try a different adapter.");
-    } else if (userWarningType == USER_WARNING_MAC_SPOOFING_FAILURE_SOFT) {
-        titleText = tr("MAC Spoofing Failed");
-        descText = tr("Could not spoof MAC address.  Please try a different network interface or contact support.");
-    }
-
-    if (!titleText.isEmpty() && !descText.isEmpty()) {
-        GeneralMessageController::instance().showMessage("WARNING_YELLOW", titleText, descText, GeneralMessageController::tr(GeneralMessageController::kOk));
-    }
-}
-
-void MainWindow::onBackendUserWarning(USER_WARNING_TYPE userWarningType)
-{
-    showUserWarning(userWarningType);
 }
 
 void MainWindow::onBackendInternetConnectivityChanged(bool connectivity)
@@ -3075,12 +3090,21 @@ void MainWindow::onPreferencesHideFromDockChanged(bool hideFromDock)
     hideShowDockIcon(hideFromDock);
 }
 
+void MainWindow::showDockIcon()
+{
+    MacUtils::showDockIcon();
+    // The Dock shows the bundle icon when the app returns to it, so set the state icon again.
+    // Workaround for a macOS bug: the Dock sometimes drops an icon set this soon, so send it again once it has settled.
+    qApp->setWindowIcon(qApp->windowIcon());
+    QTimer::singleShot(2000, this, [] { qApp->setWindowIcon(qApp->windowIcon()); });
+}
+
 void MainWindow::hideShowDockIconImpl(bool bAllowActivateAndShow)
 {
     if (currentDockIconVisibility_ != desiredDockIconVisibility_) {
         currentDockIconVisibility_ = desiredDockIconVisibility_;
         if (currentDockIconVisibility_) {
-            MacUtils::showDockIcon();
+            showDockIcon();
         }
         else {
             // A call to |hideDockIcon| will hide the window, this is annoying but that's how
@@ -3108,7 +3132,7 @@ void MainWindow::activateAndShow()
     // qDebug() << "ActivateAndShow()";
 #ifdef Q_OS_MACOS
     if (!backend_->getPreferences()->isHideFromDock()) {
-        MacUtils::showDockIcon();
+        showDockIcon();
     }
 
 #endif
@@ -3196,7 +3220,11 @@ void MainWindow::onAppShouldTerminate()
 
 void MainWindow::onIpcConnect(const LocationID &id, const types::Protocol &protocol, uint port)
 {
+    isCliInitiatedConnection_ = true;
     selectLocation(id, protocol, port);
+    // selectLocation() marks a protocol given with the location as a manual GUI choice. Clear it
+    // so it cannot carry over to a later GUI reconnect of this same connection.
+    userProtocolOverride_ = false;
 }
 
 void MainWindow::onAppCloseRequest()
@@ -3477,6 +3505,7 @@ void MainWindow::handleDisconnectWithError(const types::ConnectState &connectSta
 {
     WS_ASSERT(connectState.disconnectReason == DISCONNECTED_WITH_ERROR);
 
+    QString title = tr("Connection Error");
     QString msg;
     if (connectState.connectError == ConnectError::kLocationUnavailable) {
         LocationID bestLocation = backend_->locationsModelManager()->getBestLocationId();
@@ -3577,6 +3606,14 @@ void MainWindow::handleDisconnectWithError(const types::ConnectState &connectSta
     } else if (connectState.connectError == ConnectError::kHostsFileNotWritable) {
         msg = tr("Windscribe could not update your hosts file, which IKEv2 requires. Another program, such as antivirus or endpoint"
                  " security software, may be blocking changes to it. Please try again, or use a different connection mode.");
+    } else if (connectState.connectError == ConnectError::kHydraUnreachable) {
+        title = tr("Can't reach your hydra server");
+        msg = tr("Windscribe couldn't connect through the hydra server at %1. Check that it's running (hydra doctor), "
+                 "or remove the hydra profile in Preferences > Connection to connect without it.").arg(connectState.connectErrorDetail);
+    } else if (connectState.connectError == ConnectError::kHydraNeedsWireGuard) {
+        title = tr("Hydra needs WireGuard");
+        msg = tr("This location is set to connect through your hydra server, which works with WireGuard only. "
+                 "Choose WireGuard or Auto, or remove the hydra profile in Preferences > Connection.");
     } else if (connectState.connectError == ConnectError::kOSServiceUnavailable) {
         msg = tr("The Remote Access Connection Manager (RasMan) service is not running and could not be started. This prevents IKEv2 from being used on this PC."
                  " Please try another connection mode or investigate why this core Windows service is unable to start.");
@@ -3588,7 +3625,7 @@ void MainWindow::handleDisconnectWithError(const types::ConnectState &connectSta
     }
 
     GeneralMessageController::instance().showMessage("ERROR_ICON",
-                                                     tr("Connection Error"),
+                                                     title,
                                                      msg,
                                                      GeneralMessageController::tr(GeneralMessageController::kOk),
                                                      "",
@@ -3727,8 +3764,17 @@ void MainWindow::onWireGuardAtKeyLimit()
         GeneralMessageController::tr(GeneralMessageController::kYes),
         GeneralMessageController::tr(GeneralMessageController::kNo),
         "",
-        [this](bool b) { wireGuardKeyLimitMessageId_ = 0; emit wireGuardKeyLimitUserResponse(true); },
-        [this](bool b) { wireGuardKeyLimitMessageId_ = 0; emit wireGuardKeyLimitUserResponse(false); });
+        [this](bool b) {
+            wireGuardKeyLimitMessageId_ = 0;
+            localIpcServer_->setKeyLimitPromptPending(false);
+            emit wireGuardKeyLimitUserResponse(true);
+        },
+        [this](bool b) {
+            wireGuardKeyLimitMessageId_ = 0;
+            localIpcServer_->setKeyLimitPromptPending(false);
+            emit wireGuardKeyLimitUserResponse(false);
+        });
+    localIpcServer_->setKeyLimitPromptPending(wireGuardKeyLimitMessageId_ != 0);
 }
 
 void MainWindow::onSelectedLocationChanged()
@@ -3944,7 +3990,7 @@ void MainWindow::checkNotificationEnabled()
         "",
         [this](bool b) {
             // User clicked "Ok", bring up the notification settings
-            WinUtils::openNotificationSettings();
+            WinUtils::openSettingsPage(L"ms-settings:notifications");
             // If user selected 'Ignore warnings', don't show the prompt again
             PersistentState::instance().setIgnoreNotificationDisabled(b);
         },

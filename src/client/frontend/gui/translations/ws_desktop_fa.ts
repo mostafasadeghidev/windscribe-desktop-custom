@@ -300,6 +300,45 @@
     </message>
 </context>
 <context>
+    <name>LocalIPCServer</name>
+    <message>
+        <source>Malformed hydra profile command.</source>
+        <translation>فرمان نمایه hydra نامعتبر است.</translation>
+    </message>
+    <message>
+        <source>Could not remove the hydra profile.</source>
+        <translation>حذف نمایه hydra ممکن نشد.</translation>
+    </message>
+    <message>
+        <source>Hydra profile removed.</source>
+        <translation>نمایه Hydra حذف شد.</translation>
+    </message>
+    <message>
+        <source>No hydra profile imported.</source>
+        <translation>هیچ نمایه hydra وارد نشده است.</translation>
+    </message>
+    <message>
+        <source>The imported hydra profile is not in use. %1</source>
+        <translation>نمایه hydra واردشده استفاده نمی‌شود. %1</translation>
+    </message>
+    <message>
+        <source>Hydra profile %1:</source>
+        <translation>نمایه Hydra %1:</translation>
+    </message>
+    <message>
+        <source>(unnamed)</source>
+        <translation>(بدون نام)</translation>
+    </message>
+    <message>
+        <source>It maps every location: all of them connect through your hydra server.</source>
+        <translation>همه مکان‌ها را پوشش می‌دهد: همه از طریق سرور hydra شما متصل می‌شوند.</translation>
+    </message>
+    <message>
+        <source>Connect to one of these locations to go through your hydra server; the others connect directly.</source>
+        <translation>برای عبور از سرور hydra خود به یکی از این مکان‌ها متصل شوید؛ بقیه مستقیماً متصل می‌شوند.</translation>
+    </message>
+</context>
+<context>
     <name>LogViewer::LogViewerWindow</name>
     <message>
         <source>Word Wrap</source>
@@ -454,6 +493,22 @@
         <source>Your username should not be an email address. Please try again.</source>
         <translation>نام کاربری شما نباید یک آدرس ایمیل باشد. لطفا دوباره تلاش کنید.</translation>
     </message>
+    <message>
+        <source>Username must be 3 to 255 characters</source>
+        <translation>نام کاربری باید بین 3 تا 255 کاراکتر باشد</translation>
+    </message>
+    <message>
+        <source>Use only A–Z, a–z, 0–9, _ and -</source>
+        <translation>فقط A–Z, a–z, 0–9, _ و -</translation>
+    </message>
+    <message>
+        <source>Password must be 8 to 255 characters</source>
+        <translation>رمز عبور باید بین 8 تا 255 کاراکتر باشد</translation>
+    </message>
+    <message>
+        <source>An unknown error occurred.</source>
+        <translation>یک خطای ناشناخته رخ داد.</translation>
+    </message>
 </context>
 <context>
     <name>LoginWindow::SignupWindowItem</name>
@@ -484,10 +539,6 @@
     <message>
         <source>Enter password</source>
         <translation>رمز عبور را وارد کنید</translation>
-    </message>
-    <message>
-        <source>8 or more characters with at least one uppercase and lowercase(ie. &quot;Hello1234&quot;, &quot;Solyanka&quot;).</source>
-        <translation>۸ یا بیشتر کاراکتر با حداقل یک حرف بزرگ و کوچک (مثلا «Hello1234»، «Solyanka»).</translation>
     </message>
     <message>
         <source>Email (Optional)</source>
@@ -540,10 +591,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>تمام فایل ها (*.*)</translation>
     </message>
     <message>
-        <source>Username must be at least 3 characters</source>
-        <translation>نام کاربری باید حداقل ۳ کاراکتر باشد</translation>
-    </message>
-    <message>
         <source>Your username should not be an email address.</source>
         <translation>نام کاربری شما نباید یک آدرس ایمیل باشد.</translation>
     </message>
@@ -554,6 +601,18 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
     <message>
         <source>Invalid hash</source>
         <translation>هش نامعتبر</translation>
+    </message>
+    <message>
+        <source>Username must be 3 to 255 characters</source>
+        <translation>نام کاربری باید بین 3 تا 255 کاراکتر باشد</translation>
+    </message>
+    <message>
+        <source>Use only A–Z, a–z, 0–9, _ and -</source>
+        <translation>فقط A–Z, a–z, 0–9, _ و -</translation>
+    </message>
+    <message>
+        <source>Password must be 8 to 255 characters</source>
+        <translation>رمز عبور باید بین 8 تا 255 کاراکتر باشد</translation>
     </message>
 </context>
 <context>
@@ -606,10 +665,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>VPN فعال است</translation>
     </message>
     <message>
-        <source>Rotating your MAC address will result in a disconnect event from the current network. Are you sure?</source>
-        <translation>چرخش ادرس MAC شما منجر به یک رویداد قطع ارتباط از شبکه فعلی می شود. مطمئنی?</translation>
-    </message>
-    <message>
         <source>Cannot detect appropriate packet size while connected. Please disconnect first.</source>
         <translation>هنگام اتصال نمی توان اندازه بسته مناسب را تشخیص داد. لطفا اول قطع ارتباط کنید.</translation>
     </message>
@@ -658,8 +713,48 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>قطع</translation>
     </message>
     <message>
+        <source>Import Hydra Profile</source>
+        <translation>وارد کردن نمایه Hydra</translation>
+    </message>
+    <message>
+        <source>Unable to import hydra profile</source>
+        <translation>وارد کردن نمایه hydra ممکن نیست</translation>
+    </message>
+    <message>
+        <source>The imported hydra profile is not in use. %1</source>
+        <translation>نمایه hydra واردشده استفاده نمی‌شود. %1</translation>
+    </message>
+    <message>
         <source>The selected directory is writeable for other users. Custom configs in this directory may pose a potential security risk.</source>
         <translation>دایرکتوری انتخاب شده برای سایر کاربران قابل نوشتن است. پیکربندی های سفارشی در این دایرکتوری ممکن است ریسک امنیتی بالقوه ای ایجاد کنند.</translation>
+    </message>
+    <message>
+        <source>MAC Spoofing Removed</source>
+        <translation>جعل MAC حذف شد</translation>
+    </message>
+    <message>
+        <source>MAC spoofing has been removed. Your spoofed MAC address stays active until you restart your computer or network adapter. To use a random address on Wi-Fi, turn on Random hardware addresses.</source>
+        <translation>جعل MAC حذف شده است. آدرس MAC جعلی تا زمانی که رایانه یا آداپتور شبکه را دوباره راه‌اندازی کنید فعال می‌ماند. برای استفاده از آدرس تصادفی در وای‌فای، «آدرس‌های سخت‌افزاری تصادفی» را روشن کنید.</translation>
+    </message>
+    <message>
+        <source>Open Wi-Fi Settings</source>
+        <translation>باز کردن تنظیمات وای‌فای</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>بستن</translation>
+    </message>
+    <message>
+        <source>MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, set Private Wi-Fi address to Rotating in System Settings &gt; Wi-Fi &gt; Details.</source>
+        <translation>جعل MAC دیگر در Windscribe در دسترس نیست. برای استفاده از آدرس MAC تصادفی در وای‌فای، در مسیر System Settings &gt; Wi-Fi &gt; Details گزینه «Private Wi-Fi address» را روی «Rotating» تنظیم کنید.</translation>
+    </message>
+    <message>
+        <source>MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, update to macOS 15 or later, then set Private Wi-Fi address to Rotating in System Settings &gt; Wi-Fi &gt; Details.</source>
+        <translation>جعل MAC دیگر در Windscribe در دسترس نیست. برای استفاده از آدرس MAC تصادفی در وای‌فای، سیستم را به macOS 15 یا جدیدتر به‌روزرسانی کنید و سپس در مسیر System Settings &gt; Wi-Fi &gt; Details گزینه «Private Wi-Fi address» را روی «Rotating» تنظیم کنید.</translation>
+    </message>
+    <message>
+        <source>MAC spoofing has been removed. Your network connection may still use the spoofed MAC address. To change it, set its cloned MAC address to Random, or clear it, in your network settings.</source>
+        <translation>جعل MAC حذف شده است. ممکن است اتصال شبکه شما همچنان از آدرس MAC جعلی استفاده کند. برای تغییر آن، در تنظیمات شبکه، آدرس MAC شبیه‌سازی‌شده اتصال را روی «تصادفی» تنظیم کنید یا آن را پاک کنید.</translation>
     </message>
     <message>
         <source>Installation Incomplete</source>
@@ -748,26 +843,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>خطای سرویس</translation>
     </message>
     <message>
-        <source>Windscribe has detected that %1 is using a high amount of CPU due to a potential conflict with the VPN connection. Do you want to disable the Windscribe TCP socket termination feature that may be causing this issue?</source>
-        <translation>Windscribe تشخیص داده است که %1 به دلیل درگیری احتمالی با اتصال VPN از مقدار زیادی CPU استفاده می کند. ایا می خواهید ویژگی خاتمه سوکت TCP Windscribe را که ممکن است باعث این مشکل شود غیرفعال کنید؟</translation>
-    </message>
-    <message>
-        <source>High CPU Usage</source>
-        <translation>استفاده از CPU بالا</translation>
-    </message>
-    <message>
-        <source>MAC Spoofing Failed</source>
-        <translation>MAC Spoofing شکست خورد</translation>
-    </message>
-    <message>
-        <source>Your network adapter does not support MAC spoofing. Try a different adapter.</source>
-        <translation>اداپتور شبکه شما از MAC spoofing پشتیبانی نمی کند. یک Adapter دیگر را امتحان کنید.</translation>
-    </message>
-    <message>
-        <source>Could not spoof MAC address.  Please try a different network interface or contact support.</source>
-        <translation>نتوانست ادرس MAC را جعل کند.  لطفا یک رابط شبکه دیگر یا پشتیبانی تماس را امتحان کنید.</translation>
-    </message>
-    <message>
         <source>Detection Error</source>
         <translation>خطای تشخیص</translation>
     </message>
@@ -832,6 +907,22 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>Windscribe could not generate the connection configuration. If this error persists, please send a debug log and open a support ticket.</source>
         <translation>Windscribe نتوانست پیکربندی اتصال را تولید کند. اگر این خطا ادامه داشت، لطفا یک لاگ اشکال زدایی ارسال کنید و یک تیکت پشتیبانی باز کنید.</translation>
+    </message>
+    <message>
+        <source>Can&apos;t reach your hydra server</source>
+        <translation>دسترسی به سرور hydra شما ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Windscribe couldn&apos;t connect through the hydra server at %1. Check that it&apos;s running (hydra doctor), or remove the hydra profile in Preferences &gt; Connection to connect without it.</source>
+        <translation>Windscribe نتوانست از طریق سرور hydra در %1 متصل شود. بررسی کنید که در حال اجرا باشد (hydra doctor)، یا نمایه hydra را در تنظیمات &gt; اتصال حذف کنید تا بدون آن متصل شوید.</translation>
+    </message>
+    <message>
+        <source>Hydra needs WireGuard</source>
+        <translation>Hydra به WireGuard نیاز دارد</translation>
+    </message>
+    <message>
+        <source>This location is set to connect through your hydra server, which works with WireGuard only. Choose WireGuard or Auto, or remove the hydra profile in Preferences &gt; Connection.</source>
+        <translation>این مکان برای اتصال از طریق سرور hydra شما تنظیم شده است که فقط با WireGuard کار می‌کند. WireGuard یا Auto را انتخاب کنید، یا نمایه hydra را در تنظیمات &gt; اتصال حذف کنید.</translation>
     </message>
     <message>
         <source>The Remote Access Connection Manager (RasMan) service is not running and could not be started. This prevents IKEv2 from being used on this PC. Please try another connection mode or investigate why this core Windows service is unable to start.</source>
@@ -912,10 +1003,6 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>IKEv2 connectivity is not available in MacOS Lockdown Mode. Please disable Lockdown Mode in System Settings or change your connection settings.</source>
         <translation>اتصال IKEv2 در حالت قفل MacOS در دسترس نیست. لطفا حالت قفل را در تنظیمات سیستم غیرفعال کنید یا تنظیمات اتصال خود را تغییر دهید.</translation>
-    </message>
-    <message>
-        <source>Rotating MAC Address</source>
-        <translation>چرخش آدرس MAC</translation>
     </message>
     <message>
         <source>Wi-Fi is off</source>
@@ -1060,10 +1147,6 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>Creating your account...</source>
         <translation>ایجاد حساب کاربری شما...</translation>
-    </message>
-    <message>
-        <source>Cannot rotate MAC address while connected to VPN. Please disconnect first.</source>
-        <translation>نمی توان آدرس MAC را هنگام اتصال به VPN چرخاند. لطفا اول قطع کنید.</translation>
     </message>
 </context>
 <context>
@@ -1475,12 +1558,40 @@ If the problem persists after a restart, please send a debug log and open a supp
         <translation>اجازه دسترسی به خدمات محلی و چاپگرها در حالی که به Windscribe متصل است.</translation>
     </message>
     <message>
-        <source>Spoof your device&apos;s physical address (MAC address).</source>
-        <translation>ادرس فیزیکی دستگاه خود را جعل کنید (ادرس MAC).</translation>
+        <source>Hydra Profile</source>
+        <translation>نمایه Hydra</translation>
     </message>
     <message>
-        <source>MAC spoofing requires NetworkManager to be installed and running.</source>
-        <translation>جعل MAC نیازمند نصب و اجرای NetworkManager است.</translation>
+        <source>Import Profile</source>
+        <translation>وارد کردن نمایه</translation>
+    </message>
+    <message>
+        <source>Remove Profile</source>
+        <translation>حذف نمایه</translation>
+    </message>
+    <message>
+        <source>All locations</source>
+        <translation>همه مکان‌ها</translation>
+    </message>
+    <message>
+        <source>Connect to Windscribe through a private hydra server you run. Applies to WireGuard.</source>
+        <translation>از طریق یک سرور hydra خصوصی که خودتان اجرا می‌کنید به Windscribe متصل شوید. برای WireGuard اعمال می‌شود.</translation>
+    </message>
+    <message>
+        <source>+1 more location</source>
+        <translation>+۱ مکان دیگر</translation>
+    </message>
+    <message>
+        <source>+%1 more locations</source>
+        <translation>+%1 مکان دیگر</translation>
+    </message>
+    <message>
+        <source>Select this location to connect through your hydra server.</source>
+        <translation>این مکان را برای اتصال از طریق سرور hydra خود انتخاب کنید.</translation>
+    </message>
+    <message>
+        <source>Select one of these locations to connect through your hydra server.</source>
+        <translation>یکی از این مکان‌ها را برای اتصال از طریق سرور hydra خود انتخاب کنید.</translation>
     </message>
     <message>
         <source>Close all active TCP sockets when the VPN tunnel is established.</source>
@@ -1868,45 +1979,6 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>Tray Icon Colour</source>
         <translation>رنگ شمایل سینی</translation>
-    </message>
-</context>
-<context>
-    <name>PreferencesWindow::MacSpoofingGroup</name>
-    <message>
-        <source>Cannot spoof on &apos;No Interface&apos;</source>
-        <translation>نمی توان در &quot;بدون رابط&quot; جعل کرد</translation>
-    </message>
-    <message>
-        <source>You can only spoof an existing adapter.</source>
-        <translation>شما فقط می توانید یک اداپتور موجود را جعل کنید.</translation>
-    </message>
-    <message>
-        <source>Cannot spoof the current interface</source>
-        <translation>نمیتوان واسط جاری را جعل کرد</translation>
-    </message>
-    <message>
-        <source>The current primary interface must match the selected interface to spoof.</source>
-        <translation>رابط اصلی فعلی باید رابط انتخاب شده را با spoof مطابقت دهد.</translation>
-    </message>
-    <message>
-        <source>No Interface</source>
-        <translation>بدون واسط</translation>
-    </message>
-    <message>
-        <source>MAC Spoofing</source>
-        <translation>کلاهبرداری MAC</translation>
-    </message>
-    <message>
-        <source>MAC Address</source>
-        <translation>ادرس MAC</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>رابط</translation>
-    </message>
-    <message>
-        <source>Auto-Rotate MAC</source>
-        <translation>چرخش خودکار MAC</translation>
     </message>
 </context>
 <context>
@@ -2821,6 +2893,126 @@ If the reinstall does not help, please contact Windscribe support for assistance
     <message>
         <source>Windscribe is already running in another user session on this computer. Quit Windscribe in that session, then try again.</source>
         <translation>Windscribe در حال حاضر در جلسه کاربر دیگری روی این رایانه در حال اجرا است. لطفاً در آن جلسه از Windscribe خارج شوید و سپس دوباره تلاش کنید.</translation>
+    </message>
+    <message>
+        <source>%1 is required</source>
+        <translation>%1 الزامی است</translation>
+    </message>
+    <message>
+        <source>%1 must be a string</source>
+        <translation>%1 باید یک رشته باشد</translation>
+    </message>
+    <message>
+        <source>%1 must be 1-65535</source>
+        <translation>%1 باید بین 1-65535 باشد</translation>
+    </message>
+    <message>
+        <source>%1 must be a positive whole number</source>
+        <translation>%1 باید یک عدد صحیح مثبت باشد</translation>
+    </message>
+    <message>
+        <source>%1 must be a hostname</source>
+        <translation>%1 باید یک نام میزبان باشد</translation>
+    </message>
+    <message>
+        <source>%1 must be an IPv4 address</source>
+        <translation>%1 باید یک نشانی IPv4 باشد</translation>
+    </message>
+    <message>
+        <source>must be an object</source>
+        <translation>باید یک شیء باشد</translation>
+    </message>
+    <message>
+        <source>unknown field %1</source>
+        <translation>فیلد ناشناخته %1</translation>
+    </message>
+    <message>
+        <source>unsupported protocol %1</source>
+        <translation>پروتکل پشتیبانی‌نشده %1</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a hydra profile.</source>
+        <translation>فایل برای یک نمایه hydra بیش از حد بزرگ است.</translation>
+    </message>
+    <message>
+        <source>Not a hydra profile: the file is not a JSON object.</source>
+        <translation>نمایه hydra نیست: فایل یک شیء JSON نیست.</translation>
+    </message>
+    <message>
+        <source>Not a hydra profile: kind must be %1.</source>
+        <translation>نمایه hydra نیست: kind باید %1 باشد.</translation>
+    </message>
+    <message>
+        <source>This hydra profile is from an older hydra and names one server; ask for a new one.</source>
+        <translation>این نمایه hydra از نسخه قدیمی‌تر hydra است و فقط یک سرور را مشخص می‌کند؛ یک نمایه جدید درخواست کنید.</translation>
+    </message>
+    <message>
+        <source>Unsupported hydra profile version; this app reads versions 2 and 3.</source>
+        <translation>نسخه نمایه hydra پشتیبانی نمی‌شود؛ این برنامه نسخه‌های 2 و 3 را می‌خواند.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: unknown field %1.</source>
+        <translation>نمایه hydra نامعتبر: فیلد ناشناخته %1.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: %1.</source>
+        <translation>نمایه hydra نامعتبر: %1.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: all must be true or false.</source>
+        <translation>نمایه hydra نامعتبر: all باید true یا false باشد.</translation>
+    </message>
+    <message>
+        <source>%1 must be an array</source>
+        <translation>%1 باید یک آرایه باشد</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: it has no fronts or static IPs.</source>
+        <translation>نمایه hydra نامعتبر: هیچ fronts یا IP استاتیکی ندارد.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: it has no fronts.</source>
+        <translation>نمایه hydra نامعتبر: هیچ fronts ندارد.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: front %1: %2.</source>
+        <translation>نمایه hydra نامعتبر: front %1: %2.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: front %1: entry %2 is listed twice.</source>
+        <translation>نمایه hydra نامعتبر: front %1: ورودی %2 دو بار فهرست شده است.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: static IP %1: %2.</source>
+        <translation>نمایه hydra نامعتبر: IP استاتیک %1: %2.</translation>
+    </message>
+    <message>
+        <source>%1 is listed twice</source>
+        <translation>%1 دو بار فهرست شده است</translation>
+    </message>
+    <message>
+        <source>%1 via %2</source>
+        <translation>%1 از طریق %2</translation>
+    </message>
+    <message>
+        <source>%1 via %2 (not in the server list)</source>
+        <translation>%1 از طریق %2 (در فهرست سرورها نیست)</translation>
+    </message>
+    <message>
+        <source>%1 (not in your static IPs)</source>
+        <translation>%1 (در IP های استاتیک شما نیست)</translation>
+    </message>
+    <message>
+        <source>Could not read the hydra profile: %1</source>
+        <translation>خواندن نمایه hydra ممکن نشد: %1</translation>
+    </message>
+    <message>
+        <source>Could not save the hydra profile: %1</source>
+        <translation>ذخیره نمایه hydra ممکن نشد: %1</translation>
+    </message>
+    <message>
+        <source>%1 (not in the server list)</source>
+        <translation>%1 (در فهرست سرورها نیست)</translation>
     </message>
 </context>
 <context>

@@ -22,6 +22,8 @@ struct City
     QString staticIpShortName;
     QString staticIpType;
     QString staticIp;
+    // The WireGuard server address the app dials for this static IP (the static IP list's wg_ip).
+    QString staticIpWgIp;
 
     // specific for custom config location
     CUSTOM_CONFIG_TYPE customConfigType = CUSTOM_CONFIG_OPENVPN;
@@ -33,6 +35,9 @@ struct City
     bool is10Gbps = false;
     bool isNoP2P = false;
     int health = 0;     // correct values [0..100]
+
+    // The datacenter's id (the server list's group id); API locations only, 0 otherwise.
+    int datacenterId = 0;
 
     bool operator==(const City &other) const;
     bool operator!=(const City &other) const;

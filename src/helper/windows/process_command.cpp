@@ -7,13 +7,13 @@
 #include <locale>
 #include <spdlog/spdlog.h>
 #include <sstream>
+#include <winreg/WinReg.hpp>
 
 #include <WinSock2.h>
 #include <ws2ipdef.h>
 #include <ws2tcpip.h>
 #include <iphlpapi.h>
 
-#include "active_processes.h"
 #include "changeics/icsmanager.h"
 #include "clear_wifi_history/clear_wifi_history.h"
 #include "close_tcp_connections.h"
@@ -23,11 +23,9 @@
 #include "firewallfilter.h"
 #include "firewallonboot.h"
 #include "hostsedit.h"
-#include "ikev2ipsec.h"
 #include "ikev2route.h"
 #include "network_validation.h"
 #include "ipv6_firewall.h"
-#include "macaddressspoof.h"
 #include "openvpn/openvpncontroller.h"
 #include "reinstall_wan_ikev2.h"
 #include "remove_app_network_profiles.h"
@@ -53,13 +51,10 @@ struct SPLIT_TUNNELING_PARS
 
 std::string processCommand(HelperCommand cmdId, const std::string &pars, HANDLE clientPipe)
 {
-    // These commands need the caller's pipe so they can act as that user. Dispatched directly
+    // This command needs the caller's pipe so it can act as that user. Dispatched directly
     // rather than through kCommands (whose handlers take only the serialized parameters).
     if (cmdId == HelperCommand::executeOpenVPN) {
         return executeOpenVPN(pars, clientPipe);
-    }
-    if (cmdId == HelperCommand::setIKEv2IPSecParameters) {
-        return setIKEv2IPSecParameters(pars, clientPipe);
     }
 
     const auto command = kCommands.find(cmdId);
@@ -234,26 +229,20 @@ std::string executeTaskKill(const std::string &pars)
     CmdKillTarget target;
     deserializePars(pars, target);
 
-    ExecuteCmdResult res;
-    if (target == kTargetOpenVpn) {
-        if (OpenVPNController::instance().terminateProcess()) {
-            res.success = true;
-            return serializeResult(res.success, res.exitCode, res.output);
-        }
-        // Fallback for an orphaned daemon whose handle we no longer hold (e.g. after helper restart).
-        std::wstringstream killCmd;
-        killCmd << Utils::getSystemDir() << L"\\taskkill.exe /f /t /im " WS_PRODUCT_NAME_LOWER_W L"openvpn.exe";
-        res = ExecuteCmd::instance().executeBlockingCmd(killCmd.str());
-        if (res.success && res.exitCode != 0) {
-            // taskkill also exits non-zero when no matching process exists, so this is not necessarily a failure.
-            spdlog::warn(L"executeTaskKill - taskkill fallback exited with code {}: {}", res.exitCode, res.output);
-        }
-    }
-    else {
+    if (target != kTargetOpenVpn) {
         spdlog::error(L"executeTaskKill, invalid ID received {}", (int)target);
+        return serializeResult(false);
     }
 
-    return serializeResult(res.success, res.exitCode, res.output);
+    if (!OpenVPNController::instance().terminateProcess()) {
+        // Fallback for an orphaned daemon whose handle we no longer hold (e.g. after helper restart).
+        const int killed = Utils::terminateProcessesByPath(OpenVPNController::exePath());
+        if (killed > 0) {
+            spdlog::info("executeTaskKill - terminated {} orphaned OpenVPN process(es)", killed);
+        }
+    }
+
+    return serializeResult(true);
 }
 
 std::string startWireGuard(const std::string &pars)
@@ -677,13 +666,6 @@ std::string closeAllTcpConnections(const std::string &pars)
     return std::string();
 }
 
-std::string getProcessesList(const std::string &pars)
-{
-    WS_DEBUG_TRACE_SCOPE("getProcessesList");
-    std::vector<std::wstring> list = ActiveProcesses::instance().getList();
-    return serializeResult(list);
-}
-
 std::string whitelistPorts(const std::string &pars)
 {
     WS_DEBUG_TRACE_SCOPE("whitelistPorts");
@@ -786,41 +768,6 @@ std::string enableWanIkev2(const std::string &pars)
     return std::string();
 }
 
-std::string setMacAddressSpoof(const std::string &pars)
-{
-    WS_DEBUG_TRACE_SCOPE("setMacAddressSpoof");
-    std::wstring interfaceName, value;
-    deserializePars(pars, interfaceName, value);
-    MacAddressSpoof::set(interfaceName, value);
-    return std::string();
-}
-
-std::string removeMacAddressSpoof(const std::string &pars)
-{
-    WS_DEBUG_TRACE_SCOPE("removeMacAddressSpoof");
-    std::wstring interfaceName;
-    deserializePars(pars, interfaceName);
-    MacAddressSpoof::remove(interfaceName);
-    return std::string();
-}
-
-std::string resetNetworkAdapter(const std::string &pars)
-{
-    WS_DEBUG_TRACE_SCOPE("resetNetworkAdapter");
-
-    ULONG ifIndex;
-    bool bringBackUp;
-    deserializePars(pars, ifIndex, bringBackUp);
-
-    spdlog::info("resetNetworkAdapter: ifIndex = {}, bringBackUp = {}", ifIndex, bringBackUp);
-    Utils::setNetworkAdapterState(ifIndex, false);
-
-    if (bringBackUp) {
-        Utils::setNetworkAdapterState(ifIndex, true);
-    }
-    return std::string();
-}
-
 std::string addIKEv2DefaultRoute(const std::string &pars)
 {
     WS_DEBUG_TRACE_SCOPE("addIKEv2DefaultRoute");
@@ -835,10 +782,39 @@ std::string removeAppNetworkProfiles(const std::string &pars)
     return std::string();
 }
 
-std::string setIKEv2IPSecParameters(const std::string &pars, HANDLE clientPipe)
+std::string disableIKEv2MODP2048Support(const std::string &pars)
 {
-    WS_DEBUG_TRACE_SCOPE("setIKEv2IPSecParameters");
-    IKEv2IPSec::setIKEv2IPSecParameters(clientPipe);
+    WS_DEBUG_TRACE_SCOPE("disableIKEv2MODP2048Support");
+
+    // RasDial in the client will fail with error code 13868 if this registry setting is enabled.
+    // See https://wiki.strongswan.org/projects/strongswan/wiki/WindowsClients for more info on this setting.
+    static const std::wstring kRasmanParametersKey = L"System\\CurrentControlSet\\Services\\Rasman\\Parameters";
+    static const std::wstring kNegotiateDH2048Value = L"NegotiateDH2048_AES256";
+
+    winreg::RegKey registry;
+    const winreg::RegResult openResult = registry.TryOpen(HKEY_LOCAL_MACHINE, kRasmanParametersKey,
+                                                          KEY_QUERY_VALUE | KEY_SET_VALUE);
+    if (!openResult) {
+        spdlog::error("disableIKEv2MODP2048Support: failed to open the 'Rasman Parameters' key ({})", openResult.Code());
+        return std::string();
+    }
+
+    const auto value = registry.TryGetDwordValue(kNegotiateDH2048Value);
+    if (!value) {
+        if (value.GetError().Code() != ERROR_FILE_NOT_FOUND) {
+            spdlog::error("disableIKEv2MODP2048Support: failed to query the 'NegotiateDH2048_AES256' value ({})",
+                          value.GetError().Code());
+        }
+        return std::string();
+    }
+
+    if (value.GetValue() != 0) {
+        spdlog::info("disableIKEv2MODP2048Support: resetting the 'NegotiateDH2048_AES256' value from {} to 0", value.GetValue());
+        const winreg::RegResult setResult = registry.TrySetDwordValue(kNegotiateDH2048Value, 0);
+        if (!setResult) {
+            spdlog::error("disableIKEv2MODP2048Support: failed to set the 'NegotiateDH2048_AES256' value ({})", setResult.Code());
+        }
+    }
     return std::string();
 }
 
@@ -1110,6 +1086,20 @@ std::string installerCleanupStaged(const std::string &pars)
         if (ec) {
             spdlog::info("installerCleanupStaged: {}", ec.message());
         }
+    }
+    return std::string();
+}
+
+std::string setDebugTrace(const std::string &pars)
+{
+    bool enabled;
+    deserializePars(pars, enabled);
+    log_utils::setDebugTraceEnabled(enabled);
+    if (enabled) {
+        spdlog::set_level(spdlog::level::debug);
+        spdlog::info("Debug trace enabled");
+    } else {
+        spdlog::set_level(spdlog::level::info);
     }
     return std::string();
 }

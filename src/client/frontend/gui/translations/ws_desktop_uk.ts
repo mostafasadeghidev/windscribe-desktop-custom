@@ -300,6 +300,45 @@
     </message>
 </context>
 <context>
+    <name>LocalIPCServer</name>
+    <message>
+        <source>Malformed hydra profile command.</source>
+        <translation>Некоректна команда профілю hydra.</translation>
+    </message>
+    <message>
+        <source>Could not remove the hydra profile.</source>
+        <translation>Не вдалося видалити профіль hydra.</translation>
+    </message>
+    <message>
+        <source>Hydra profile removed.</source>
+        <translation>Профіль hydra видалено.</translation>
+    </message>
+    <message>
+        <source>No hydra profile imported.</source>
+        <translation>Профіль hydra не імпортовано.</translation>
+    </message>
+    <message>
+        <source>The imported hydra profile is not in use. %1</source>
+        <translation>Імпортований профіль hydra не використовується. %1</translation>
+    </message>
+    <message>
+        <source>Hydra profile %1:</source>
+        <translation>Профіль hydra %1:</translation>
+    </message>
+    <message>
+        <source>(unnamed)</source>
+        <translation>(без назви)</translation>
+    </message>
+    <message>
+        <source>It maps every location: all of them connect through your hydra server.</source>
+        <translation>Охоплює всі локації: усі вони підключаються через ваш сервер hydra.</translation>
+    </message>
+    <message>
+        <source>Connect to one of these locations to go through your hydra server; the others connect directly.</source>
+        <translation>Підключіться до однієї з цих локацій, щоб іти через ваш сервер hydra; решта підключаються напряму.</translation>
+    </message>
+</context>
+<context>
     <name>LogViewer::LogViewerWindow</name>
     <message>
         <source>Word Wrap</source>
@@ -454,6 +493,22 @@
         <source>Your username should not be an email address. Please try again.</source>
         <translation>Ваше ім&apos;я користувача не повинно бути електронною адресою. Будь ласка, спробуйте ще раз.</translation>
     </message>
+    <message>
+        <source>Username must be 3 to 255 characters</source>
+        <translation>Ім&apos;я користувача має містити від 3 до 255 символів</translation>
+    </message>
+    <message>
+        <source>Use only A–Z, a–z, 0–9, _ and -</source>
+        <translation>Лише A–Z, a–z, 0–9, _ і -</translation>
+    </message>
+    <message>
+        <source>Password must be 8 to 255 characters</source>
+        <translation>Пароль має містити від 8 до 255 символів</translation>
+    </message>
+    <message>
+        <source>An unknown error occurred.</source>
+        <translation>Сталася невідома помилка.</translation>
+    </message>
 </context>
 <context>
     <name>LoginWindow::SignupWindowItem</name>
@@ -484,10 +539,6 @@
     <message>
         <source>Enter password</source>
         <translation>Введіть пароль</translation>
-    </message>
-    <message>
-        <source>8 or more characters with at least one uppercase and lowercase(ie. &quot;Hello1234&quot;, &quot;Solyanka&quot;).</source>
-        <translation>8 або більше символів з принаймні однією великою та малою літерою (тобто &quot;Hello1234&quot;, &quot;Solyanka&quot;).</translation>
     </message>
     <message>
         <source>Email (Optional)</source>
@@ -540,10 +591,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>Всі файли (*.*)</translation>
     </message>
     <message>
-        <source>Username must be at least 3 characters</source>
-        <translation>Ім&apos;я користувача має містити щонайменше 3 символи</translation>
-    </message>
-    <message>
         <source>Your username should not be an email address.</source>
         <translation>Ваше ім&apos;я користувача не повинно бути електронною адресою.</translation>
     </message>
@@ -554,6 +601,18 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
     <message>
         <source>Invalid hash</source>
         <translation>Некоректний хеш</translation>
+    </message>
+    <message>
+        <source>Username must be 3 to 255 characters</source>
+        <translation>Ім&apos;я користувача має містити від 3 до 255 символів</translation>
+    </message>
+    <message>
+        <source>Use only A–Z, a–z, 0–9, _ and -</source>
+        <translation>Лише A–Z, a–z, 0–9, _ і -</translation>
+    </message>
+    <message>
+        <source>Password must be 8 to 255 characters</source>
+        <translation>Пароль має містити від 8 до 255 символів</translation>
     </message>
 </context>
 <context>
@@ -606,10 +665,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>VPN активний</translation>
     </message>
     <message>
-        <source>Rotating your MAC address will result in a disconnect event from the current network. Are you sure?</source>
-        <translation>Зміна MAC-адреси призведе до відключення від поточної мережі. Ви впевнені?</translation>
-    </message>
-    <message>
         <source>Cannot detect appropriate packet size while connected. Please disconnect first.</source>
         <translation>Не вдається визначити відповідний розмір пакета під час підключення. Будь ласка, спочатку відключіться.</translation>
     </message>
@@ -658,8 +713,48 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>Відключено</translation>
     </message>
     <message>
+        <source>Import Hydra Profile</source>
+        <translation>Імпорт профілю Hydra</translation>
+    </message>
+    <message>
+        <source>Unable to import hydra profile</source>
+        <translation>Не вдалося імпортувати профіль hydra</translation>
+    </message>
+    <message>
+        <source>The imported hydra profile is not in use. %1</source>
+        <translation>Імпортований профіль hydra не використовується. %1</translation>
+    </message>
+    <message>
         <source>The selected directory is writeable for other users. Custom configs in this directory may pose a potential security risk.</source>
         <translation>Вибраний каталог можна писати для інших користувачів. Власні налаштування в цьому каталозі можуть становити потенційну загрозу безпеці.</translation>
+    </message>
+    <message>
+        <source>MAC Spoofing Removed</source>
+        <translation>Підміну MAC видалено</translation>
+    </message>
+    <message>
+        <source>MAC spoofing has been removed. Your spoofed MAC address stays active until you restart your computer or network adapter. To use a random address on Wi-Fi, turn on Random hardware addresses.</source>
+        <translation>Функцію підміни MAC видалено. Підмінена MAC-адреса залишатиметься активною до перезапуску комп&apos;ютера або мережевого адаптера. Щоб використовувати випадкову адресу в мережі Wi-Fi, увімкніть параметр «Випадкові адреси обладнання».</translation>
+    </message>
+    <message>
+        <source>Open Wi-Fi Settings</source>
+        <translation>Відкрити налаштування Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Закрити</translation>
+    </message>
+    <message>
+        <source>MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, set Private Wi-Fi address to Rotating in System Settings &gt; Wi-Fi &gt; Details.</source>
+        <translation>Підміна MAC більше не доступна у Windscribe. Щоб використовувати випадкову MAC-адресу в мережі Wi-Fi, установіть для параметра «Приватна адреса Wi-Fi» значення «Змінювана» в розділі Системні параметри &gt; Wi-Fi &gt; Докладніше.</translation>
+    </message>
+    <message>
+        <source>MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, update to macOS 15 or later, then set Private Wi-Fi address to Rotating in System Settings &gt; Wi-Fi &gt; Details.</source>
+        <translation>Підміна MAC більше не доступна у Windscribe. Щоб використовувати випадкову MAC-адресу в мережі Wi-Fi, оновіть систему до macOS 15 або новішої версії, а потім установіть для параметра «Приватна адреса Wi-Fi» значення «Змінювана» в розділі Системні параметри &gt; Wi-Fi &gt; Докладніше.</translation>
+    </message>
+    <message>
+        <source>MAC spoofing has been removed. Your network connection may still use the spoofed MAC address. To change it, set its cloned MAC address to Random, or clear it, in your network settings.</source>
+        <translation>Функцію підміни MAC видалено. Мережеве підключення може й надалі використовувати підмінену MAC-адресу. Щоб змінити це, установіть для клонованої MAC-адреси підключення значення «Випадкова» або очистьте її в налаштуваннях мережі.</translation>
     </message>
     <message>
         <source>Installation Incomplete</source>
@@ -748,26 +843,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>Помилка сервісу</translation>
     </message>
     <message>
-        <source>Windscribe has detected that %1 is using a high amount of CPU due to a potential conflict with the VPN connection. Do you want to disable the Windscribe TCP socket termination feature that may be causing this issue?</source>
-        <translation>Windscribe виявив, що %1 використовує велику кількість ресурсів ЦП через потенційний конфлікт з VPN-з&apos;єднанням. Ви хочете вимкнути функцію завершення TCP-сокетів Windscribe, яка може спричинити цю проблему?</translation>
-    </message>
-    <message>
-        <source>High CPU Usage</source>
-        <translation>Високе завантаження ЦП</translation>
-    </message>
-    <message>
-        <source>MAC Spoofing Failed</source>
-        <translation>Підміна MAC не вдалася</translation>
-    </message>
-    <message>
-        <source>Your network adapter does not support MAC spoofing. Try a different adapter.</source>
-        <translation>Мережний адаптер не підтримує підміну MAC-адрес. Спробуйте інший адаптер.</translation>
-    </message>
-    <message>
-        <source>Could not spoof MAC address.  Please try a different network interface or contact support.</source>
-        <translation>Не вдалося підробити MAC-адресу.  Будь ласка, спробуйте інший мережевий інтерфейс або зверніться до служби підтримки.</translation>
-    </message>
-    <message>
         <source>Detection Error</source>
         <translation>Помилка виявлення</translation>
     </message>
@@ -832,6 +907,22 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>Windscribe could not generate the connection configuration. If this error persists, please send a debug log and open a support ticket.</source>
         <translation>Windscribe не зміг згенерувати конфігурацію з&apos;єднання. Якщо ця помилка залишиться, будь ласка, надішліть журнал налагодження та відкрийте запит у службу підтримки.</translation>
+    </message>
+    <message>
+        <source>Can&apos;t reach your hydra server</source>
+        <translation>Немає зв&apos;язку з вашим сервером hydra</translation>
+    </message>
+    <message>
+        <source>Windscribe couldn&apos;t connect through the hydra server at %1. Check that it&apos;s running (hydra doctor), or remove the hydra profile in Preferences &gt; Connection to connect without it.</source>
+        <translation>Windscribe не вдалося підключитися через сервер hydra за адресою %1. Переконайтеся, що він працює (hydra doctor), або видаліть профіль hydra у розділі Налаштування &gt; Підключення, щоб підключатися без нього.</translation>
+    </message>
+    <message>
+        <source>Hydra needs WireGuard</source>
+        <translation>Для Hydra потрібен WireGuard</translation>
+    </message>
+    <message>
+        <source>This location is set to connect through your hydra server, which works with WireGuard only. Choose WireGuard or Auto, or remove the hydra profile in Preferences &gt; Connection.</source>
+        <translation>Ця локація підключається через ваш сервер hydra, який працює лише з WireGuard. Виберіть WireGuard або Auto чи видаліть профіль hydra у розділі Налаштування &gt; Підключення.</translation>
     </message>
     <message>
         <source>The Remote Access Connection Manager (RasMan) service is not running and could not be started. This prevents IKEv2 from being used on this PC. Please try another connection mode or investigate why this core Windows service is unable to start.</source>
@@ -912,10 +1003,6 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>IKEv2 connectivity is not available in MacOS Lockdown Mode. Please disable Lockdown Mode in System Settings or change your connection settings.</source>
         <translation>Підключення IKEv2 недоступне в режимі блокування MacOS. Будь ласка, вимкніть режим блокування у Системних параметрах або змініть параметри з&apos;єднання.</translation>
-    </message>
-    <message>
-        <source>Rotating MAC Address</source>
-        <translation>Зміна MAC-адреси</translation>
     </message>
     <message>
         <source>Wi-Fi is off</source>
@@ -1060,10 +1147,6 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>Creating your account...</source>
         <translation>Створення акаунта...</translation>
-    </message>
-    <message>
-        <source>Cannot rotate MAC address while connected to VPN. Please disconnect first.</source>
-        <translation>Неможливо повернути MAC-адресу під час підключення до VPN. Будь ласка, спочатку від&apos;єднайтеся.</translation>
     </message>
 </context>
 <context>
@@ -1475,12 +1558,40 @@ If the problem persists after a restart, please send a debug log and open a supp
         <translation>Дозволити доступ до локальних служб і принтерів під час підключення до Windscribe.</translation>
     </message>
     <message>
-        <source>Spoof your device&apos;s physical address (MAC address).</source>
-        <translation>Підмініть фізичну адресу пристрою (MAC-адресу).</translation>
+        <source>Hydra Profile</source>
+        <translation>Профіль Hydra</translation>
     </message>
     <message>
-        <source>MAC spoofing requires NetworkManager to be installed and running.</source>
-        <translation>Підробка MAC вимагає встановлення та запуску NetworkManager.</translation>
+        <source>Import Profile</source>
+        <translation>Імпортувати профіль</translation>
+    </message>
+    <message>
+        <source>Remove Profile</source>
+        <translation>Видалити профіль</translation>
+    </message>
+    <message>
+        <source>All locations</source>
+        <translation>Усі локації</translation>
+    </message>
+    <message>
+        <source>Connect to Windscribe through a private hydra server you run. Applies to WireGuard.</source>
+        <translation>Підключайтеся до Windscribe через власний приватний сервер hydra. Застосовується до WireGuard.</translation>
+    </message>
+    <message>
+        <source>+1 more location</source>
+        <translation>+ще 1 локація</translation>
+    </message>
+    <message>
+        <source>+%1 more locations</source>
+        <translation>+ще локацій: %1</translation>
+    </message>
+    <message>
+        <source>Select this location to connect through your hydra server.</source>
+        <translation>Виберіть цю локацію, щоб підключитися через ваш сервер hydra.</translation>
+    </message>
+    <message>
+        <source>Select one of these locations to connect through your hydra server.</source>
+        <translation>Виберіть одну з цих локацій, щоб підключитися через ваш сервер hydra.</translation>
     </message>
     <message>
         <source>Close all active TCP sockets when the VPN tunnel is established.</source>
@@ -1868,45 +1979,6 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>Tray Icon Colour</source>
         <translation>Колір піктограми лотка</translation>
-    </message>
-</context>
-<context>
-    <name>PreferencesWindow::MacSpoofingGroup</name>
-    <message>
-        <source>Cannot spoof on &apos;No Interface&apos;</source>
-        <translation>Неможливо підробити «Немає інтерфейсу»</translation>
-    </message>
-    <message>
-        <source>You can only spoof an existing adapter.</source>
-        <translation>Ви можете підробити лише наявний адаптер.</translation>
-    </message>
-    <message>
-        <source>Cannot spoof the current interface</source>
-        <translation>Неможливо підробити поточний інтерфейс</translation>
-    </message>
-    <message>
-        <source>The current primary interface must match the selected interface to spoof.</source>
-        <translation>Поточний основний інтерфейс повинен збігатися з вибраним інтерфейсом для підробки.</translation>
-    </message>
-    <message>
-        <source>No Interface</source>
-        <translation>Немає інтерфейсу</translation>
-    </message>
-    <message>
-        <source>MAC Spoofing</source>
-        <translation>Підміна MAC</translation>
-    </message>
-    <message>
-        <source>MAC Address</source>
-        <translation>MAC-адреса</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>Інтерфейс</translation>
-    </message>
-    <message>
-        <source>Auto-Rotate MAC</source>
-        <translation>Автоматична ротація MAC</translation>
     </message>
 </context>
 <context>
@@ -2821,6 +2893,126 @@ If the reinstall does not help, please contact Windscribe support for assistance
     <message>
         <source>Windscribe is already running in another user session on this computer. Quit Windscribe in that session, then try again.</source>
         <translation>Windscribe вже запущено в сеансі іншого користувача на цьому комп&apos;ютері. Вийдіть з Windscribe у тому сеансі, а потім спробуйте ще раз.</translation>
+    </message>
+    <message>
+        <source>%1 is required</source>
+        <translation>%1: обов&apos;язкове поле</translation>
+    </message>
+    <message>
+        <source>%1 must be a string</source>
+        <translation>%1 має бути рядком</translation>
+    </message>
+    <message>
+        <source>%1 must be 1-65535</source>
+        <translation>%1 має бути в діапазоні 1-65535</translation>
+    </message>
+    <message>
+        <source>%1 must be a positive whole number</source>
+        <translation>%1 має бути додатним цілим числом</translation>
+    </message>
+    <message>
+        <source>%1 must be a hostname</source>
+        <translation>%1 має бути ім&apos;ям хоста</translation>
+    </message>
+    <message>
+        <source>%1 must be an IPv4 address</source>
+        <translation>%1 має бути адресою IPv4</translation>
+    </message>
+    <message>
+        <source>must be an object</source>
+        <translation>має бути об&apos;єктом</translation>
+    </message>
+    <message>
+        <source>unknown field %1</source>
+        <translation>невідоме поле %1</translation>
+    </message>
+    <message>
+        <source>unsupported protocol %1</source>
+        <translation>непідтримуваний протокол %1</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a hydra profile.</source>
+        <translation>Файл завеликий для профілю hydra.</translation>
+    </message>
+    <message>
+        <source>Not a hydra profile: the file is not a JSON object.</source>
+        <translation>Це не профіль hydra: файл не є об&apos;єктом JSON.</translation>
+    </message>
+    <message>
+        <source>Not a hydra profile: kind must be %1.</source>
+        <translation>Це не профіль hydra: kind має бути %1.</translation>
+    </message>
+    <message>
+        <source>This hydra profile is from an older hydra and names one server; ask for a new one.</source>
+        <translation>Цей профіль hydra створено старою версією hydra, і він вказує лише один сервер; попросіть новий.</translation>
+    </message>
+    <message>
+        <source>Unsupported hydra profile version; this app reads versions 2 and 3.</source>
+        <translation>Непідтримувана версія профілю hydra; застосунок читає версії 2 і 3.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: unknown field %1.</source>
+        <translation>Недійсний профіль hydra: невідоме поле %1.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: %1.</source>
+        <translation>Недійсний профіль hydra: %1.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: all must be true or false.</source>
+        <translation>Недійсний профіль hydra: all має бути true або false.</translation>
+    </message>
+    <message>
+        <source>%1 must be an array</source>
+        <translation>%1 має бути масивом</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: it has no fronts or static IPs.</source>
+        <translation>Недійсний профіль hydra: немає жодного front або статичної IP-адреси.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: it has no fronts.</source>
+        <translation>Недійсний профіль hydra: немає жодного front.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: front %1: %2.</source>
+        <translation>Недійсний профіль hydra: front %1: %2.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: front %1: entry %2 is listed twice.</source>
+        <translation>Недійсний профіль hydra: front %1: запис %2 вказано двічі.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: static IP %1: %2.</source>
+        <translation>Недійсний профіль hydra: статична IP-адреса %1: %2.</translation>
+    </message>
+    <message>
+        <source>%1 is listed twice</source>
+        <translation>%1 вказано двічі</translation>
+    </message>
+    <message>
+        <source>%1 via %2</source>
+        <translation>%1 через %2</translation>
+    </message>
+    <message>
+        <source>%1 via %2 (not in the server list)</source>
+        <translation>%1 через %2 (немає в списку серверів)</translation>
+    </message>
+    <message>
+        <source>%1 (not in your static IPs)</source>
+        <translation>%1 (немає серед ваших статичних IP-адрес)</translation>
+    </message>
+    <message>
+        <source>Could not read the hydra profile: %1</source>
+        <translation>Не вдалося прочитати профіль hydra: %1</translation>
+    </message>
+    <message>
+        <source>Could not save the hydra profile: %1</source>
+        <translation>Не вдалося зберегти профіль hydra: %1</translation>
+    </message>
+    <message>
+        <source>%1 (not in the server list)</source>
+        <translation>%1 (немає в списку серверів)</translation>
     </message>
 </context>
 <context>

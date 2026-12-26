@@ -48,7 +48,6 @@ if (WIN32)
          iphlpapi.lib
          dnsapi.lib
          rasapi32.lib
-         pdh.lib
          Crypt32.lib
          Version.lib
     )
@@ -98,6 +97,9 @@ qt_add_executable(${WS_APP_TARGET}
 )
 
 if (WIN32)
+    if(TARGET wstunnel-version-resource)
+        add_dependencies(${WS_APP_TARGET} wstunnel-version-resource)
+    endif()
     if (NOT DEFINED ENV{QTC_RUN})
         foreach(_entry ${WS_BUNDLED_HELPERS})
             string(REPLACE "|" ";" _pair "${_entry}")

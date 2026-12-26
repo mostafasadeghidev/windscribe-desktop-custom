@@ -300,6 +300,45 @@
     </message>
 </context>
 <context>
+    <name>LocalIPCServer</name>
+    <message>
+        <source>Malformed hydra profile command.</source>
+        <translation>hydra 프로필 명령이 잘못되었습니다.</translation>
+    </message>
+    <message>
+        <source>Could not remove the hydra profile.</source>
+        <translation>hydra 프로필을 제거할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Hydra profile removed.</source>
+        <translation>Hydra 프로필을 제거했습니다.</translation>
+    </message>
+    <message>
+        <source>No hydra profile imported.</source>
+        <translation>가져온 hydra 프로필이 없습니다.</translation>
+    </message>
+    <message>
+        <source>The imported hydra profile is not in use. %1</source>
+        <translation>가져온 hydra 프로필이 사용되지 않습니다. %1</translation>
+    </message>
+    <message>
+        <source>Hydra profile %1:</source>
+        <translation>Hydra 프로필 %1:</translation>
+    </message>
+    <message>
+        <source>(unnamed)</source>
+        <translation>(이름 없음)</translation>
+    </message>
+    <message>
+        <source>It maps every location: all of them connect through your hydra server.</source>
+        <translation>모든 위치에 적용됩니다. 모든 위치가 hydra 서버를 통해 연결됩니다.</translation>
+    </message>
+    <message>
+        <source>Connect to one of these locations to go through your hydra server; the others connect directly.</source>
+        <translation>hydra 서버를 거치려면 다음 위치 중 하나에 연결하세요. 나머지 위치는 직접 연결됩니다.</translation>
+    </message>
+</context>
+<context>
     <name>LogViewer::LogViewerWindow</name>
     <message>
         <source>Word Wrap</source>
@@ -454,6 +493,22 @@
         <source>Your username should not be an email address. Please try again.</source>
         <translation>사용자 이름은 이메일 주소가 되어서는 안 됩니다. 다시 시도해 주세요.</translation>
     </message>
+    <message>
+        <source>Username must be 3 to 255 characters</source>
+        <translation>사용자 이름은 3~255자여야 합니다</translation>
+    </message>
+    <message>
+        <source>Use only A–Z, a–z, 0–9, _ and -</source>
+        <translation>A–Z, a–z, 0–9, _, -만 사용할 수 있습니다</translation>
+    </message>
+    <message>
+        <source>Password must be 8 to 255 characters</source>
+        <translation>비밀번호는 8~255자여야 합니다</translation>
+    </message>
+    <message>
+        <source>An unknown error occurred.</source>
+        <translation>알 수 없는 오류가 발생했습니다.</translation>
+    </message>
 </context>
 <context>
     <name>LoginWindow::SignupWindowItem</name>
@@ -484,10 +539,6 @@
     <message>
         <source>Enter password</source>
         <translation>비밀번호 입력</translation>
-    </message>
-    <message>
-        <source>8 or more characters with at least one uppercase and lowercase(ie. &quot;Hello1234&quot;, &quot;Solyanka&quot;).</source>
-        <translation>대문자와 소문자가 최소 하나씩 포함된 8자 이상(예: &quot;헬로1234&quot;, &quot;솔얀카&quot;).</translation>
     </message>
     <message>
         <source>Email (Optional)</source>
@@ -540,10 +591,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>모든 파일 (*.*)</translation>
     </message>
     <message>
-        <source>Username must be at least 3 characters</source>
-        <translation>사용자 이름은 최소 3자 이상이어야 합니다</translation>
-    </message>
-    <message>
         <source>Your username should not be an email address.</source>
         <translation>사용자 이름은 이메일 주소가 되어서는 안 됩니다.</translation>
     </message>
@@ -554,6 +601,18 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
     <message>
         <source>Invalid hash</source>
         <translation>무효 해시</translation>
+    </message>
+    <message>
+        <source>Username must be 3 to 255 characters</source>
+        <translation>사용자 이름은 3~255자여야 합니다</translation>
+    </message>
+    <message>
+        <source>Use only A–Z, a–z, 0–9, _ and -</source>
+        <translation>A–Z, a–z, 0–9, _, -만 사용할 수 있습니다</translation>
+    </message>
+    <message>
+        <source>Password must be 8 to 255 characters</source>
+        <translation>비밀번호는 8~255자여야 합니다</translation>
     </message>
 </context>
 <context>
@@ -606,10 +665,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>VPN이 활성화되어 있습니다.</translation>
     </message>
     <message>
-        <source>Rotating your MAC address will result in a disconnect event from the current network. Are you sure?</source>
-        <translation>MAC 주소를 바꾸면 현재 네트워크에서 순단이 발생합니다. 정말로 진행할까요?</translation>
-    </message>
-    <message>
         <source>Cannot detect appropriate packet size while connected. Please disconnect first.</source>
         <translation>연결되어 있는 동안 적절한 패킷 크기를 감지할 수 없었습니다. 먼저 연결을 해제하세요.</translation>
     </message>
@@ -658,8 +713,48 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>연결 끊김</translation>
     </message>
     <message>
+        <source>Import Hydra Profile</source>
+        <translation>Hydra 프로필 가져오기</translation>
+    </message>
+    <message>
+        <source>Unable to import hydra profile</source>
+        <translation>hydra 프로필을 가져올 수 없음</translation>
+    </message>
+    <message>
+        <source>The imported hydra profile is not in use. %1</source>
+        <translation>가져온 hydra 프로필이 사용되지 않습니다. %1</translation>
+    </message>
+    <message>
         <source>The selected directory is writeable for other users. Custom configs in this directory may pose a potential security risk.</source>
         <translation>선택된 디렉터리는 다른 사용자들을 위해 쓸 수 있습니다. 이 디렉터리의 사용자 지정 설정은 잠재적인 보안 위험을 초래할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>MAC Spoofing Removed</source>
+        <translation>MAC 스푸핑 제거됨</translation>
+    </message>
+    <message>
+        <source>MAC spoofing has been removed. Your spoofed MAC address stays active until you restart your computer or network adapter. To use a random address on Wi-Fi, turn on Random hardware addresses.</source>
+        <translation>MAC 스푸핑이 제거되었습니다. 스푸핑된 MAC 주소는 컴퓨터나 네트워크 어댑터를 다시 시작할 때까지 활성 상태로 유지됩니다. Wi-Fi에서 임의 주소를 사용하려면 &quot;임의 하드웨어 주소&quot;를 켜세요.</translation>
+    </message>
+    <message>
+        <source>Open Wi-Fi Settings</source>
+        <translation>Wi-Fi 설정 열기</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>닫기</translation>
+    </message>
+    <message>
+        <source>MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, set Private Wi-Fi address to Rotating in System Settings &gt; Wi-Fi &gt; Details.</source>
+        <translation>Windscribe에서 더 이상 MAC 스푸핑을 사용할 수 없습니다. Wi-Fi에서 임의 MAC 주소를 사용하려면 시스템 설정 &gt; Wi-Fi &gt; 세부사항에서 &quot;비공개 Wi-Fi 주소&quot;를 &quot;순환식&quot;으로 설정하세요.</translation>
+    </message>
+    <message>
+        <source>MAC spoofing is no longer available in Windscribe. To use a random MAC address on Wi-Fi, update to macOS 15 or later, then set Private Wi-Fi address to Rotating in System Settings &gt; Wi-Fi &gt; Details.</source>
+        <translation>Windscribe에서 더 이상 MAC 스푸핑을 사용할 수 없습니다. Wi-Fi에서 임의 MAC 주소를 사용하려면 macOS 15 이상으로 업데이트한 다음 시스템 설정 &gt; Wi-Fi &gt; 세부사항에서 &quot;비공개 Wi-Fi 주소&quot;를 &quot;순환식&quot;으로 설정하세요.</translation>
+    </message>
+    <message>
+        <source>MAC spoofing has been removed. Your network connection may still use the spoofed MAC address. To change it, set its cloned MAC address to Random, or clear it, in your network settings.</source>
+        <translation>MAC 스푸핑이 제거되었습니다. 네트워크 연결에서 스푸핑된 MAC 주소를 계속 사용하고 있을 수 있습니다. 변경하려면 네트워크 설정에서 연결의 복제된 MAC 주소를 &quot;임의&quot;로 설정하거나 지우세요.</translation>
     </message>
     <message>
         <source>Installation Incomplete</source>
@@ -748,26 +843,6 @@ If you lose your account hash, it&apos;s gone forever and support cannot help yo
         <translation>서비스 오류</translation>
     </message>
     <message>
-        <source>Windscribe has detected that %1 is using a high amount of CPU due to a potential conflict with the VPN connection. Do you want to disable the Windscribe TCP socket termination feature that may be causing this issue?</source>
-        <translation>Windscribe는 VPN 연결과의 잠재적인 충돌로 인해 %1이(가) 많은 양의 CPU를 사용하고 있음을 감지했습니다. 이 문제를 일으킬 수 있는 Windscribe TCP 소켓 종료 기능을 비활성화하시겠습니까?</translation>
-    </message>
-    <message>
-        <source>High CPU Usage</source>
-        <translation>높은 CPU 사용량</translation>
-    </message>
-    <message>
-        <source>MAC Spoofing Failed</source>
-        <translation>MAC 스푸핑 실패</translation>
-    </message>
-    <message>
-        <source>Your network adapter does not support MAC spoofing. Try a different adapter.</source>
-        <translation>네트워크 어댑터가 MAC 스푸핑을 지원하지 않습니다. 다른 어댑터를 사용해 보십시오.</translation>
-    </message>
-    <message>
-        <source>Could not spoof MAC address.  Please try a different network interface or contact support.</source>
-        <translation>MAC 주소를 스푸핑할 수 없습니다.  다른 네트워크 인터페이스를 시도하거나 지원 담당자에게 문의하세요.</translation>
-    </message>
-    <message>
         <source>Detection Error</source>
         <translation>감지 오류</translation>
     </message>
@@ -832,6 +907,22 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>Windscribe could not generate the connection configuration. If this error persists, please send a debug log and open a support ticket.</source>
         <translation>Windscribe는 연결 구성을 생성할 수 없었습니다. 이 오류가 계속되면 디버그 로그를 보내고 지원 티켓을 열어주세요.</translation>
+    </message>
+    <message>
+        <source>Can&apos;t reach your hydra server</source>
+        <translation>hydra 서버에 연결할 수 없음</translation>
+    </message>
+    <message>
+        <source>Windscribe couldn&apos;t connect through the hydra server at %1. Check that it&apos;s running (hydra doctor), or remove the hydra profile in Preferences &gt; Connection to connect without it.</source>
+        <translation>Windscribe가 %1의 hydra 서버를 통해 연결하지 못했습니다. 서버가 실행 중인지 확인하거나(hydra doctor), hydra 없이 연결하려면 설정 &gt; 연결에서 hydra 프로필을 제거하세요.</translation>
+    </message>
+    <message>
+        <source>Hydra needs WireGuard</source>
+        <translation>Hydra에는 WireGuard가 필요합니다</translation>
+    </message>
+    <message>
+        <source>This location is set to connect through your hydra server, which works with WireGuard only. Choose WireGuard or Auto, or remove the hydra profile in Preferences &gt; Connection.</source>
+        <translation>이 위치는 hydra 서버를 통해 연결하도록 설정되어 있으며, hydra 서버는 WireGuard에서만 작동합니다. WireGuard 또는 Auto를 선택하거나 설정 &gt; 연결에서 hydra 프로필을 제거하세요.</translation>
     </message>
     <message>
         <source>The Remote Access Connection Manager (RasMan) service is not running and could not be started. This prevents IKEv2 from being used on this PC. Please try another connection mode or investigate why this core Windows service is unable to start.</source>
@@ -912,10 +1003,6 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>IKEv2 connectivity is not available in MacOS Lockdown Mode. Please disable Lockdown Mode in System Settings or change your connection settings.</source>
         <translation>IKEv2 연결은 MacOS 차단모드 (Lockdown Mode)에서 사용할 수 없습니다. 시스템 설정에서 차단모드를 비활성화하거나 연결 설정을 변경하십시오.</translation>
-    </message>
-    <message>
-        <source>Rotating MAC Address</source>
-        <translation>MAC 주소 교체</translation>
     </message>
     <message>
         <source>Wi-Fi is off</source>
@@ -1060,10 +1147,6 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>Creating your account...</source>
         <translation>계정 생성 중...</translation>
-    </message>
-    <message>
-        <source>Cannot rotate MAC address while connected to VPN. Please disconnect first.</source>
-        <translation>VPN에 연결된 상태에서는 MAC 주소를 변경할 수 없습니다. 먼저 끊어주세요.</translation>
     </message>
 </context>
 <context>
@@ -1475,12 +1558,40 @@ If the problem persists after a restart, please send a debug log and open a supp
         <translation>Windscribe에 연결되어 있는 동안 로컬 서비스 및 프린터에 대한 액세스를 허용합니다.</translation>
     </message>
     <message>
-        <source>Spoof your device&apos;s physical address (MAC address).</source>
-        <translation>장치의 물리주소(MAC 주소)를 스푸핑합니다.</translation>
+        <source>Hydra Profile</source>
+        <translation>Hydra 프로필</translation>
     </message>
     <message>
-        <source>MAC spoofing requires NetworkManager to be installed and running.</source>
-        <translation>MAC 스푸핑은 NetworkManager가 설치되어 실행되어야 합니다.</translation>
+        <source>Import Profile</source>
+        <translation>프로필 가져오기</translation>
+    </message>
+    <message>
+        <source>Remove Profile</source>
+        <translation>프로필 제거</translation>
+    </message>
+    <message>
+        <source>All locations</source>
+        <translation>모든 위치</translation>
+    </message>
+    <message>
+        <source>Connect to Windscribe through a private hydra server you run. Applies to WireGuard.</source>
+        <translation>직접 운영하는 개인 hydra 서버를 통해 Windscribe에 연결합니다. WireGuard에 적용됩니다.</translation>
+    </message>
+    <message>
+        <source>+1 more location</source>
+        <translation>외 1개 위치</translation>
+    </message>
+    <message>
+        <source>+%1 more locations</source>
+        <translation>외 %1개 위치</translation>
+    </message>
+    <message>
+        <source>Select this location to connect through your hydra server.</source>
+        <translation>hydra 서버를 통해 연결하려면 이 위치를 선택하세요.</translation>
+    </message>
+    <message>
+        <source>Select one of these locations to connect through your hydra server.</source>
+        <translation>hydra 서버를 통해 연결하려면 다음 위치 중 하나를 선택하세요.</translation>
     </message>
     <message>
         <source>Close all active TCP sockets when the VPN tunnel is established.</source>
@@ -1868,45 +1979,6 @@ If the problem persists after a restart, please send a debug log and open a supp
     <message>
         <source>Tray Icon Colour</source>
         <translation>트레이 아이콘 색상</translation>
-    </message>
-</context>
-<context>
-    <name>PreferencesWindow::MacSpoofingGroup</name>
-    <message>
-        <source>Cannot spoof on &apos;No Interface&apos;</source>
-        <translation>&apos;인터페이스 없음&apos;에서 스푸핑할 수 없습니다.</translation>
-    </message>
-    <message>
-        <source>You can only spoof an existing adapter.</source>
-        <translation>기존 어댑터만 스푸핑할 수 있습니다.</translation>
-    </message>
-    <message>
-        <source>Cannot spoof the current interface</source>
-        <translation>현재 인터페이스를 스푸핑할 수 없습니다.</translation>
-    </message>
-    <message>
-        <source>The current primary interface must match the selected interface to spoof.</source>
-        <translation>현재 기본 인터페이스는 스푸핑에 대해 선택한 인터페이스와 일치해야 합니다.</translation>
-    </message>
-    <message>
-        <source>No Interface</source>
-        <translation>인터페이스 없음</translation>
-    </message>
-    <message>
-        <source>MAC Spoofing</source>
-        <translation>MAC 스푸핑</translation>
-    </message>
-    <message>
-        <source>MAC Address</source>
-        <translation>MAC 주소</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <translation>인터페이스</translation>
-    </message>
-    <message>
-        <source>Auto-Rotate MAC</source>
-        <translation>MAC 자동 변경</translation>
     </message>
 </context>
 <context>
@@ -2821,6 +2893,126 @@ If the reinstall does not help, please contact Windscribe support for assistance
     <message>
         <source>Windscribe is already running in another user session on this computer. Quit Windscribe in that session, then try again.</source>
         <translation>이 컴퓨터의 다른 사용자 세션에서 Windscribe가 이미 실행 중입니다. 해당 세션에서 Windscribe를 종료한 후 다시 시도해 주세요.</translation>
+    </message>
+    <message>
+        <source>%1 is required</source>
+        <translation>%1은(는) 필수입니다</translation>
+    </message>
+    <message>
+        <source>%1 must be a string</source>
+        <translation>%1은(는) 문자열이어야 합니다</translation>
+    </message>
+    <message>
+        <source>%1 must be 1-65535</source>
+        <translation>%1은(는) 1-65535 사이여야 합니다</translation>
+    </message>
+    <message>
+        <source>%1 must be a positive whole number</source>
+        <translation>%1은(는) 양의 정수여야 합니다</translation>
+    </message>
+    <message>
+        <source>%1 must be a hostname</source>
+        <translation>%1은(는) 호스트 이름이어야 합니다</translation>
+    </message>
+    <message>
+        <source>%1 must be an IPv4 address</source>
+        <translation>%1은(는) IPv4 주소여야 합니다</translation>
+    </message>
+    <message>
+        <source>must be an object</source>
+        <translation>객체여야 합니다</translation>
+    </message>
+    <message>
+        <source>unknown field %1</source>
+        <translation>알 수 없는 필드 %1</translation>
+    </message>
+    <message>
+        <source>unsupported protocol %1</source>
+        <translation>지원되지 않는 프로토콜 %1</translation>
+    </message>
+    <message>
+        <source>The file is too large to be a hydra profile.</source>
+        <translation>파일이 너무 커서 hydra 프로필일 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Not a hydra profile: the file is not a JSON object.</source>
+        <translation>hydra 프로필이 아닙니다: 파일이 JSON 객체가 아닙니다.</translation>
+    </message>
+    <message>
+        <source>Not a hydra profile: kind must be %1.</source>
+        <translation>hydra 프로필이 아닙니다: kind는 %1이어야 합니다.</translation>
+    </message>
+    <message>
+        <source>This hydra profile is from an older hydra and names one server; ask for a new one.</source>
+        <translation>이 hydra 프로필은 이전 버전의 hydra에서 생성되었으며 서버 하나만 지정합니다. 새 프로필을 요청하세요.</translation>
+    </message>
+    <message>
+        <source>Unsupported hydra profile version; this app reads versions 2 and 3.</source>
+        <translation>지원되지 않는 hydra 프로필 버전입니다. 이 앱은 버전 2와 3을 읽습니다.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: unknown field %1.</source>
+        <translation>잘못된 hydra 프로필: 알 수 없는 필드 %1.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: %1.</source>
+        <translation>잘못된 hydra 프로필: %1.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: all must be true or false.</source>
+        <translation>잘못된 hydra 프로필: all은 true 또는 false여야 합니다.</translation>
+    </message>
+    <message>
+        <source>%1 must be an array</source>
+        <translation>%1은(는) 배열이어야 합니다</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: it has no fronts or static IPs.</source>
+        <translation>잘못된 hydra 프로필: 프런트나 고정 IP가 없습니다.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: it has no fronts.</source>
+        <translation>잘못된 hydra 프로필: 프런트가 없습니다.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: front %1: %2.</source>
+        <translation>잘못된 hydra 프로필: 프런트 %1: %2.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: front %1: entry %2 is listed twice.</source>
+        <translation>잘못된 hydra 프로필: 프런트 %1: 항목 %2이(가) 중복되었습니다.</translation>
+    </message>
+    <message>
+        <source>Invalid hydra profile: static IP %1: %2.</source>
+        <translation>잘못된 hydra 프로필: 고정 IP %1: %2.</translation>
+    </message>
+    <message>
+        <source>%1 is listed twice</source>
+        <translation>%1이(가) 중복되었습니다</translation>
+    </message>
+    <message>
+        <source>%1 via %2</source>
+        <translation>%1(%2 경유)</translation>
+    </message>
+    <message>
+        <source>%1 via %2 (not in the server list)</source>
+        <translation>%1(%2 경유, 서버 목록에 없음)</translation>
+    </message>
+    <message>
+        <source>%1 (not in your static IPs)</source>
+        <translation>%1(내 고정 IP에 없음)</translation>
+    </message>
+    <message>
+        <source>Could not read the hydra profile: %1</source>
+        <translation>hydra 프로필을 읽을 수 없습니다: %1</translation>
+    </message>
+    <message>
+        <source>Could not save the hydra profile: %1</source>
+        <translation>hydra 프로필을 저장할 수 없습니다: %1</translation>
+    </message>
+    <message>
+        <source>%1 (not in the server list)</source>
+        <translation>%1(서버 목록에 없음)</translation>
     </message>
 </context>
 <context>

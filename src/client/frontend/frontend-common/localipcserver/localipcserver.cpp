@@ -6,6 +6,7 @@
 #include "ipc/server.h"
 #include "locations/locationsmodel_roles.h"
 #include "locations/model/locationsmodel.h"
+#include "utils/hydraprofile.h"
 #include "utils/log/categories.h"
 #include "utils/networkingvalidation.h"
 #include "utils/utils.h"
@@ -180,6 +181,26 @@ void LocalIPCServer::onConnectionCommandCallback(IPC::Command *command, IPC::Con
         QString locationStr = cmd->location_;
         types::Protocol protocol = types::Protocol::fromString(cmd->protocol_);
         uint port = cmd->port_;
+
+        // Refuse a port the protocol doesn't offer, rather than let the connect quietly use the default port.
+        if (protocol.isValid() && port != 0) {
+            const QVector<uint> ports = backend_->getPreferencesHelper()->getAvailablePortsForProtocol(protocol);
+            if (!ports.isEmpty() && !ports.contains(port)) {
+                qCWarning(LOG_BASIC) << "CLI connect refused: port" << port << "is not available for" << protocol.toLongString();
+                QStringList portStrings;
+                for (uint p : ports) {
+                    portStrings << QString::number(p);
+                }
+                IPC::CliCommands::Acknowledge ack;
+                ack.code_ = 1;
+                ack.message_ = QString("Port %1 is not available for %2. Available ports: %3.")
+                                   .arg(port).arg(protocol.toLongString(), portStrings.join(", "));
+                // Only the asker: another CLI waiting on its own command would take this for its acknowledge.
+                reply(connection, ack);
+                return;
+            }
+        }
+
         LocationID lid;
 
         if (type == IPC::CliCommands::LocationType::kStaticIp) {
@@ -218,6 +239,17 @@ void LocalIPCServer::onConnectionCommandCallback(IPC::Command *command, IPC::Con
             return;
         }
         emit setIgnoreSslErrors(cmd->isEnable_);
+    } else if (command->getStringId() == IPC::CliCommands::SetHydraProfile::getCommandStringId()) {
+        const auto *cmd = static_cast<IPC::CliCommands::SetHydraProfile *>(command);
+        const auto before = HydraProfile::load();
+        const IPC::CliCommands::Acknowledge ack = hydraProfileAnswer(*cmd);
+        // Only the asker: another CLI waiting on its own command would take this for its acknowledge.
+        connection->sendCommand(ack);
+        if (ack.code_ == 0 && cmd->isValid_ && (cmd->remove_ || !cmd->json_.isEmpty())) {
+            emit hydraProfileChanged();
+            backend_->reconnectIfHydraFrontChanged(before, HydraProfile::load());
+        }
+        return;
     } else if (command->getStringId() == IPC::CliCommands::Firewall::getCommandStringId()) {
         IPC::CliCommands::Firewall *cmd = static_cast<IPC::CliCommands::Firewall *>(command);
         if (cmd->isEnable_ && !backend_->isFirewallEnabled()) {
@@ -226,12 +258,14 @@ void LocalIPCServer::onConnectionCommandCallback(IPC::Command *command, IPC::Con
             backend_->firewallOff();
         }
     } else if (command->getStringId() == IPC::CliCommands::Login::getCommandStringId()) {
-        isCaptchaRequired_ = false;
-        asciiArt_.clear();
         IPC::CliCommands::Login *cmd = static_cast<IPC::CliCommands::Login *>(command);
+        // Clear the CAPTCHA only when this command moves the login on. A login already in progress ignores the
+        // command, and may be waiting on a CAPTCHA that the CLI has to know about.
         if (!cmd->captchaSolution_.isEmpty()) {
+            clearCaptchaRequired();
             backend_->continueWithCaptcha(cmd->captchaSolution_, std::vector<float>(), std::vector<float>());
         } else if (backend_->currentLoginState() == LOGIN_STATE_LOGGED_OUT || backend_->currentLoginState() == LOGIN_STATE_LOGIN_ERROR) {
+            clearCaptchaRequired();
             emit attemptLogin(cmd->username_, cmd->password_, cmd->code2fa_);
         }
     } else if (command->getStringId() == IPC::CliCommands::Logout::getCommandStringId()) {
@@ -364,6 +398,7 @@ void LocalIPCServer::onBackendLoginFinished()
 {
     loginState_ = LOGIN_STATE_LOGGED_IN;
     lastLoginError_ = wsnet::LoginResult::kSuccess;
+    clearCaptchaRequired();
 }
 
 void LocalIPCServer::onBackendCaptchaRequired(bool isAsciiCaptcha, const QString &asciiArt, const QString &background, const QString &slider, int top)
@@ -376,12 +411,21 @@ void LocalIPCServer::onBackendLoginError(wsnet::LoginResult code, const QString 
 {
     lastLoginError_ = code;
     lastLoginErrorMessage_ = msg;
+    clearCaptchaRequired();
 }
 
 void LocalIPCServer::onBackendLogoutFinished()
 {
     loginState_ = LOGIN_STATE_LOGGED_OUT;
     lastLoginError_ = wsnet::LoginResult::kSuccess;
+    // E.g. the user went back from the GUI's CAPTCHA.
+    clearCaptchaRequired();
+}
+
+void LocalIPCServer::clearCaptchaRequired()
+{
+    isCaptchaRequired_ = false;
+    asciiArt_.clear();
 }
 
 void LocalIPCServer::sendCommand(const IPC::Command &command)
@@ -432,6 +476,7 @@ void LocalIPCServer::sendState(IPC::Connection *connection)
     // show the VPN IP as public, the public IP as VPN, or the previous server's IP.
     cmd.myIp_ = isMyIpCurrent() ? myIp_ : QString();
     cmd.connectRequestCount_ = backend_->connectRequestCount();
+    cmd.isKeyLimitPromptPending_ = isKeyLimitPromptPending_;
     reply(connection, cmd);
 }
 
@@ -453,6 +498,8 @@ void LocalIPCServer::onBackendConnectStateChanged(const types::ConnectState &sta
     tunnelTestState_ = TUNNEL_TEST_STATE_UNKNOWN;
 
     if (connectState_.connectState == CONNECT_STATE_DISCONNECTED) {
+        // The GUI drops a key limit prompt that is still showing once the connection is gone.
+        isKeyLimitPromptPending_ = false;
         // Normally these look like a regular disconnect; override with a special reason
         if (disconnectedByKeyLimit_) {
             connectState_.disconnectReason = DISCONNECTED_BY_KEY_LIMIT;
@@ -519,6 +566,11 @@ void LocalIPCServer::setDisconnectedByKeyLimit()
     disconnectedByKeyLimit_ = true;
 }
 
+void LocalIPCServer::setKeyLimitPromptPending(bool isPending)
+{
+    isKeyLimitPromptPending_ = isPending;
+}
+
 void LocalIPCServer::onBackendConnectionIdChanged(const QString &connId)
 {
     connectId_ = connId;
@@ -564,4 +616,63 @@ void LocalIPCServer::onBackendDebugLogResult(bool success)
     IPC::CliCommands::Acknowledge cmd;
     cmd.code_ = success ? 0 : 1;
     sendCommand(cmd);
+}
+
+IPC::CliCommands::Acknowledge LocalIPCServer::hydraProfileAnswer(const IPC::CliCommands::SetHydraProfile &cmd) const
+{
+    IPC::CliCommands::Acknowledge ack;
+    std::optional<HydraProfile> profile;
+    QString error;
+    if (!cmd.isValid_) {
+        error = tr("Malformed hydra profile command.");
+    } else if (cmd.remove_) {
+        if (!HydraProfile::remove()) {
+            error = tr("Could not remove the hydra profile.");
+        } else {
+            qCInfo(LOG_BASIC) << "Hydra profile removed";
+            ack.message_ = tr("Hydra profile removed.");
+            return ack;
+        }
+    } else if (!cmd.json_.isEmpty()) {
+        profile = HydraProfile::save(cmd.json_, error);
+        if (profile) {
+            if (profile->staticIps().isEmpty()) {
+                qCInfo(LOG_BASIC) << "Hydra profile imported:" << profile->fronts().size() << "front(s)";
+            } else {
+                qCInfo(LOG_BASIC) << "Hydra profile imported:" << profile->fronts().size() << "front(s),"
+                                  << profile->staticIps().size() << "static IP(s)";
+            }
+        }
+    } else {
+        profile = HydraProfile::load(&error);
+        if (!profile && error.isEmpty()) {
+            ack.message_ = tr("No hydra profile imported.");
+            return ack;
+        }
+        if (!profile) {
+            // A file the app can no longer read, such as a version 1 profile: say why it does nothing.
+            error = tr("The imported hydra profile is not in use. %1").arg(error);
+        }
+    }
+
+    if (!profile) {
+        ack.code_ = 1;
+        ack.message_ = error;
+        return ack;
+    }
+    QStringList lines;
+    lines << tr("Hydra profile %1:").arg(profile->id().isEmpty() ? tr("(unnamed)") : profile->id());
+    const gui_locations::LocationsModelManager *locations = backend_->locationsModelManager();
+    const QStringList fronts = profile->summary([locations](int datacenterId) { return locations->cityNameForDatacenter(datacenterId); },
+                                                [locations](const QString &server) { return locations->staticIpNameForServer(server); });
+    for (const QString &front : fronts) {
+        lines << "  " + front;
+    }
+    if (profile->all()) {
+        lines << tr("It maps every location: all of them connect through your hydra server.");
+    } else {
+        lines << tr("Connect to one of these locations to go through your hydra server; the others connect directly.");
+    }
+    ack.message_ = lines.join("\n");
+    return ack;
 }

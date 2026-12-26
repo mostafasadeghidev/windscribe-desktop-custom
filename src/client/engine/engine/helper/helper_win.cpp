@@ -93,18 +93,7 @@ bool Helper_win::executeTaskKill(CmdKillTarget target)
 {
     auto result = sendCommand(HelperCommand::executeTaskKill, (int)target);
     bool success = false;
-    unsigned long exitCode = 0;
-    universal_string log;
-    deserializeAnswer(result, success, exitCode, log);
-
-#ifdef Q_OS_WIN
-    if (success && exitCode != 0) {
-        QString result = toQString(log).trimmed();
-        if (!result.startsWith("ERROR: The process") && !result.endsWith("not found.")) {
-            qCWarning(LOG_BASIC) << QString("executeTaskKill(%1) failed: %2").arg(target).arg(result);
-        }
-    }
-#endif
+    deserializeAnswer(result, success);
     return success;
 }
 
@@ -338,14 +327,6 @@ void Helper_win::closeAllTcpConnections(bool isKeepLocalSockets)
     sendCommand(HelperCommand::closeAllTcpConnections, isKeepLocalSockets);
 }
 
-QStringList Helper_win::getProcessesList()
-{
-    auto result = sendCommand(HelperCommand::getProcessesList);
-    std::vector<std::wstring> list;
-    deserializeAnswer(result, list);
-    return toStringList(list);
-}
-
 bool Helper_win::whitelistPorts(const QString &ports)
 {
     auto result = sendCommand(HelperCommand::whitelistPorts, ports.toStdWString());
@@ -382,21 +363,6 @@ void Helper_win::enableWanIkev2()
     sendCommand(HelperCommand::enableWanIkev2);
 }
 
-void Helper_win::setMacAddressRegistryValueSz(const QString &subkeyInterfaceName, const QString &value)
-{
-    sendCommand(HelperCommand::setMacAddressRegistryValueSz, subkeyInterfaceName.toStdWString(), value.toStdWString());
-}
-
-void Helper_win::removeMacAddressRegistryProperty(const QString &subkeyInterfaceName)
-{
-    sendCommand(HelperCommand::removeMacAddressRegistryProperty, subkeyInterfaceName.toStdWString());
-}
-
-void Helper_win::resetNetworkAdapter(int ifIndex, bool bringAdapterBackUp)
-{
-    sendCommand(HelperCommand::resetNetworkAdapter, static_cast<ULONG>(ifIndex), bringAdapterBackUp);
-}
-
 void Helper_win::addIKEv2DefaultRoute()
 {
     sendCommand(HelperCommand::addIKEv2DefaultRoute);
@@ -407,9 +373,9 @@ void Helper_win::removeAppNetworkProfiles()
     sendCommand(HelperCommand::removeAppNetworkProfiles);
 }
 
-void Helper_win::setIKEv2IPSecParameters()
+void Helper_win::disableIKEv2MODP2048Support()
 {
-    sendCommand(HelperCommand::setIKEv2IPSecParameters);
+    sendCommand(HelperCommand::disableIKEv2MODP2048Support);
 }
 
 void Helper_win::setCustomDnsIps(const QStringList &ips)

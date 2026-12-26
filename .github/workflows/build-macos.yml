@@ -62,11 +62,6 @@ jobs:
           bash "$RUNNER_TEMP/ws-vcpkg-registry/install-vcpkg/vcpkg_install.sh" "$RUNNER_TEMP/wsvcpkg"
           echo "VCPKG_ROOT=$RUNNER_TEMP/wsvcpkg" >> "$GITHUB_ENV"
 
-      - name: Build macOS native libraries
-        shell: bash
-        run: |
-          bash ./tools/deps/install_wstunnel
-
       - name: Build app and test installer
         run: python tools/build_all.py --dev-mode
 

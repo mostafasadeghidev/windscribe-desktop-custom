@@ -56,7 +56,7 @@ public:
     const AdapterGatewayInfo &getDefaultAdapterInfo() const;
     const AdapterGatewayInfo &getVpnAdapterInfo() const;
 
-    void removeIkev2ConnectionFromOS();
+    void removeIkev2ConnectionFromOS(bool isLogout);
     void removeStoredConfig();
 
     void continueWithUsernameAndPassword(const QString &username, const QString &password, bool bNeedReconnect);
@@ -253,6 +253,9 @@ private:
     void clearCachedConfigIfExhausted(bool isCachedConfigFailure);
     void startFailoverReconnect();
     void failWithError(ConnectError err);
+    // The hydra entry the current attempt dials, as ip:port.
+    QString hydraEntry() const;
+    void logHydraGiveUp() const;
 
     void disconnect();
 };

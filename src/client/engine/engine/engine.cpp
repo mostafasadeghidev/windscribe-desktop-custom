@@ -52,7 +52,6 @@
     #include "engine/dnsinfo_win.h"
     #include "utils/bfe_service_win.h"
     #include "utils/executable_signature/executable_signature.h"
-    #include "utils/network_utils/network_utils_win.h"
     #include "utils/network_utils/wlan_utils_win.h"
     #include "utils/winutils.h"
 #elif defined Q_OS_MACOS
@@ -66,10 +65,20 @@
     #include "utils/dnsscripts_linux.h"
     #include "utils/executable_signature/executablesignature_linux.h"
     #include "utils/linuxutils.h"
-    #include "utils/network_utils/network_utils_linux.h"
 #endif
 
 using namespace wsnet;
+
+namespace {
+AdapterGatewayInfo defaultAdapterForDisconnectedStatus()
+{
+#ifdef Q_OS_WIN
+    return AdapterGatewayInfo::detectAndCreateDefaultAdapterInfo();
+#else
+    return AdapterGatewayInfo();
+#endif
+}
+} // namespace
 
 #if defined(Q_OS_MACOS) && !defined(WINDSCRIBE_DEV_MODE)
 namespace {
@@ -101,13 +110,9 @@ Engine::Engine() : QObject(nullptr),
     customConfigs_(nullptr),
     customOvpnAuthCredentialsStorage_(nullptr),
     networkDetectionManager_(nullptr),
-    macAddressController_(nullptr),
     keepAliveManager_(nullptr),
     packetSizeController_(nullptr),
     myIpManager_(nullptr),
-#ifdef Q_OS_WIN
-    measurementCpuUsage_(nullptr),
-#endif
     inititalizeHelper_(nullptr),
     bInitialized_(false),
     locationsModel_(nullptr),
@@ -133,6 +138,10 @@ Engine::Engine() : QObject(nullptr),
 
     if (!engineSettings_.loadFromSettings()) {
         qCInfo(LOG_BASIC) << "Use default engine settings since the previous ones were not loaded";
+    }
+    if (types::EngineSettings::isMacSpoofingRemovedMarked()) {
+        qCInfo(LOG_BASIC) << "MAC spoofing was on before this version removed it";
+        engineSettings_.saveToSettings();
     }
     qCInfo(LOG_BASIC) << "Engine settings" << engineSettings_;
 
@@ -358,6 +367,7 @@ void Engine::connectClick(const LocationID &locationId, const types::ConnectionS
     if (bInitialized_)
     {
         locationId_ = locationId;
+        WS_DEBUG_TRACE_EVENT("Engine::connectClick request");
         connectStateController_->setConnectingState(locationId_);
         // Use typedef to avoid comma issue in Q_ARG macro
         typedef QPair<QString, QString> StringPair;
@@ -537,11 +547,6 @@ void Engine::detectAppropriatePacketSize()
     QMetaObject::invokeMethod(this, "detectAppropriatePacketSizeImpl");
 }
 
-void Engine::setSettingsMacAddressSpoofing(const types::MacAddrSpoofing &macAddrSpoofing)
-{
-    QMetaObject::invokeMethod(this, "setSettingsMacAddressSpoofingImpl", Q_ARG(types::MacAddrSpoofing, macAddrSpoofing));
-}
-
 void Engine::setSplitTunnelingSettings(bool isActive, bool isExclude, const QStringList &files,
                                        const QStringList &ips, const QStringList &hosts)
 {
@@ -598,6 +603,7 @@ void Engine::init()
 
     helper_ = CrossPlatformObjectFactory::createHelper(this);
     connect(helper_->backend(), &IHelperBackend::lostConnectionToHelper, this, &Engine::onLostConnectionToHelper);
+    helper_->setDebugTraceOnConnect(log_utils::debugTraceEnabled());
 
 #if defined(Q_OS_MACOS) && !defined(WINDSCRIBE_DEV_MODE)
     // Before startInstallHelper(): blessing the helper prompts for admin credentials, and a new helper
@@ -642,26 +648,8 @@ void Engine::initPart2()
 
     firewallExceptions_.setDnsPolicy(engineSettings_.dnsPolicy());
 
-    types::MacAddrSpoofing macAddrSpoofing = engineSettings_.macAddrSpoofing();
-    //todo refactor
-#if defined Q_OS_WIN
-    macAddrSpoofing.networkInterfaces = NetworkUtils_win::spoofableNetworkInterfaces(NetworkUtils_win::currentNetworkInterfaces(true));
-#elif defined Q_OS_LINUX
-    macAddrSpoofing.networkInterfaces = NetworkUtils_linux::currentNetworkInterfaces(true);
-#endif
-    setSettingsMacAddressSpoofing(macAddrSpoofing);
-
     connect(networkDetectionManager_, &INetworkDetectionManager::onlineStateChanged, this, &Engine::onNetworkOnlineStateChange);
     connect(networkDetectionManager_, &INetworkDetectionManager::networkChanged, this, &Engine::onNetworkChange);
-
-#ifndef Q_OS_MACOS
-    macAddressController_ = CrossPlatformObjectFactory::createMacAddressController(this, networkDetectionManager_, helper_);
-    connect(macAddressController_, &IMacAddressController::macAddrSpoofingChanged, this, &Engine::onMacAddressSpoofingChanged);
-    connect(macAddressController_, &IMacAddressController::sendUserWarning, this, &Engine::onMacAddressControllerSendUserWarning);
-    // Init after the connects: initMacAddrSpoofing applies the spoof synchronously and can emit
-    // (e.g. an init-time hard-disable on failure).
-    macAddressController_->initMacAddrSpoofing(macAddrSpoofing);
-#endif
 
     packetSizeControllerThread_ = new QThread(this);
 
@@ -823,12 +811,6 @@ void Engine::initPart2()
     }, Qt::QueuedConnection);
 #endif
 
-#ifdef Q_OS_WIN
-    measurementCpuUsage_ = new MeasurementCpuUsage(this, helper_, connectStateController_);
-    connect(measurementCpuUsage_, &MeasurementCpuUsage::detectionCpuUsageAfterConnected, this, &Engine::detectionCpuUsageAfterConnected);
-    measurementCpuUsage_->setEnabled(engineSettings_.isTerminateSockets());
-#endif
-
     updateProxySettings();
     updateAdvancedParamsImpl();
 
@@ -877,11 +859,18 @@ void Engine::onInitializeHelper(INIT_HELPER_RET ret)
         initPart2();
 
         // turn off split tunneling (for case the state remains from the last launch)
-        helper_->sendConnectStatus(false, engineSettings_.isTerminateSockets(), engineSettings_.isAllowLanTraffic(), AdapterGatewayInfo::detectAndCreateDefaultAdapterInfo(), AdapterGatewayInfo(), QString(), types::Protocol());
+        helper_->sendConnectStatus(false, engineSettings_.isTerminateSockets(), engineSettings_.isAllowLanTraffic(),
+                                   defaultAdapterForDisconnectedStatus(), AdapterGatewayInfo(), QString(), types::Protocol());
 
         helper_->setSplitTunnelingSettings(false, false, false, QStringList(), QStringList(), QStringList());
 
     #ifdef Q_OS_WIN
+        // Remove the IPv6 block left over if the previous run crashed while connected. The helper keeps
+        // running across a client crash, and the block is persistent and otherwise only removed on
+        // disconnect or engine cleanup, so IPv6 would stay blocked (even with the firewall off) until the
+        // next connect/disconnect cycle. Must run before initFinished, which may trigger an auto-connect.
+        helper_->setIPv6EnabledInFirewall(true);
+
         // check BFE service status
         if (!BFEService::isRunning(helper_))
         {
@@ -949,12 +938,13 @@ void Engine::cleanupImpl(bool isUpdating)
             qCInfo(LOG_BASIC) << "Cleanup, connection manager no need disconnect";
         }
 
-        connectionManager_->removeIkev2ConnectionFromOS();
+        connectionManager_->removeIkev2ConnectionFromOS(false);
     }
 
     // turn off split tunneling
     if (helper_) {
-        helper_->sendConnectStatus(false, engineSettings_.isTerminateSockets(), engineSettings_.isAllowLanTraffic(), AdapterGatewayInfo::detectAndCreateDefaultAdapterInfo(), AdapterGatewayInfo(), QString(), types::Protocol());
+        helper_->sendConnectStatus(false, engineSettings_.isTerminateSockets(), engineSettings_.isAllowLanTraffic(),
+                                   defaultAdapterForDisconnectedStatus(), AdapterGatewayInfo(), QString(), types::Protocol());
         helper_->setSplitTunnelingSettings(false, false, false, QStringList(), QStringList(), QStringList());
     }
 
@@ -1001,9 +991,6 @@ void Engine::cleanupImpl(bool isUpdating)
     SAFE_DELETE(firewallController_);
     SAFE_DELETE(keepAliveManager_);
     SAFE_DELETE(inititalizeHelper_);
-#ifdef Q_OS_WIN
-    SAFE_DELETE(measurementCpuUsage_);
-#endif
     SAFE_DELETE(helper_);
     SAFE_DELETE(myIpManager_);
     SAFE_DELETE(locationsModel_);
@@ -1056,6 +1043,7 @@ void Engine::sendConfirmEmailImpl()
 
 void Engine::connectClickImpl(const LocationID &locationId, const types::ConnectionSettings &connectionSettings, const QPair<QString, QString> &pinnedNode)
 {
+    WS_DEBUG_TRACE_SCOPE("Engine::connectClickImpl");
     if (!employeeAccessAllowed_) return;
     locationId_ = locationId;
     connectionSettingsOverride_ = connectionSettings;
@@ -1213,7 +1201,7 @@ void Engine::logoutImplAfterDisconnect(bool keepFirewallOn)
 
     if (connectionManager_) {
         connectionManager_->removeStoredConfig();
-        connectionManager_->removeIkev2ConnectionFromOS();
+        connectionManager_->removeIkev2ConnectionFromOS(true);
     }
 
     if (!keepFirewallOn)
@@ -1305,7 +1293,7 @@ void Engine::updateCurrentNetworkInterfaceImpl()
             helper_->sendConnectStatus(false,
                                        engineSettings_.isTerminateSockets(),
                                        engineSettings_.isAllowLanTraffic(),
-                                       AdapterGatewayInfo::detectAndCreateDefaultAdapterInfo(),
+                                       defaultAdapterForDisconnectedStatus(),
                                        AdapterGatewayInfo(),
                                        QString(),
                                        types::Protocol());
@@ -1329,6 +1317,15 @@ void Engine::firewallOnImpl()
 void Engine::firewallOffImpl()
 {
     firewallController_->firewallOff();
+#ifdef Q_OS_WIN
+    // The IPv6 block sublayer is independent of the main firewall and only belongs in place while
+    // connected. While disconnected, make sure turning the firewall off leaves none of it behind (e.g. if
+    // removing it on disconnect failed). Not done while connecting/disconnecting/connected, where the
+    // block is deliberately kept to avoid leaking IPv6 around the tunnel.
+    if (connectStateController_->currentState() == CONNECT_STATE_DISCONNECTED) {
+        helper_->setIPv6EnabledInFirewall(true);
+    }
+#endif
     emit firewallStateChanged(false);
     updateFirewallOnBoot();
 }
@@ -1340,10 +1337,8 @@ void Engine::setSettingsImpl(const types::EngineSettings &engineSettings)
 
     bool isAllowLanTrafficChanged = engineSettings_.isAllowLanTraffic() != engineSettings.isAllowLanTraffic();
     bool isUpdateChannelChanged = engineSettings_.updateChannel() != engineSettings.updateChannel();
-    bool isTerminateSocketsChanged = engineSettings_.isTerminateSockets() != engineSettings.isTerminateSockets();
     bool isDnsPolicyChanged = engineSettings_.dnsPolicy() != engineSettings.dnsPolicy();
     bool isCustomOvpnConfigsPathChanged = engineSettings_.customOvpnConfigsPath() != engineSettings.customOvpnConfigsPath();
-    bool isMACSpoofingChanged = engineSettings_.macAddrSpoofing() != engineSettings.macAddrSpoofing();
     bool isPacketSizeChanged =  engineSettings_.packetSize() != engineSettings.packetSize();
     bool isDnsWhileConnectedChanged = engineSettings_.connectedDnsInfo() != engineSettings.connectedDnsInfo();
     bool isDecoyTrafficSettingsChanged = engineSettings_.decoyTrafficSettings() != engineSettings.decoyTrafficSettings();
@@ -1402,19 +1397,6 @@ void Engine::setSettingsImpl(const types::EngineSettings &engineSettings)
 
     if (isUpdateChannelChanged)
         doCheckUpdate();
-
-    if (isTerminateSocketsChanged) {
-    #ifdef Q_OS_WIN
-        measurementCpuUsage_->setEnabled(engineSettings_.isTerminateSockets());
-    #endif
-    }
-
-#ifndef Q_OS_MACOS
-    if (isMACSpoofingChanged) {
-        qCDebug(LOG_BASIC) << "Set MAC Spoofing (Engine)";
-        macAddressController_->setMacAddrSpoofing(engineSettings_.macAddrSpoofing());
-    }
-#endif
 
     if (isPacketSizeChanged) {
         qCDebug(LOG_BASIC) << "Engine updating packet size controller";
@@ -1713,6 +1695,17 @@ void Engine::onConnectionManagerDisconnected(DISCONNECT_REASON reason)
         connectionManager_->setProperty("senderSource", QVariant());
     }
 
+    // In automatic mode a plain user disconnect turns the firewall off.  Do it before doDisconnectRestoreStuff()
+    // so that it does not rebuild the firewall rules only for them to be deleted right after.
+    const bool isPlainDisconnect = senderSource != "logoutImpl" && senderSource != "logoutImplKeepFirewallOn" &&
+                                   senderSource != "reconnect";
+    if (isPlainDisconnect && reason == DISCONNECTED_BY_USER &&
+        engineSettings_.firewallSettings().mode == FIREWALL_MODE_AUTOMATIC && firewallController_->firewallActualState())
+    {
+        firewallController_->firewallOff();
+        emit firewallStateChanged(false);
+    }
+
     doDisconnectRestoreStuff();
     WSNet::instance()->decoyTraffic()->stop();
 
@@ -1743,12 +1736,6 @@ void Engine::onConnectionManagerDisconnected(DISCONNECT_REASON reason)
     else
     {
         myIpManager_->getIP(1);
-        if (reason == DISCONNECTED_BY_USER && engineSettings_.firewallSettings().mode == FIREWALL_MODE_AUTOMATIC &&
-            firewallController_->firewallActualState())
-        {
-            firewallController_->firewallOff();
-            emit firewallStateChanged(false);
-        }
     }
 
     // Connection Settings override is one-time only, reset it
@@ -2035,21 +2022,9 @@ void Engine::updateVersionImpl(qint64 windowHandle)
         const QString installerPath = downloadHelper_->downloadInstallerPath();
         downloads.insert(installerUrl_, installerPath);
 #if defined(Q_OS_LINUX)
-        // The helper-side signature check (Engine::updateDownloaded) requires the public
-        // key alongside every package, plus a detached signature so verification is uniform
-        // across all formats (.asc for .deb and .rpm, .sig for .pkg.tar.zst). The install
-        // step passes --nogpgcheck/--no-gpg-checks, so RPM's embedded header signature is
-        // never verified natively at install time; the helper's detached-.asc check is the
-        // only signature verification, sharing one gpgv-based code path with the other
-        // formats. DownloadHelper fails as a whole if any of these fetches fails, so a
-        // server that omits a required sibling cannot sneak an unsigned package past the
-        // in-app updater.
-        downloads.insert(installerUrl_ + ".pub", installerPath + ".pub");
-        if (installerPath.endsWith(".deb") || installerPath.endsWith(".rpm")) {
-            downloads.insert(installerUrl_ + ".asc", installerPath + ".asc");
-        } else if (installerPath.endsWith(".pkg.tar.zst")) {
-            downloads.insert(installerUrl_ + ".sig", installerPath + ".sig");
-        }
+        // The helper refuses a package without its ML-DSA signature file, and DownloadHelper fails as a whole if any
+        // fetch fails, so a server that leaves the file out gets an error rather than an unchecked install.
+        downloads.insert(installerUrl_ + ".mldsa", installerPath + ".mldsa");
 #endif
         downloadHelper_->get(downloads);
     } else {
@@ -2113,9 +2088,7 @@ void Engine::onDownloadHelperFinished(const DownloadHelper::DownloadState &state
         qCInfo(LOG_DOWNLOADER) << "Removing incomplete installer";
         QFile::remove(installerPath_);
 #ifdef Q_OS_LINUX
-        QFile::remove(installerPath_ + ".pub");
-        QFile::remove(installerPath_ + ".asc");
-        QFile::remove(installerPath_ + ".sig");
+        QFile::remove(installerPath_ + ".mldsa");
 #endif
         emit updateVersionChanged(0, UPDATE_VERSION_STATE_DONE, UPDATE_VERSION_ERROR_DL_FAIL);
         return;
@@ -2165,22 +2138,13 @@ void Engine::onDownloadHelperFinished(const DownloadHelper::DownloadState &state
     installerPath_ = stagedPath;
 #elif defined Q_OS_LINUX
 
-    // Stage the downloaded package (and its sibling .pub / .asc / .sig) into a root-owned
-    // location under /var/lib/windscribe/update/ and verify the signature there. The helper
-    // validates the downloaded public key's master fingerprint against the compile-time
-    // anchor (LINUX_SIGNING_MASTER_FINGERPRINTS), then verifies the package signature using
-    // that key (gpgv against the detached .asc/.sig). The GPG signature rooted in the
-    // compile-time fingerprint is the trust anchor.
-    // Persist the cleanup flag *before* invoking the helper so a crash inside the helper
-    // (or between IPC return and any subsequent work) still results in cleanup on the next
-    // engine init. If staging fails, the flag stays set — the next stage call wipes the
-    // entire update dir anyway, so a leftover flag is self-healing rather than a leak.
+    // Verify in a root-owned staging folder, as the helper's ML-DSA check is the only signature check. The cleanup
+    // flag is saved first so a helper crash still gets cleaned up on the next engine start; a leftover flag is
+    // harmless because the next stage call wipes the folder.
     QSettings().setValue("engine/pendingInstallerCleanup", true);
     const QString stagedPath = helper_->installerStageAndVerify(installerPath_);
     QFile::remove(installerPath_);
-    QFile::remove(installerPath_ + ".pub");
-    QFile::remove(installerPath_ + ".asc");
-    QFile::remove(installerPath_ + ".sig");
+    QFile::remove(installerPath_ + ".mldsa");
     if (stagedPath.isEmpty()) {
         qCInfo(LOG_AUTO_UPDATER) << "Failed to stage/verify installer";
         emit updateVersionChanged(0, UPDATE_VERSION_STATE_DONE, UPDATE_VERSION_ERROR_SIGN_FAIL);
@@ -2472,7 +2436,7 @@ void Engine::onNetworkChange(const types::NetworkInterface &networkInterface)
             helper_->sendConnectStatus(false,
                                        engineSettings_.isTerminateSockets(),
                                        engineSettings_.isAllowLanTraffic(),
-                                       AdapterGatewayInfo::detectAndCreateDefaultAdapterInfo(),
+                                       defaultAdapterForDisconnectedStatus(),
                                        AdapterGatewayInfo(),
                                        QString(),
                                        types::Protocol());
@@ -2494,12 +2458,6 @@ void Engine::stopPacketDetection()
 void Engine::rotateIp()
 {
     QMetaObject::invokeMethod(this, "rotateIpImpl");
-}
-
-void Engine::onMacAddressSpoofingChanged(const types::MacAddrSpoofing &macAddrSpoofing)
-{
-    qCDebug(LOG_BASIC) << "Engine::onMacAddressSpoofingChanged";
-    setSettingsMacAddressSpoofing(macAddrSpoofing);
 }
 
 void Engine::onPacketSizeControllerPacketSizeChanged(bool isAuto, int mtu)
@@ -2532,11 +2490,6 @@ void Engine::onPacketSizeControllerFinishedSizeDetection(bool isError)
     emit packetSizeDetectionStateChanged(false, isError);
 }
 
-void Engine::onMacAddressControllerSendUserWarning(USER_WARNING_TYPE userWarningType)
-{
-    emit sendUserWarning(userWarningType);
-}
-
 
 
 void Engine::startProxySharingImpl(const types::ShareProxyGateway &settings)
@@ -2555,7 +2508,10 @@ void Engine::startWifiSharingImpl(const QString &ssid, const QString &password)
 {
     vpnShareController_->stopWifiSharing(); //  need to stop it first
     vpnShareController_->startWifiSharing(ssid, password);
-    emit wifiSharingStateChanged(true, ssid, 0);
+    // Starting can fail synchronously (not supported, Wi-Fi off) after wifiSharingFailed was already emitted, so report
+    // the actual state rather than "on".
+    const bool started = vpnShareController_->isWifiSharingEnabled();
+    emit wifiSharingStateChanged(started, started ? ssid : QString(), 0);
 }
 
 void Engine::stopWifiSharingImpl()
@@ -2566,13 +2522,6 @@ void Engine::stopWifiSharingImpl()
     {
         emit wifiSharingStateChanged(false, "", 0);
     }
-}
-
-void Engine::setSettingsMacAddressSpoofingImpl(const types::MacAddrSpoofing &macAddrSpoofing)
-{
-    engineSettings_.setMacAddrSpoofing(macAddrSpoofing);
-    engineSettings_.saveToSettings();
-    emit macAddrSpoofingChanged(engineSettings_);
 }
 
 void Engine::setSplitTunnelingSettingsImpl(bool isActive, bool isExclude, const QStringList &files, const QStringList &ips, const QStringList &hosts)
@@ -2643,6 +2592,8 @@ void Engine::onApiResourceManagerCallback(ApiResourcesManagerNotification notifi
         onApiResourcesManagerAmneziawgUnblockParamsFetched();
     } else if (notification == ApiResourcesManagerNotification::kAmneziawgConfigIdUpdated) {
         onApiResourcesManagerAmneziawgConfigIdUpdated();
+    } else if (notification == ApiResourcesManagerNotification::kResidentialDataUpdated) {
+        // Residential data is not supported in 2.x
     } else {
         WS_ASSERT(false);
     }
@@ -2764,6 +2715,10 @@ void Engine::onApiResourcesManagerAuthTokenFinished(LoginResult loginResult)
         } else {
             if (authToken.isRateLimitError()) {
                 emit loginError(LoginResult::kRateLimited, QString());
+            } else if (authToken.isBadUsernameError()) {
+                emit loginError(LoginResult::kBadUsername, QString());
+            } else if (authToken.isUnknownError()) {
+                emit loginError(LoginResult::kSomeError, QString());
             } else {
                 if (authToken.isCaptchaRequired()) {
                     if (loginCredentials_) {
@@ -3124,6 +3079,7 @@ void Engine::stopPacketDetectionImpl()
 
 void Engine::onConnectStateChanged(CONNECT_STATE state, DISCONNECT_REASON /*reason*/, ConnectError /*err*/, const QString & /*errorDetail*/, const LocationID &lid)
 {
+    WS_DEBUG_TRACE_SCOPE("Engine::onConnectStateChanged");
     // The rotated address is only worth waiting for while the connection that produced it lasts. This
     // also covers the tunnel test failing into a reconnect, which reports no result at all.
     if (state != CONNECT_STATE_CONNECTED) {
@@ -3143,7 +3099,8 @@ void Engine::onConnectStateChanged(CONNECT_STATE state, DISCONNECT_REASON /*reas
         } else
 #endif
         if (state != CONNECT_STATE_CONNECTED) {
-            helper_->sendConnectStatus(false, engineSettings_.isTerminateSockets(), engineSettings_.isAllowLanTraffic(), AdapterGatewayInfo::detectAndCreateDefaultAdapterInfo(), AdapterGatewayInfo(), QString(), types::Protocol());
+            helper_->sendConnectStatus(false, engineSettings_.isTerminateSockets(), engineSettings_.isAllowLanTraffic(),
+                                   defaultAdapterForDisconnectedStatus(), AdapterGatewayInfo(), QString(), types::Protocol());
         }
     }
 

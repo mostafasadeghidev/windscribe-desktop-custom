@@ -76,7 +76,6 @@ public:
     bool removeHosts();
 
     void closeAllTcpConnections(bool isKeepLocalSockets);
-    QStringList getProcessesList();
 
     bool whitelistPorts(const QString &ports);
     bool deleteWhitelistPorts();
@@ -87,13 +86,9 @@ public:
     void reinstallWanIkev2();
     void enableWanIkev2();
 
-    void setMacAddressRegistryValueSz(const QString &subkeyInterfaceName, const QString &value);
-    void removeMacAddressRegistryProperty(const QString &subkeyInterfaceName);
-    void resetNetworkAdapter(int ifIndex, bool bringAdapterBackUp);
-
     void addIKEv2DefaultRoute();
     void removeAppNetworkProfiles();
-    void setIKEv2IPSecParameters();
+    void disableIKEv2MODP2048Support();
 
     void setCustomDnsIps(const QStringList& ips);
 

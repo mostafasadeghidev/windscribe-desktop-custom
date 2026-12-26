@@ -3,6 +3,11 @@
 #include <mutex>
 #include <string>
 
+#include "../network_marks.h"
+#include "../tunnel_interface_names.h"
+
+struct nft_ctx;
+
 // The single nftables table the helper owns (e.g. "inet windscribe"). All firewall, DNS-leak, boot,
 // and WireGuard chains live in this one table, so this name is the single source for every subsystem.
 inline const std::string kNftTable = "inet " WS_PRODUCT_NAME_LOWER;
@@ -44,6 +49,16 @@ inline std::string deleteChain(const std::string &name)
 inline std::string rule(const std::string &chain, const std::string &expr)
 {
     return "add rule " + kNftTable + " " + chain + " " + expr + "\n";
+}
+
+// When the route to the server is lost, OpenVPN's own packets are routed into its own tunnel, and the kernel's ovpn module
+// then deadlocks on the TCP socket's lock and hangs the machine (#2142). Runs before mangle (-150), where split tunneling
+// replaces the mark, and in its own chain, so it holds with the firewall off.
+inline std::string dropOpenVpnLoop()
+{
+    return addTable() + ensureChain("ovpn_out", "type filter hook output priority -160;")
+         + rule("ovpn_out", std::string("oifname \"") + TunnelInterfaceNames::kOpenVpn + "\" meta mark "
+                + std::to_string(marks::kOpenVpnFwMark) + " drop");
 }
 
 // The private/LAN + multicast (v4) carve-out shared verbatim by the runtime firewall
@@ -96,11 +111,20 @@ public:
     // WireGuardAdapter and the DNS-leak path all funnel through here.
     bool run(const std::string &cmds, bool dryRun = false, std::string *errOut = nullptr, bool logOnError = true);
 
+    int chainExists(const char *chain, std::string *errOut = nullptr);
+
 private:
     NftablesController();
     ~NftablesController();
     NftablesController(const NftablesController &) = delete;
     NftablesController &operator=(const NftablesController &) = delete;
 
+    bool runOnce(const std::string &cmds, bool dryRun, std::string &err, int &rc);
+    void discardContext();
+    void closeQuerySocket();
+
     std::mutex mutex_;
+    nft_ctx *ctx_ = nullptr;
+    int querySocket_ = -1;
+    unsigned int querySeq_ = 0;
 };
